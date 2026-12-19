@@ -10,6 +10,15 @@ The supported published CLI baseline is `@prodshape/cli@0.27.0`. Every stable pu
 
 ## [0.27.0]
 
+### Added
+
+- `--spec-version <0.2.0|0.3.0|0.5.0>` selects the PDaC specification version beside `--serialization-version`. The supported pairs are 0.2.0 with `v1alpha1`, and 0.3.0 and 0.5.0 with `v1alpha2`. An inconsistent or unknown selection stops with exit code 2 before model discovery. Without the option, `v1alpha1` keeps 0.2.0 and `v1alpha2` keeps 0.3.0, so existing repositories see no change.
+- The JSON output of `validate`, `change validate` and `citations verify` reports the applied pair as `contract: { specification, serialization }`.
+
+### Changed
+
+- Under PDaC 0.5.0 (RFC 0182), `PRODUCT103` and `PRODUCT105`-`PRODUCT107` apply to `active` artifacts only. Draft, deprecated and retired artifacts still count as relationship sources, and reachability still runs over the whole graph. 0.2.0 and 0.3.0 behaviour is unchanged.
+
 ## [0.26.1]
 
 ### Fixed
