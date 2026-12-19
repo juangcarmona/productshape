@@ -1,5 +1,12 @@
 # @prodshape/integration-openspec
 
+## 0.6.10
+
+### Patch Changes
+
+- Updated dependencies [8a80588]
+  - @prodshape/core@0.29.0
+
 ## 0.6.9
 
 ### Patch Changes

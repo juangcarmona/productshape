@@ -4,9 +4,20 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The supported published CLI baseline is `@prodshape/cli@0.26.1`. Every stable public CLI release from `0.1.0` through that baseline is recorded below; package-specific dependency changes remain in each package's changelog.
+The supported published CLI baseline is `@prodshape/cli@0.27.0`. Every stable public CLI release from `0.1.0` through that baseline is recorded below; package-specific dependency changes remain in each package's changelog.
 
 ## [Unreleased]
+
+## [0.27.0]
+
+### Added
+
+- `--spec-version <0.2.0|0.3.0|0.5.0>` selects the PDaC specification version beside `--serialization-version`. The supported pairs are 0.2.0 with `v1alpha1`, and 0.3.0 and 0.5.0 with `v1alpha2`. An inconsistent or unknown selection stops with exit code 2 before model discovery. Without the option, `v1alpha1` keeps 0.2.0 and `v1alpha2` keeps 0.3.0, so existing repositories see no change.
+- The JSON output of `validate`, `change validate` and `citations verify` reports the applied pair as `contract: { specification, serialization }`.
+
+### Changed
+
+- Under PDaC 0.5.0 (RFC 0182), `PRODUCT103` and `PRODUCT105`-`PRODUCT107` apply to `active` artifacts only. Draft, deprecated and retired artifacts still count as relationship sources, and reachability still runs over the whole graph. 0.2.0 and 0.3.0 behaviour is unchanged.
 
 ## [0.26.1]
 
@@ -430,7 +441,8 @@ Published as `@prodshape/cli` 0.2.0, `core` and `distribution` 0.3.0, `integrati
 - Promotion applies its plan in two phases (preflight, then execute with the change-directory move last), so a failed promotion no longer leaves a partially promoted baseline.
 - `validation.warnings-as-errors` is enforced uniformly across baseline validate, change validate, handoff generation, graph generation and promotion.
 
-[unreleased]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.26.1...HEAD
+[unreleased]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.27.0...HEAD
+[0.27.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.26.1...@prodshape/cli@0.27.0
 [0.26.1]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.26.0...@prodshape/cli@0.26.1
 [0.26.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.25.0...@prodshape/cli@0.26.0
 [0.25.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.24.0...@prodshape/cli@0.25.0
