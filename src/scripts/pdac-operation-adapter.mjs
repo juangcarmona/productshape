@@ -3,10 +3,18 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
-const { values } = parseArgs({ options: { cli: { type: 'string' }, request: { type: 'string' } } });
+const { values } = parseArgs({
+  options: {
+    cli: { type: 'string' },
+    request: { type: 'string' },
+    // Optional: the specification version the claim names. Absent keeps the v1alpha2 default (0.3.0).
+    'spec-version': { type: 'string' },
+  },
+});
 if (!values.cli || !values.request) throw new Error('--cli and --request are required');
 const request = JSON.parse(readFileSync(values.request, 'utf8'));
 const args = ['--serialization-version', 'v1alpha2'];
+if (values['spec-version']) args.push('--spec-version', values['spec-version']);
 for (const path of request.currentEvidence ?? []) args.push('--current-evidence', path);
 switch (request.operation) {
   case 'validate':

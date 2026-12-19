@@ -26,6 +26,7 @@ import {
   type Diagnostic,
   type LoadedChange,
   type ProductRepository,
+  contractPair,
 } from '@prodshape/core';
 import {
   exitCodes,
@@ -103,6 +104,7 @@ export async function runChangeValidate(
     io.out(
       stableJson({
         schema: 'product-definition-as-code/diagnostics/v1alpha1',
+        contract: contractPair(repo),
         diagnostics: sorted,
         summary: { errors: errors.length, warnings: warnings.length, changes: targets.length },
       }).trimEnd(),

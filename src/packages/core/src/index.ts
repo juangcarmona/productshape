@@ -258,12 +258,23 @@ export {
 export type { RepositoryPathRejection } from './repo-path.js';
 export { allowedTargets, extractEdges, relationshipSpecs } from './relationships.js';
 export type { Edge, RelationshipPolarity, RelationshipSpec } from './relationships.js';
-export { findRepositoryRoot, openRepository, validateBaseline } from './repository.js';
+export {
+  contractPair,
+  findRepositoryRoot,
+  openRepository,
+  validateBaseline,
+} from './repository.js';
 export type { BaselineValidation, ProductRepository } from './repository.js';
 export { SchemaRegistry } from './schema-registry.js';
 export type { RawSchema } from './schema-registry.js';
 export { validateModel } from './validate.js';
-export type { SerializationVersion } from './contract.js';
+export type { ContractPair, SerializationVersion, SpecVersion } from './contract.js';
+export {
+  defaultSpecVersion,
+  knowledgeWarningsCoverActiveOnly,
+  serializationOf,
+  specVersions,
+} from './contract.js';
 export { productArtifactTypesV2 } from './artifact.js';
 export { mergeDiagnosticReports } from './diagnostics.js';
 export { scanLiveCitations } from './live-citations.js';

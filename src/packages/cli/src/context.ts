@@ -7,6 +7,7 @@ import {
   type AffectedCitation,
   type ProductRepository,
   type SerializationVersion,
+  type SpecVersion,
   isEntryCitation,
 } from '@prodshape/core';
 
@@ -30,6 +31,8 @@ export class CliError extends Error {
 
 export interface CliIo {
   serializationVersion?: SerializationVersion;
+  /** Explicit `--spec-version`; absent means the serialization's default specification version. */
+  specVersion?: SpecVersion;
   currentEvidence?: string[];
   cwd: string;
   out: (line: string) => void;
@@ -84,7 +87,7 @@ export async function resolveRepository(
     }
     root = candidate;
   }
-  const repo = await openRepository(root, io.serializationVersion);
+  const repo = await openRepository(root, io.serializationVersion, io.specVersion);
   if (repo.configDiagnostics.some((d) => d.severity === 'error')) {
     // The configuration contract promises the diagnostic in machine-readable JSON too, so a JSON
     // invocation gets the envelope on stdout before the invalid-invocation exit.

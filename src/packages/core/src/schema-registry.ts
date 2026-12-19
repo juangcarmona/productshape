@@ -7,7 +7,7 @@ import { idPrefixByType, isMarkdownDocumentType } from './artifact.js';
 import type { Diagnostic } from './diagnostics.js';
 import { codes } from './diagnostics.js';
 import { appendPointerToken } from './json-pointer.js';
-import type { SerializationVersion } from './contract.js';
+import { defaultSpecVersion, type SerializationVersion, type SpecVersion } from './contract.js';
 
 /** A loaded JSON Schema document, keyed by kind. Retained so the schemas can be described. */
 export type RawSchema = Record<string, unknown>;
@@ -25,15 +25,21 @@ export class SchemaRegistry {
   private constructor(
     private readonly ajv: Ajv2020,
     readonly version: SerializationVersion,
+    /** The specification version selected with the serialization; see `SpecVersion`. */
+    readonly specVersion: SpecVersion = defaultSpecVersion(version),
   ) {}
 
   /** Load the schemas bundled with this package. */
-  static loadBundled(version: SerializationVersion = 'v1alpha1'): Promise<SchemaRegistry> {
+  static loadBundled(
+    version: SerializationVersion = 'v1alpha1',
+    specVersion: SpecVersion = defaultSpecVersion(version),
+  ): Promise<SchemaRegistry> {
     return SchemaRegistry.load(
       fileURLToPath(
         new URL(version === 'v1alpha2' ? '../schemas/v1alpha2/' : '../schemas/', import.meta.url),
       ),
       version,
+      specVersion,
     );
   }
 
@@ -41,10 +47,11 @@ export class SchemaRegistry {
   static async load(
     schemaDir: string,
     version: SerializationVersion = 'v1alpha1',
+    specVersion: SpecVersion = defaultSpecVersion(version),
   ): Promise<SchemaRegistry> {
     const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true });
     addFormats.default(ajv);
-    const registry = new SchemaRegistry(ajv, version);
+    const registry = new SchemaRegistry(ajv, version, specVersion);
 
     const entries = (await readdir(schemaDir)).filter((f) => f.endsWith('.schema.json')).sort();
     const schemas = new Map<string, Record<string, unknown>>();

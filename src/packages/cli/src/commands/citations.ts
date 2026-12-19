@@ -14,6 +14,7 @@ import {
   type Diagnostic,
   type LoadedArtifact,
   type SddIntegrationProvider,
+  contractPair,
 } from '@prodshape/core';
 import {
   isOpenSpecIntegrationInstalled,
@@ -110,6 +111,7 @@ export async function runCitationsVerify(
       io.out(
         stableJson({
           schema: 'product-definition-as-code/diagnostics/v1alpha1',
+          contract: contractPair(repo),
           diagnostics: baseline.diagnostics,
           summary: {
             errors: modelErrors.length,
@@ -217,6 +219,7 @@ async function runRecursiveVerify(
     io.out(
       stableJson({
         schema: 'product-definition-as-code/citations/v1alpha1',
+        ...(repo ? { contract: contractPair(repo) } : {}),
         targets,
         citations: verifications.map((v) => ({
           id: v.citation.id,

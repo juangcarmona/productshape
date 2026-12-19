@@ -1,5 +1,6 @@
 import { Command, CommanderError, Option } from 'commander';
 import { createRequire } from 'node:module';
+import { serializationOf, specVersions, type SpecVersion } from '@prodshape/core';
 import {
   runChangeApply,
   runChangeArchive,
@@ -67,6 +68,12 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
       'select the PDaC serialization contract',
     ).choices(['v1alpha1', 'v1alpha2']),
   );
+  program.addOption(
+    new Option(
+      '--spec-version <version>',
+      'select the PDaC specification version (default: 0.2.0 for v1alpha1, 0.3.0 for v1alpha2)',
+    ).choices([...specVersions]),
+  );
   program.option(
     '--current-evidence <path>',
     'include an explicitly current external evidence document (repeatable)',
@@ -74,7 +81,21 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
     [],
   );
   program.hook('preAction', () => {
-    io.serializationVersion = program.opts()['serializationVersion'];
+    const spec = program.opts()['specVersion'] as SpecVersion | undefined;
+    const serialization = program.opts()['serializationVersion'] as string | undefined;
+    // An inconsistent explicit pair is an invalid invocation, rejected before any repository is
+    // read. A pair inconsistent with the configuration file is PRODUCT050 at configuration load.
+    if (spec && serialization && serializationOf(spec) !== serialization) {
+      throw new CliError(
+        `Specification ${spec} uses serialization ${serializationOf(spec)}, not ${serialization}`,
+        exitCodes.invalidInvocation,
+      );
+    }
+    io.specVersion = spec;
+    // A specification version alone selects its serialization too, so every command (schema,
+    // init, evidence) sees one coherent pair rather than a v1alpha1 default beneath a v0.5 claim.
+    io.serializationVersion =
+      program.opts()['serializationVersion'] ?? (spec ? serializationOf(spec) : undefined);
     io.currentEvidence = program.opts()['currentEvidence'];
   });
   program

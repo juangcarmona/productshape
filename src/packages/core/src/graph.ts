@@ -1,7 +1,7 @@
 import type { LoadedArtifact } from './model.js';
 import type { Edge } from './relationships.js';
 import { extractEdges } from './relationships.js';
-import type { SerializationVersion } from './contract.js';
+import { defaultSpecVersion, type SerializationVersion, type SpecVersion } from './contract.js';
 
 export interface GraphNode {
   id: string;
@@ -14,6 +14,7 @@ export interface GraphNode {
 
 export interface ProductGraph {
   serializationVersion?: SerializationVersion;
+  specVersion?: SpecVersion;
   nodes: GraphNode[];
   edges: Edge[];
   nodeById: Map<string, GraphNode>;
@@ -32,6 +33,7 @@ function compareEdges(a: Edge, b: Edge): number {
 export function compileGraph(
   artifacts: LoadedArtifact[],
   version: SerializationVersion = artifacts[0]?.serializationVersion ?? 'v1alpha1',
+  specVersion: SpecVersion = artifacts[0]?.specVersion ?? defaultSpecVersion(version),
 ): ProductGraph {
   const nodes: GraphNode[] = [];
   const edges: Edge[] = [];
@@ -60,7 +62,15 @@ export function compileGraph(
     incoming.set(edge.to, [...(incoming.get(edge.to) ?? []), edge]);
   }
 
-  return { nodes, edges, nodeById, outgoing, incoming, serializationVersion: version };
+  return {
+    nodes,
+    edges,
+    nodeById,
+    outgoing,
+    incoming,
+    serializationVersion: version,
+    specVersion,
+  };
 }
 
 /** Derived view: the domain terms defined in a bounded context (owns-terms is never authored). */

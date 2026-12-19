@@ -6,6 +6,7 @@ import {
   stableJson,
   validateBaseline,
   writeGeneratedOutputs,
+  contractPair,
 } from '@prodshape/core';
 import { exitCodes, formatDiagnosticLine, resolveRepository, type CliIo } from '../context.js';
 import { consumerCitationDiagnostics, liveChangeDiagnostics } from './verdict.js';
@@ -51,6 +52,7 @@ export async function runValidate(io: CliIo, options: ValidateOptions): Promise<
     io.out(
       stableJson({
         schema: 'product-definition-as-code/diagnostics/v1alpha1',
+        contract: contractPair(repo),
         diagnostics,
         summary: {
           errors: errors.length,
