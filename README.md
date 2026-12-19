@@ -37,12 +37,12 @@ Deterministic tools check structure and references, never truth; people decide w
 
 ## Install
 
-Requires Node.js >= 22. The supported published baseline is **`@prodshape/cli@0.26.1`**.
+Requires Node.js >= 22. The supported published baseline is **`@prodshape/cli@0.27.0`**.
 
 ```bash
-npm install -g @prodshape/cli@0.26.1
+npm install -g @prodshape/cli@0.27.0
 # or run it once, without installing
-pnpm dlx @prodshape/cli@0.26.1 --help
+pnpm dlx @prodshape/cli@0.27.0 --help
 ```
 
 `prodshape` is the canonical binary; `product-definition` is an identical v0.x compatibility alias scheduled for removal before v1.
@@ -73,7 +73,7 @@ Your model, rendered, in a couple of minutes:
 
 ```bash
 mkdir my-product && cd my-product
-npm init -y && npm install --save-dev --save-exact @prodshape/cli@0.26.1
+npm init -y && npm install --save-dev --save-exact @prodshape/cli@0.27.0
 npx --no-install prodshape init
 
 mkdir -p docs/product/model/business-rules
@@ -117,7 +117,7 @@ One business rule, one citation, one detected drift. CI runs this exact block ag
 
 ```bash
 set -eu
-PRODSHAPE_PACKAGE="${PRODSHAPE_PACKAGE:-@prodshape/cli@0.26.1}"
+PRODSHAPE_PACKAGE="${PRODSHAPE_PACKAGE:-@prodshape/cli@0.27.0}"
 
 mkdir productshape-quickstart
 cd productshape-quickstart
@@ -208,13 +208,13 @@ Running `init` with no `--ai` in an interactive terminal reports which of these 
 
 ## PDaC conformance
 
-The [v0.3 qualification workflow](.github/workflows/pdac-v030.yml) exercises the isolated packaged CLI against PDaC `0.3.0 / v1alpha2`, with published runner `pdac-conformance@1.1.0` and the trusted operation adapter. The published `@prodshape/cli@0.26.1` artifact passed **147/147 cases**, including optional Verification Evidence, with no skips. [Exact source revisions, raw reports and reproduction](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.3.0.md). This is a bounded reference-implementation result, not independent validation or complete normative coverage.
+The [v0.3 qualification workflow](.github/workflows/pdac-v030.yml) exercises the isolated packaged CLI against PDaC `0.3.0 / v1alpha2`, with published runner `pdac-conformance@1.1.0` and the trusted operation adapter. The published `@prodshape/cli@0.27.0` artifact passed **147/147 cases**, including optional Verification Evidence, with no skips. [Exact source revisions, raw reports and reproduction](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.3.0.md). This is a bounded reference-implementation result, not independent validation or complete normative coverage.
 
 The pinned conformance workflow builds and packs ProductShape, installs that tarball outside the workspace, and runs the spec's conformance tests via the external runner [`pdac-conformance`](https://www.npmjs.com/package/pdac-conformance) (`1.0.1`) against [PDaC spec commit `b3f44d2179a58bbee0478fae517ab75f3249ca39`](https://github.com/product-definition-as-code/spec/commit/b3f44d2179a58bbee0478fae517ab75f3249ca39), the v0.2.0 specification content with RFC 0112 applied: all 45 cases pass and all 12 pinned digests verify, claimed as specification `0.2.0` on serialization `v1alpha1`. The published tests are not a complete normative set, so the badge claims only this pinned executable profile; ProductShape's own fixtures, self-model and traceability checks run separately as **Internal contracts**.
 
 ## Current status
 
-`@prodshape/cli@0.26.1` is the supported published baseline. It includes deterministic brownfield recovery sessions, Product Change overlay validation and apply with the affected-citation report, citation emission and verification (including provider-aware OpenSpec population verification), Product Explorer generation, schema discovery, filename repair, SDD-aware initialization, `prodshape change create`, `prodshape drift`, `prodshape --version`, and generated AI/OpenSpec integrations. The [root changelog](CHANGELOG.md) records every stable CLI release; version `0.10.0` was prepared but never published, and its changes shipped in `0.11.0`.
+`@prodshape/cli@0.27.0` is the supported published baseline. It includes deterministic brownfield recovery sessions, Product Change overlay validation and apply with the affected-citation report, citation emission and verification (including provider-aware OpenSpec population verification), Product Explorer generation, schema discovery, filename repair, SDD-aware initialization, `prodshape change create`, `prodshape drift`, `prodshape --version`, and generated AI/OpenSpec integrations. The [root changelog](CHANGELOG.md) records every stable CLI release; version `0.10.0` was prepared but never published, and its changes shipped in `0.11.0`.
 
 Remaining open decisions are in [OPEN-DECISIONS.md](OPEN-DECISIONS.md). Deliberately out of scope, among others, are graph databases, web UIs, MCP servers, Jira integration, multi-repository graphs, automatic brownfield recovery, roadmaps and OKRs, hosted services and telemetry. The full list, plus known design limitations, is in [Limitations](docs/limitations.md).
 
