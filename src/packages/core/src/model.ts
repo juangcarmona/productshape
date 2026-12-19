@@ -7,10 +7,11 @@ import { contentDigestBytes } from './digest.js';
 import type { Diagnostic } from './diagnostics.js';
 import { parseArtifactDocument } from './parse.js';
 import type { SchemaRegistry } from './schema-registry.js';
-import type { SerializationVersion } from './contract.js';
+import type { SerializationVersion, SpecVersion } from './contract.js';
 
 export interface LoadedArtifact {
   serializationVersion?: SerializationVersion;
+  specVersion?: SpecVersion;
   documentDiagnostics?: Diagnostic[];
   /** Repository-relative path, POSIX separators. */
   file: string;
@@ -83,6 +84,7 @@ export async function loadArtifactFile(
 
   const artifact: LoadedArtifact = {
     serializationVersion: registry.version,
+    specVersion: registry.specVersion,
     documentDiagnostics: diagnostics,
     file,
     absolutePath,

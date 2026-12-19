@@ -10,7 +10,13 @@ import type { LoadedArtifact } from './model.js';
 import { loadModel } from './model.js';
 import { SchemaRegistry } from './schema-registry.js';
 import { validateModel } from './validate.js';
-import type { SerializationVersion } from './contract.js';
+import {
+  defaultSpecVersion,
+  serializationOf,
+  type ContractPair,
+  type SerializationVersion,
+  type SpecVersion,
+} from './contract.js';
 
 async function exists(path: string): Promise<boolean> {
   try {
@@ -57,18 +63,33 @@ export interface ProductRepository {
   recoveryRoot?: string;
 }
 
-/** Open a repository: resolve configuration and the schema registry. */
+/**
+ * Open a repository: resolve configuration and the schema registry.
+ *
+ * `selectedSpec` selects the specification version. Without an explicit serialization it also
+ * selects that version's serialization, so a configuration file declaring another one is
+ * rejected as `PRODUCT050` exactly as an inconsistent `selectedVersion` is. Without it, the
+ * resolved serialization's default specification version applies (`defaultSpecVersion`). A
+ * caller passing both is responsible for their consistency (`serializationOf`).
+ */
 export async function openRepository(
   root: string,
   selectedVersion?: SerializationVersion,
+  selectedSpec?: SpecVersion,
 ): Promise<ProductRepository> {
   const configPath = join(root, '.product', 'config.yaml');
   const { config, diagnostics } = await loadConfig(
     configPath,
     '.product/config.yaml',
-    selectedVersion,
+    selectedVersion ?? (selectedSpec ? serializationOf(selectedSpec) : undefined),
   );
-  const registry = await SchemaRegistry.loadBundled(config.version);
+  // An invalid configuration stops the caller before any model work; the fallback only keeps the
+  // registry's pair coherent on that path.
+  const specVersion =
+    selectedSpec && serializationOf(selectedSpec) === config.version
+      ? selectedSpec
+      : defaultSpecVersion(config.version);
+  const registry = await SchemaRegistry.loadBundled(config.version, specVersion);
   return {
     root,
     config,
@@ -78,6 +99,11 @@ export async function openRepository(
     changesDir: join(root, ...config.product.changes.split('/')),
     generatedDir: join(root, ...config.prodshape.generated.root.split('/')),
   };
+}
+
+/** The specification/serialization pair this repository is opened under, for reporting. */
+export function contractPair(repo: ProductRepository): ContractPair {
+  return { specification: repo.registry.specVersion, serialization: repo.registry.version };
 }
 
 export interface BaselineValidation {
@@ -95,7 +121,7 @@ export interface BaselineValidation {
  */
 export async function validateBaseline(repo: ProductRepository): Promise<BaselineValidation> {
   const model = await loadModel(repo.modelDir, repo.root, repo.registry);
-  const graph = compileGraph(model.artifacts, repo.config.version);
+  const graph = compileGraph(model.artifacts, repo.config.version, repo.registry.specVersion);
   const diagnostics = sortDiagnostics([
     ...model.diagnostics,
     ...validateModel(model.artifacts, graph),

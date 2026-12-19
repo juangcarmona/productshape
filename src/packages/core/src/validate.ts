@@ -6,6 +6,7 @@ import type { ProductGraph } from './graph.js';
 import type { LoadedArtifact } from './model.js';
 import { allowedTargets } from './relationships.js';
 import { validateLifecycles } from './lifecycle.js';
+import { knowledgeWarningsCoverActiveOnly } from './contract.js';
 
 const requirementTypes = new Set(['functional-requirement', 'quality-requirement', 'constraint']);
 
@@ -127,12 +128,20 @@ export function validateModel(artifacts: LoadedArtifact[], graph: ProductGraph):
     });
   }
 
+  // Knowledge warning populations (PRODUCT103, PRODUCT105-PRODUCT107). From spec 0.5.0
+  // (RFC 0182) they contain active artifacts only; 0.2.0 and 0.3.0 keep their released
+  // populations. Only who can *receive* a warning narrows: reachability still runs over the whole
+  // graph, and an artifact outside a population still counts as a relationship source.
+  const activeOnly = knowledgeWarningsCoverActiveOnly(graph.specVersion);
+  const inKnowledgePopulation = (node: { status: string }): boolean =>
+    !activeOnly || node.status === 'active';
+
   // PRODUCT103: requirement unreachable from any actor. Normative warning; the contract forbids
   // configuration from suppressing it.
   {
     const reachable = undirectedReachabilityFromActors(graph);
     for (const node of graph.nodes) {
-      if (!requirementTypes.has(node.type)) continue;
+      if (!requirementTypes.has(node.type) || !inKnowledgePopulation(node)) continue;
       // A constraint without applies-to is product-wide: reachable by definition. The
       // applies-to edges decide, never the total outgoing count: a uses-terms dependency
       // says what the constraint needs, not where it applies.
@@ -165,7 +174,7 @@ export function validateModel(artifacts: LoadedArtifact[], graph: ProductGraph):
   for (const node of graph.nodes) {
     const incoming = graph.incoming.get(node.id) ?? [];
     const outgoing = graph.outgoing.get(node.id) ?? [];
-    if (node.type === 'business-rule' && node.status !== 'retired') {
+    if (node.type === 'business-rule' && node.status !== 'retired' && inKnowledgePopulation(node)) {
       // Consumed iff a valid outgoing applies-to, incoming governed-by or incoming derived-from
       // exists with a non-retired author. An incoming illustrates edge never counts: an example
       // demonstrates the rule, it does not establish where the rule governs. Valid means valid:
@@ -200,7 +209,7 @@ export function validateModel(artifacts: LoadedArtifact[], graph: ProductGraph):
         });
       }
     }
-    if (node.type === 'domain-term' && node.status !== 'retired') {
+    if (node.type === 'domain-term' && node.status !== 'retired' && inKnowledgePopulation(node)) {
       // Usage is the incoming canonical `uses-terms` edge from a non-retired artifact of any
       // permitted source kind; a prose mention of the term's id or title never counts
       // (RFC 0072). A term's self-reference counts by the letter of the contract; that hole is
@@ -221,7 +230,9 @@ export function validateModel(artifacts: LoadedArtifact[], graph: ProductGraph):
         });
       }
     }
-    if (node.type === 'bounded-context') {
+    if (node.type === 'bounded-context' && inKnowledgePopulation(node)) {
+      // Any defining term counts, whatever its status: a source outside the population still
+      // gives the context owned language.
       const owns = incoming.some((e) => e.kind === 'defined-in');
       if (!owns) {
         diagnostics.push({

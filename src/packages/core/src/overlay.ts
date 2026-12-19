@@ -223,7 +223,11 @@ export function validateChange(
   otherChanges: LoadedChange[],
 ): ChangeValidation {
   const overlayArtifacts = applyOverlay(baseline, change);
-  const overlayGraph = compileGraph(overlayArtifacts, change.serializationVersion);
+  const overlayGraph = compileGraph(
+    overlayArtifacts,
+    change.serializationVersion,
+    change.specVersion,
+  );
   const removed = new Set(change.operations.remove);
 
   const overlayDiagnostics = validateModel(overlayArtifacts, overlayGraph).map(
