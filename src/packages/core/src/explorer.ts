@@ -18,7 +18,7 @@ import type { LoadedArtifact } from './model.js';
  * weaken it. The only scripts are the inert JSON data block and the static application block below.
  */
 
-const kindOrder = [
+export const kindOrder = [
   'actor',
   'journey',
   'use-case',
@@ -31,7 +31,7 @@ const kindOrder = [
   'structured-behaviour',
 ];
 
-const kindLabels: Record<string, string> = {
+export const kindLabels: Record<string, string> = {
   actor: 'Actors',
   journey: 'Journeys',
   'use-case': 'Use Cases',
@@ -50,7 +50,7 @@ const kindLabels: Record<string, string> = {
  * the test suite), and colour is never the only carrier of kind: the text token and the kind icon
  * accompany it everywhere.
  */
-const kindColors: Record<string, string> = {
+export const kindColors: Record<string, string> = {
   actor: '#2359b5',
   journey: '#6941c6',
   'use-case': '#18794e',
@@ -63,7 +63,7 @@ const kindColors: Record<string, string> = {
   'structured-behaviour': '#466c10',
 };
 
-const kindColorsDark: Record<string, string> = {
+export const kindColorsDark: Record<string, string> = {
   actor: '#80a9ff',
   journey: '#ab8ffa',
   'use-case': '#4fcb8c',
@@ -77,7 +77,7 @@ const kindColorsDark: Record<string, string> = {
 };
 
 /** The non-colour signal for kind: the artifact family's identifier prefix, shown as text. */
-const kindTokens: Record<string, string> = {
+export const kindTokens: Record<string, string> = {
   actor: 'ACT',
   journey: 'JRN',
   'use-case': 'UC',
@@ -90,14 +90,14 @@ const kindTokens: Record<string, string> = {
   'structured-behaviour': 'SB',
 };
 
-const statusColors: Record<string, { fg: string; bg: string }> = {
+export const statusColors: Record<string, { fg: string; bg: string }> = {
   active: { fg: '#17512a', bg: '#e4efe6' },
   draft: { fg: '#6f5714', bg: '#f7efd6' },
   deprecated: { fg: '#8a4214', bg: '#fae4d6' },
   retired: { fg: '#4f5560', bg: '#eceff3' },
 };
 
-const statusColorsDark: Record<string, { fg: string; bg: string }> = {
+export const statusColorsDark: Record<string, { fg: string; bg: string }> = {
   active: { fg: '#86e0a6', bg: '#123020' },
   draft: { fg: '#f0cf6a', bg: '#382d0c' },
   deprecated: { fg: '#f6a672', bg: '#3b2210' },
@@ -105,7 +105,7 @@ const statusColorsDark: Record<string, { fg: string; bg: string }> = {
 };
 
 /** Surface tokens. Kind and status tokens are appended from the tables above. */
-const lightTokens: Record<string, string> = {
+export const lightTokens: Record<string, string> = {
   ink: '#12161d',
   text: '#1f2430',
   muted: '#4f5560',
@@ -128,7 +128,7 @@ const lightTokens: Record<string, string> = {
   dim: '0.28',
 };
 
-const darkTokens: Record<string, string> = {
+export const darkTokens: Record<string, string> = {
   ink: '#eef1f5',
   text: '#d4d9e1',
   muted: '#9aa3b2',
@@ -164,11 +164,11 @@ function tokenBlock(
   return lines.join('\n');
 }
 
-const lightBlock = tokenBlock(lightTokens, kindColors, statusColors);
-const darkBlock = tokenBlock(darkTokens, kindColorsDark, statusColorsDark);
+export const lightBlock = tokenBlock(lightTokens, kindColors, statusColors);
+export const darkBlock = tokenBlock(darkTokens, kindColorsDark, statusColorsDark);
 
-const kindClasses = kindOrder.map((k) => `.k-${k} { --kc: var(--k-${k}); }`).join('\n');
-const statusClasses = Object.keys(statusColors)
+export const kindClasses = kindOrder.map((k) => `.k-${k} { --kc: var(--k-${k}); }`).join('\n');
+export const statusClasses = Object.keys(statusColors)
   .map((s) => `.badge.st-${s} { color: var(--st-${s}-fg); background: var(--st-${s}-bg); }`)
   .join('\n');
 
@@ -778,6 +778,39 @@ dl.keys dd { margin: 0; }
  * persisted anywhere but the address; text is written with textContent and only the Markdown the
  * generator already escaped is assigned as HTML.
  */
+/**
+ * The kind icons, drawn on a 16px grid. Shared with the generated evidence coverage page so the
+ * two surfaces draw each kind identically.
+ */
+export const kindIconPaths: Record<string, string> = {
+  actor:
+    '<circle cx="8" cy="5" r="2.7"/><path d="M2.8 14c.5-3.1 2.6-4.7 5.2-4.7s4.7 1.6 5.2 4.7"/>',
+  journey:
+    '<circle cx="3" cy="12.8" r="1.5"/><path d="M4.5 12.8h3.2a2.3 2.3 0 0 0 0-4.6H6.3a2.3 2.3 0 0 1 0-4.6h4.2"/><path d="M11.5 1.8v4.4M11.5 2h3l-.9 1.2.9 1.2h-3"/>',
+  'use-case':
+    '<ellipse cx="8" cy="8" rx="6.3" ry="4.4"/><path d="M6.9 6.2v3.6L9.9 8z" fill="currentColor" stroke-width="1"/>',
+  'business-rule':
+    '<path d="M8 2.2v11.3M5 13.5h6M3.2 4.6h9.6M8 2.8l-4.8 1.8M8 2.8l4.8 1.8"/><path d="M3.2 4.8L1.5 9a1.8 1.8 0 0 0 3.4 0z"/><path d="M12.8 4.8L11.1 9a1.8 1.8 0 0 0 3.4 0z"/>',
+  'domain-term':
+    '<path d="M2 3.4h4.2A1.8 1.8 0 0 1 8 5.2v8.3a1.6 1.6 0 0 0-1.6-1.4H2z"/><path d="M14 3.4H9.8A1.8 1.8 0 0 0 8 5.2v8.3a1.6 1.6 0 0 1 1.6-1.4H14z"/>',
+  'bounded-context':
+    '<rect x="1.8" y="1.8" width="12.4" height="12.4" rx="2" stroke-dasharray="2.4 1.9"/><circle cx="8" cy="8" r="2"/>',
+  'functional-requirement':
+    '<path d="M2 4.4l1.3 1.3L5.6 3.3M2 10.4l1.3 1.3 2.3-2.4M8 4.6h6M8 10.6h6"/>',
+  'quality-requirement':
+    '<path d="M2.2 11.8a5.8 5.8 0 1 1 11.6 0"/><path d="M8 11.8l3-3.4"/><circle cx="8" cy="11.8" r="1" fill="currentColor"/><path d="M4.2 7.6l.8.6M8 5.4v1M11.8 7.6l-.8.6"/>',
+  constraint:
+    '<rect x="3" y="7" width="10" height="7.2" rx="1.3"/><path d="M5.3 7V5.1a2.7 2.7 0 0 1 5.4 0V7M8 9.8v1.6"/>',
+  'structured-behaviour':
+    '<rect x="1.6" y="1.8" width="5" height="3.8" rx=".7"/><rect x="9.4" y="10.4" width="5" height="3.8" rx=".7"/><path d="M4.1 5.6v4.6a2 2 0 0 0 2 2h3.3M8 10.6l1.5 1.6L8 13.8"/>',
+};
+
+// Spliced into the client script after its literal, because the script literal must hold no
+// template placeholder (tests/conformance/source-hygiene.test.ts).
+const kindIconLines = kindOrder
+  .map((k) => `    ${k.includes('-') ? `'${k}'` : k}: '${kindIconPaths[k]}',`)
+  .join('\n');
+
 const script = String.raw`
 (function () {
   'use strict';
@@ -824,16 +857,7 @@ const script = String.raw`
      time and nothing is ever fetched. Created at start-up rather than in the opening document,
      which stays free of drawing markup. */
   var ICONS = {
-    actor: '<circle cx="8" cy="5" r="2.7"/><path d="M2.8 14c.5-3.1 2.6-4.7 5.2-4.7s4.7 1.6 5.2 4.7"/>',
-    journey: '<circle cx="3" cy="12.8" r="1.5"/><path d="M4.5 12.8h3.2a2.3 2.3 0 0 0 0-4.6H6.3a2.3 2.3 0 0 1 0-4.6h4.2"/><path d="M11.5 1.8v4.4M11.5 2h3l-.9 1.2.9 1.2h-3"/>',
-    'use-case': '<ellipse cx="8" cy="8" rx="6.3" ry="4.4"/><path d="M6.9 6.2v3.6L9.9 8z" fill="currentColor" stroke-width="1"/>',
-    'business-rule': '<path d="M8 2.2v11.3M5 13.5h6M3.2 4.6h9.6M8 2.8l-4.8 1.8M8 2.8l4.8 1.8"/><path d="M3.2 4.8L1.5 9a1.8 1.8 0 0 0 3.4 0z"/><path d="M12.8 4.8L11.1 9a1.8 1.8 0 0 0 3.4 0z"/>',
-    'domain-term': '<path d="M2 3.4h4.2A1.8 1.8 0 0 1 8 5.2v8.3a1.6 1.6 0 0 0-1.6-1.4H2z"/><path d="M14 3.4H9.8A1.8 1.8 0 0 0 8 5.2v8.3a1.6 1.6 0 0 1 1.6-1.4H14z"/>',
-    'bounded-context': '<rect x="1.8" y="1.8" width="12.4" height="12.4" rx="2" stroke-dasharray="2.4 1.9"/><circle cx="8" cy="8" r="2"/>',
-    'functional-requirement': '<path d="M2 4.4l1.3 1.3L5.6 3.3M2 10.4l1.3 1.3 2.3-2.4M8 4.6h6M8 10.6h6"/>',
-    'quality-requirement': '<path d="M2.2 11.8a5.8 5.8 0 1 1 11.6 0"/><path d="M8 11.8l3-3.4"/><circle cx="8" cy="11.8" r="1" fill="currentColor"/><path d="M4.2 7.6l.8.6M8 5.4v1M11.8 7.6l-.8.6"/>',
-    constraint: '<rect x="3" y="7" width="10" height="7.2" rx="1.3"/><path d="M5.3 7V5.1a2.7 2.7 0 0 1 5.4 0V7M8 9.8v1.6"/>',
-    'structured-behaviour': '<rect x="1.6" y="1.8" width="5" height="3.8" rx=".7"/><rect x="9.4" y="10.4" width="5" height="3.8" rx=".7"/><path d="M4.1 5.6v4.6a2 2 0 0 0 2 2h3.3M8 10.6l1.5 1.6L8 13.8"/>',
+    /*KIND_ICONS*/
     other: '<rect x="3" y="3" width="10" height="10" rx="2"/>',
     search: '<circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/>',
     sun: '<circle cx="8" cy="8" r="2.9"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/>',
@@ -3852,7 +3876,9 @@ const script = String.raw`
   if (launch.has('search')) openFind();
   else if (launch.has('keys')) openKeys();
 })();
-`.trim();
+`
+  .replace('    /*KIND_ICONS*/', kindIconLines)
+  .trim();
 
 function token(kind: string): string {
   return `<span class="token k-${escapeHtml(kind)}" data-kind="${escapeHtml(kind)}" title="${escapeHtml(kindLabels[kind] ?? kind)}">${escapeHtml(kindTokens[kind] ?? '?')}</span>`;
