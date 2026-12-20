@@ -283,3 +283,48 @@ describe('parseConfig', () => {
     ]);
   });
 });
+
+describe('extensions.prodshape.evidence', () => {
+  const doc = (body: string) =>
+    `version: v1alpha2\nextensions:\n  prodshape:\n    evidence:\n${body}`;
+
+  it('defaults to no evidence paths and no Explorer URL', () => {
+    expect(defaultConfig().prodshape.evidence).toEqual({ paths: [] });
+  });
+
+  it('reads explicit evidence paths and an Explorer URL', () => {
+    const { config, diagnostics } = parseConfig(
+      doc(
+        '      paths:\n        - evidence/run.json\n      explorer-url: https://example.test/explore/\n',
+      ),
+      '.product/config.yaml',
+    );
+    expect(diagnostics).toEqual([]);
+    expect(config.prodshape.evidence).toEqual({
+      paths: ['evidence/run.json'],
+      'explorer-url': 'https://example.test/explore/',
+    });
+  });
+
+  it.each([
+    ['a bare string', '      paths: run.json\n', 'paths'],
+    ['an empty entry', "      paths:\n        - ''\n", 'paths'],
+    ['a non-http URL', '      explorer-url: javascript:alert(1)\n', 'explorer-url'],
+    ['a malformed URL', '      explorer-url: not a url\n', 'explorer-url'],
+  ])('rejects %s with PRODUCT050 at the key', (_label, body, key) => {
+    const { diagnostics } = parseConfig(doc(body), '.product/config.yaml');
+    expect(diagnostics).toEqual([
+      expect.objectContaining({
+        code: 'PRODUCT050',
+        field: `/extensions/prodshape/evidence/${key}`,
+      }),
+    ]);
+  });
+
+  it('still rejects an unknown key under the namespace', () => {
+    const { diagnostics } = parseConfig(doc('      glob: "**/*.json"\n'), '.product/config.yaml');
+    expect(diagnostics).toEqual([
+      expect.objectContaining({ code: 'PRODUCT050', field: '/extensions/prodshape/evidence/glob' }),
+    ]);
+  });
+});

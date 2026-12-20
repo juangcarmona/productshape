@@ -10,6 +10,7 @@ import {
 } from './commands/change.js';
 import { runCite } from './commands/cite.js';
 import { runEvidenceVerify } from './commands/evidence.js';
+import { runEvidenceCoverage, type CoverageOptions } from './commands/evidence-coverage.js';
 import { runCitationsVerify } from './commands/citations.js';
 import { runContext } from './commands/context.js';
 import { runDrift } from './commands/drift.js';
@@ -749,14 +750,38 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
       },
     );
 
-  program
+  const evidenceCommand = program
     .command('evidence')
-    .description('Inspect claims from external verification providers')
+    .description('Inspect claims from external verification providers');
+  evidenceCommand
     .command('verify')
     .argument('<paths...>', 'explicit evidence JSON documents')
     .option('--format <format>', 'text or json', 'text')
     .action(async (paths: string[], options: { format: 'text' | 'json' }) => {
       capture.code = await runEvidenceVerify(io, paths, options);
+    });
+  evidenceCommand
+    .command('coverage')
+    .description(
+      'Report the recorded test results per verification entry (PDaC 0.5.0 coverage view; derived, read-only, not proof)',
+    )
+    .option('--format <format>', 'text, json, markdown or html (html needs --output)', 'text')
+    .option(
+      '--evidence <path>',
+      'an evidence document to read (repeatable); replaces extensions.prodshape.evidence.paths',
+      (value: string, previous: string[]) => [...previous, value],
+      [],
+    )
+    .option(
+      '--status <statuses>',
+      'artifact statuses to include, comma-separated: active, draft, deprecated, retired',
+      'active',
+    )
+    .option('--output <file>', 'write the result to this file instead of standard output')
+    .option('--explorer-url <url>', 'base URL of the published Product Explorer, for page links')
+    .option('--root <dir>', 'product repository root (default: discovered upward from cwd)')
+    .action(async (options: CoverageOptions) => {
+      capture.code = await runEvidenceCoverage(io, options);
     });
   return program;
 }

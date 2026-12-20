@@ -1,0 +1,88 @@
+{
+  "format": "pdac-verification-evidence/v1alpha1",
+  "provider": "fixture-runner",
+  "run-id": "run-a",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "results": [
+    {
+      "test-id": "shorten.well-formed",
+      "level": "domain",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-SHORTEN",
+          "digest": "sha256:c1b27064260fcd4e344e08ac637ecbc76c59d0021806f8f5f1782e3b666a9143",
+          "anchor": "S1"
+        }
+      ]
+    },
+    {
+      "test-id": "shorten.malformed.passes",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-SHORTEN",
+          "digest": "sha256:c1b27064260fcd4e344e08ac637ecbc76c59d0021806f8f5f1782e3b666a9143",
+          "anchor": "S2"
+        }
+      ]
+    },
+    {
+      "test-id": "shorten.malformed.fails",
+      "level": "integration",
+      "outcome": "failed",
+      "citations": [
+        {
+          "id": "FR-SHORTEN",
+          "digest": "sha256:c1b27064260fcd4e344e08ac637ecbc76c59d0021806f8f5f1782e3b666a9143",
+          "anchor": "S2"
+        }
+      ]
+    },
+    {
+      "test-id": "shorten.query-strings",
+      "level": "manual",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-SHORTEN",
+          "digest": "sha256:c1b27064260fcd4e344e08ac637ecbc76c59d0021806f8f5f1782e3b666a9143"
+        }
+      ]
+    },
+    {
+      "test-id": "behaviour.reject-malformed",
+      "level": "end-to-end",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-REJECT-MALFORMED",
+          "digest": "sha256:2aff29839df04d3210faa90f847068a0d14bfa8d1ade4fb1286d3c0f1b51222b"
+        }
+      ]
+    },
+    {
+      "test-id": "resolve.restart",
+      "level": "domain",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "QR-RESOLVE",
+          "digest": "sha256:2ee795c002e16e6847f2eee912c83efea57f4ddaa215a30a42b629f8559cf3c9"
+        }
+      ]
+    },
+    {
+      "test-id": "behaviour.redirect-chain",
+      "level": "component",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-REDIRECT-CHAIN",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  ]
+}
