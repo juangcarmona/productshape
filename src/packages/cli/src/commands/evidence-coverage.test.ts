@@ -231,6 +231,53 @@ describe('evidence coverage: output', () => {
   });
 });
 
+describe('evidence coverage: --scope', () => {
+  it('limits the view to a bounded context and says it is partial', async () => {
+    const whole = await json();
+    const { code, doc } = await json('--scope', 'BC-SHORTENING');
+    expect(code).toBe(0);
+    expect(doc.scope.requested).toEqual(['BC-SHORTENING']);
+    expect(doc.scope.artifacts).toContain('UC-SHORTEN');
+    expect(doc.scope.artifacts).toContain('FR-SHORTEN');
+    expect(doc.scope.artifacts).toContain('SB-REJECT-MALFORMED');
+    const shown = new Set(doc.entries.map((e: Entry) => e.artifact));
+    expect(shown.has('FR-SHORTEN')).toBe(true);
+    expect(shown.has('QR-RESOLVE')).toBe(false);
+    expect(doc.notices.join(' ')).toContain('Partial view');
+    // A partial view never changes what an entry reports.
+    for (const e of doc.entries)
+      expect(e).toEqual(
+        whole.doc.entries.find(
+          (w: Entry) => w.artifact === e.artifact && w.position === e.position,
+        ),
+      );
+  });
+
+  it('accepts repeated and comma-separated IDs and is byte-identical in any order', async () => {
+    const a = await coverage('--format', 'json', '--scope', 'QR-RESOLVE,FR-SHORTEN');
+    const b = await coverage('--format', 'json', '--scope', 'FR-SHORTEN', '--scope', 'QR-RESOLVE');
+    expect(a.code).toBe(0);
+    expect(a.out.join('\n')).toBe(b.out.join('\n'));
+  });
+
+  it('refuses an ID that is not in the model instead of printing an empty view', async () => {
+    const result = await coverage('--scope', 'FR-NOPE');
+    expect(result.code).toBe(2);
+    expect(result.err.join('\n')).toContain("'FR-NOPE'");
+    expect(result.out).toEqual([]);
+  });
+
+  it('shows the partial-view notice in text, Markdown and HTML', async () => {
+    for (const format of ['text', 'markdown']) {
+      const out = (await coverage('--format', format, '--scope', 'UC-SHORTEN')).out.join('\n');
+      expect(out).toContain('Partial view: limited to UC-SHORTEN');
+    }
+    const file = join(work, 'scoped.html');
+    await coverage('--format', 'html', '--output', file, '--scope', 'UC-SHORTEN');
+    expect(await readFile(file, 'utf8')).toContain('Partial view: limited to UC-SHORTEN');
+  });
+});
+
 describe('evidence coverage: inputs', () => {
   it('reads the configured evidence paths, and explicit --evidence replaces them', async () => {
     expect((await json()).doc.documents.map((d: { file: string }) => d.file)).toEqual([

@@ -9,6 +9,7 @@ import {
   renderCoverageHtml,
   renderCoverageMarkdown,
   renderCoverageText,
+  resolveCoverageScope,
   scanLiveCitations,
   stableJson,
   validateBaseline,
@@ -26,6 +27,8 @@ export interface CoverageOptions {
   format: string;
   evidence: string[];
   status: string;
+  /** Limit the view to these artifacts (and what derives from them). */
+  scope?: string[];
   output?: string;
   explorerUrl?: string;
   root?: string;
@@ -85,6 +88,25 @@ export async function runEvidenceCoverage(io: CliIo, options: CoverageOptions): 
       exitCodes.validationErrors,
     );
   }
+  // A scope names artifacts of this model; a typo must not silently produce an empty view.
+  const scope = [
+    ...new Set(
+      (options.scope ?? [])
+        .flatMap((s) => s.split(','))
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
+  ];
+  if (options.scope?.length && scope.length === 0)
+    throw new CliError('--scope needs at least one artifact ID', exitCodes.invalidInvocation);
+  if (scope.length > 0) {
+    const { unknown } = resolveCoverageScope(baseline.artifacts, scope);
+    if (unknown.length > 0)
+      throw new CliError(
+        `--scope names ${unknown.map((id) => `'${id}'`).join(', ')}, which ${unknown.length === 1 ? 'is' : 'are'} not in this model`,
+        exitCodes.invalidInvocation,
+      );
+  }
   const modelRevision = await gitHead(repo.root);
 
   // Evidence is always named: on the command line (from the working directory) or in
@@ -121,6 +143,7 @@ export async function runEvidenceCoverage(io: CliIo, options: CoverageOptions): 
     artifacts: baseline.artifacts,
     documents,
     statuses,
+    scope,
     modelRevision,
     codeCitations,
   });

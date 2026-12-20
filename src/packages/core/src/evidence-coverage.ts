@@ -102,6 +102,14 @@ export interface UseCaseRollUp {
   rollUp: RollUp;
 }
 
+/** The artifacts a partial view is limited to. Selection only; it never changes an entry's state. */
+export interface CoverageScope {
+  /** The artifact IDs that were asked for, in code-point order. */
+  requested: string[];
+  /** Every artifact the request selected, in code-point order (see `resolveCoverageScope`). */
+  artifacts: string[];
+}
+
 export interface CoverageDocument {
   file: string;
   /** The revision the external run recorded; absent when the document was invalid. */
@@ -115,6 +123,8 @@ export interface CoverageReport {
   statement: string;
   /** The artifact statuses included in this view. */
   statuses: string[];
+  /** Present only for a partial view: what was asked for and the artifacts it selected. */
+  scope?: CoverageScope;
   modelRevision?: string;
   documents: CoverageDocument[];
   notices: string[];
@@ -136,6 +146,11 @@ export interface CoverageInput {
   documents: { file: string; evaluation: EvidenceEvaluation }[];
   /** Artifact statuses to include. Default: active only. */
   statuses?: readonly string[];
+  /**
+   * Limit the view to these artifacts (see `resolveCoverageScope`). Empty or absent: the whole
+   * model. The view then reports `scope` and a notice that it is partial.
+   */
+  scope?: readonly string[];
   modelRevision?: string;
   /**
    * Citations found in consumer documents (not evidence). Only used to say "cited by code" on an
@@ -242,6 +257,55 @@ interface VerificationItem {
   'scenario-ref'?: unknown;
 }
 
+const isRequirementType = (type: string | undefined) =>
+  type === 'functional-requirement' || type === 'quality-requirement';
+
+/**
+ * Select the artifacts a partial view covers. Each requested artifact is selected together with
+ * everything that belongs to it or derives from it (transitively, through `bounded-context` and
+ * `derived-from`) and with the Structured Behaviours that the selected requirements reference by
+ * `scenario-ref`. A bounded context therefore selects its Use Cases, their requirements and those
+ * requirements' scenarios; a requirement selects itself and its scenarios.
+ * This only chooses what to show. It is never used to support an entry, so an entry's state is the
+ * same in a partial view as in the whole one.
+ */
+export function resolveCoverageScope(
+  artifacts: readonly LoadedArtifact[],
+  ids: readonly string[],
+): CoverageScope & { unknown: string[] } {
+  const requested = [...new Set(ids)].sort(compareCodePoints);
+  const known = new Map<string, LoadedArtifact>();
+  for (const artifact of artifacts) if (artifact.id) known.set(artifact.id, artifact);
+  const unknown = requested.filter((id) => !known.has(id));
+  const selected = new Set(requested.filter((id) => known.has(id)));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [id, artifact] of known) {
+      if (selected.has(id)) continue;
+      const from = [artifact.frontmatter['derived-from'], artifact.frontmatter['bounded-context']]
+        .flat()
+        .filter((f): f is string => typeof f === 'string');
+      if (from.some((f) => selected.has(f))) {
+        selected.add(id);
+        grew = true;
+      }
+    }
+  }
+  for (const id of [...selected]) {
+    const artifact = known.get(id);
+    if (!artifact || !isRequirementType(artifact.type)) continue;
+    const items = Array.isArray(artifact.frontmatter.verification)
+      ? (artifact.frontmatter.verification as VerificationItem[])
+      : [];
+    for (const item of items) {
+      const ref = typeof item === 'object' && item !== null ? item['scenario-ref'] : undefined;
+      if (typeof ref === 'string' && known.get(ref)?.type === 'structured-behaviour')
+        selected.add(ref);
+    }
+  }
+  return { requested, artifacts: [...selected].sort(compareCodePoints), unknown };
+}
+
 /**
  * Compute the coverage view. Support follows the specification's rules exactly and is never
  * inferred through relationships; see `CHG-EVIDENCE-COVERAGE` and RFC 0183.
@@ -250,7 +314,12 @@ export function computeEvidenceCoverage(input: CoverageInput): CoverageReport {
   const statuses = [...new Set(input.statuses?.length ? input.statuses : ['active'])].sort(
     (a, b) => coverageStatuses.indexOf(a as never) - coverageStatuses.indexOf(b as never),
   );
-  const included = (artifact: LoadedArtifact) => statuses.includes(artifact.status ?? '');
+  const scope = input.scope?.length
+    ? resolveCoverageScope(input.artifacts, input.scope)
+    : undefined;
+  const scoped = scope ? new Set(scope.artifacts) : undefined;
+  const included = (artifact: LoadedArtifact) =>
+    statuses.includes(artifact.status ?? '') && (!scoped || scoped.has(artifact.id ?? ''));
 
   // ---- supporting results, keyed by the citation that links them to an artifact ----
   const unanchored = new Map<string, Support[]>();
@@ -425,6 +494,8 @@ export function computeEvidenceCoverage(input: CoverageInput): CoverageReport {
   const useCases: UseCaseRollUp[] = [];
   for (const artifact of byId) {
     if (artifact.type !== 'use-case') continue;
+    // A Use Case outside the scope would show counts for only the requirements that happen to be in it.
+    if (scoped && !scoped.has(artifact.id!)) continue;
     for (const status of statuses) {
       const derived = byId
         .filter(
@@ -458,10 +529,27 @@ export function computeEvidenceCoverage(input: CoverageInput): CoverageReport {
     summary[status] = rollUp;
   }
 
+  if (scope) {
+    for (const id of scope.unknown)
+      warnings.push(`--scope names '${id}', which is not an artifact of this model.`);
+    const byArtifact = new Map(byId.map((a) => [a.id!, a]));
+    for (const id of scope.requested) {
+      const status = byArtifact.get(id)?.status;
+      if (status !== undefined && !statuses.includes(status))
+        notices.push(
+          `${id} is ${status}, so --status ${statuses.join(',')} leaves it out of this view.`,
+        );
+    }
+    notices.push(
+      `Partial view: limited to ${scope.requested.join(', ')} (${scope.artifacts.length} artifacts). Counts cover only these artifacts and say nothing about the rest of the model.`,
+    );
+  }
+
   return {
     schema: coverageSchemaId,
     statement: coverageStatement,
     statuses,
+    ...(scope ? { scope: { requested: scope.requested, artifacts: scope.artifacts } } : {}),
     ...(input.modelRevision ? { modelRevision: input.modelRevision } : {}),
     documents,
     notices,

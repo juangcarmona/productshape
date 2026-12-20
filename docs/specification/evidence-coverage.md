@@ -15,12 +15,25 @@ The command is derived and read-only. It reads the model and the evidence docume
 | `--format <format>` | `text` (default), `json`, `markdown` or `html`. `html` needs `--output`. |
 | `--evidence <path>` | An evidence document to read. Repeatable. Relative paths resolve from the working directory. When present, it replaces the configured paths. |
 | `--status <statuses>` | Artifact statuses to include, comma-separated from `active`, `draft`, `deprecated`, `retired`. Default `active`. Other statuses are shown as separate groups after the active one, never mixed into its counts. |
+| `--scope <ids>` | Limit the view to these artifact IDs (repeatable or comma-separated). See [Partial views](#partial-views). |
 | `--output <file>` | Write the result to this file instead of standard output. |
 | `--explorer-url <url>` | Base URL of a published Product Explorer. Each artifact on the page links to `<url>#/artifacts/<ID>`. Without it the page has no links. |
 | `--root <dir>` | Product repository root, as for the other commands. |
 | `--spec-version <0.5.0>` | Global option. Coverage views are defined by 0.5.0; any other pair is refused with exit code `2` before the model or any evidence is read. A repository that selects nothing applies 0.3.0, so pass `--spec-version 0.5.0` explicitly. |
 
 Evidence documents are always named, never discovered: the Verification Evidence chapter forbids scanning arbitrary JSON as evidence. The global `--current-evidence` option is unrelated and keeps its meaning for `citations verify` and `change apply`.
+
+## Partial views
+
+`--scope` limits the view to part of the model, for example one bounded context, one Use Case or one requirement, so a run can answer a narrower question. Each ID is selected together with what belongs to it or derives from it:
+
+- a bounded context selects the artifacts whose `bounded-context` names it;
+- anything derived from a selected artifact (`derived-from`) is selected, transitively;
+- the Structured Behaviours that a selected requirement references with `scenario-ref` are selected.
+
+The selection only chooses what to show. An entry has the same state in a partial view as in the whole one, because support is never inferred through these relationships. A Use Case appears with counts only when the Use Case itself is selected, so its counts never describe part of its requirements. `--status` still applies: an ID whose status is left out is named in a notice.
+
+A partial view says so. The JSON carries `scope` (`requested`, in code-point order, and every selected `artifacts` ID) only when `--scope` is used, every format carries a "Partial view" notice, and its counts say nothing about the rest of the model. An ID that is not in the model is refused (exit 2) instead of printing an empty view. The same IDs in any order give byte-identical output.
 
 ## Configuration
 

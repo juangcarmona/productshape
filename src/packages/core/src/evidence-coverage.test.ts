@@ -412,3 +412,88 @@ describe('parseCoverageStatuses', () => {
     expect(parseCoverageStatuses('').error).toBeDefined();
   });
 });
+
+describe('partial views (--scope)', () => {
+  const withContext = () =>
+    model()
+      .map((a) =>
+        a.id === 'UC-ONE' ? artifact('UC-ONE', 'use-case', { 'bounded-context': 'BC-X' }) : a,
+      )
+      .concat(artifact('BC-X', 'bounded-context'));
+  const claims: Claim[] = [
+    { testId: 'a', cites: [['FR-A', 'S1', 'current']] },
+    { testId: 'b', outcome: 'failed', cites: [['SB-ONE', undefined, 'current']] },
+    { testId: 'c', cites: [['QR-ONLY-ANCHORED', 'P1', 'current']] },
+  ];
+  const ids = (report: ReturnType<typeof computeEvidenceCoverage>) => [
+    ...new Set(report.entries.map((e) => e.artifact)),
+  ];
+
+  it('does not report a scope for the whole model', () => {
+    const report = run(claims);
+    expect(report).not.toHaveProperty('scope');
+    expect(report.notices.join(' ')).not.toContain('Partial view');
+  });
+
+  it('limits a requirement to itself and the scenarios it references', () => {
+    const report = run(claims, { scope: ['FR-A'] });
+    expect(ids(report)).toEqual(['FR-A', 'SB-ONE']);
+    expect(report.scope).toEqual({ requested: ['FR-A'], artifacts: ['FR-A', 'SB-ONE'] });
+    expect(report.requirements.map((r) => r.artifact)).toEqual(['FR-A']);
+    expect(report.notices.join(' ')).toContain('Partial view: limited to FR-A');
+  });
+
+  it('selects the requirements of a Use Case and rolls the Use Case up', () => {
+    const report = run(claims, { scope: ['UC-ONE'], statuses: ['active', 'draft'] });
+    expect(ids(report)).toEqual(['FR-A', 'FR-DRAFT', 'SB-ONE']);
+    expect(report.useCases.map((u) => [u.artifact, u.entriesStatus])).toEqual([
+      ['UC-ONE', 'active'],
+      ['UC-ONE', 'draft'],
+    ]);
+  });
+
+  it('selects everything that belongs to a bounded context', () => {
+    const report = run(claims, { scope: ['BC-X'] }, withContext());
+    expect(ids(report)).toEqual(['FR-A', 'SB-ONE']);
+    expect(report.scope?.artifacts).toEqual(['BC-X', 'FR-A', 'FR-DRAFT', 'SB-ONE', 'UC-ONE']);
+    expect(report.useCases.map((u) => u.artifact)).toEqual(['UC-ONE']);
+  });
+
+  it('never changes the state of an entry, and never counts what is outside the scope', () => {
+    const whole = run(claims);
+    const partial = run(claims, { scope: ['FR-A'] });
+    for (const e of partial.entries)
+      expect(e).toEqual(
+        whole.entries.find((w) => w.artifact === e.artifact && w.position === e.position),
+      );
+    // The Use Case is outside the scope, so it must not appear with counts for part of its requirements.
+    expect(partial.useCases).toEqual([]);
+    expect(partial.summary.active?.entries).toBe(partial.entries.length);
+  });
+
+  it('keeps a current failed result of a scoped entry in view', () => {
+    const report = run(claims, { scope: ['SB-ONE'] });
+    expect(entry(report, 'SB-ONE', 1)).toMatchObject({ state: 'failing' });
+  });
+
+  it('is independent of the order and repetition of the requested IDs', () => {
+    const a = run(claims, { scope: ['UC-ONE', 'QR-ONLY-ANCHORED', 'UC-ONE'] });
+    const b = run(claims, { scope: ['QR-ONLY-ANCHORED', 'UC-ONE'] });
+    expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+    expect(a.scope?.requested).toEqual(['QR-ONLY-ANCHORED', 'UC-ONE']);
+  });
+
+  it('says when the status filter leaves a requested artifact out', () => {
+    const report = run(claims, { scope: ['FR-DRAFT'] });
+    expect(report.entries).toEqual([]);
+    expect(report.notices.join(' ')).toContain(
+      'FR-DRAFT is draft, so --status active leaves it out',
+    );
+  });
+
+  it('warns about an ID that is not in the model', () => {
+    const report = run(claims, { scope: ['FR-NOPE'] });
+    expect(report.warnings.join(' ')).toContain("'FR-NOPE'");
+    expect(report.entries).toEqual([]);
+  });
+});

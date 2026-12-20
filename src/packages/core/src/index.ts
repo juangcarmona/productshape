@@ -247,6 +247,7 @@ export {
   entryStateLabels,
   entryStates,
   parseCoverageStatuses,
+  resolveCoverageScope,
 } from './evidence-coverage.js';
 export type {
   CoverageDocument,
@@ -254,6 +255,7 @@ export type {
   CoverageInput,
   CoverageReport,
   CoverageResult,
+  CoverageScope,
   EntryState,
   RequirementLevelResult,
   RollUp,

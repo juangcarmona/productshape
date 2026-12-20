@@ -777,6 +777,12 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
       'artifact statuses to include, comma-separated: active, draft, deprecated, retired',
       'active',
     )
+    .option(
+      '--scope <ids>',
+      'limit the view to these artifact IDs and what derives from them (repeatable or comma-separated); a partial view, not a verdict on the rest',
+      (value: string, previous: string[]) => [...previous, value],
+      [],
+    )
     .option('--output <file>', 'write the result to this file instead of standard output')
     .option('--explorer-url <url>', 'base URL of the published Product Explorer, for page links')
     .option('--root <dir>', 'product repository root (default: discovered upward from cwd)')
