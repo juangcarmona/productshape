@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { explorerDataJson, metaPairs, shiftHeadings, sortedByKind, textLines } from './data.js';
-import { kindAggregate } from './overview.js';
+import { kindAggregate } from './overview-fragments.js';
 import { compileGraph } from '../graph.js';
 import { artifact } from '../test-support.js';
 
@@ -18,6 +18,16 @@ describe('sortedByKind', () => {
     ]);
     expect([...groups.keys()]).toEqual(['actor', 'use-case', 'alpha-kind', 'zeta-kind']);
     expect(groups.get('use-case')!.map((a) => a.id)).toEqual(['UC-A', 'UC-B']);
+  });
+
+  it('leaves out artifacts that have no ID or no kind, and kinds with no members', () => {
+    const groups = sortedByKind([
+      artifact('ACT-A', 'actor', {}),
+      artifact('ACT-B', 'actor', {}, { id: undefined }),
+      artifact('UC-A', 'use-case', {}, { type: undefined }),
+    ]);
+    expect([...groups.keys()]).toEqual(['actor']);
+    expect(groups.get('actor')!.map((a) => a.id)).toEqual(['ACT-A']);
   });
 });
 
@@ -51,6 +61,16 @@ describe('metaPairs and textLines', () => {
 describe('shiftHeadings', () => {
   it('moves headings down two levels and clamps at h6', () => {
     expect(shiftHeadings('<h1>a</h1><h2>b</h2><h5>c</h5>')).toBe('<h3>a</h3><h4>b</h4><h6>c</h6>');
+  });
+
+  it('shifts a heading that carries attributes, and keeps them', () => {
+    expect(shiftHeadings('<h1 id="purpose">a</h1>')).toBe('<h3 id="purpose">a</h3>');
+  });
+
+  it('leaves alone tags that only start like a heading', () => {
+    expect(shiftHeadings('<header><hr><h1>a</h1></header>')).toBe(
+      '<header><hr><h3>a</h3></header>',
+    );
   });
 });
 

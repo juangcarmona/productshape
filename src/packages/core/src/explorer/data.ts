@@ -45,9 +45,10 @@ export function sortedByKind(artifacts: LoadedArtifact[]): Map<string, LoadedArt
  * skipping a level: h2 (the convention artifact bodies use) becomes h4, and deeper levels clamp at h6.
  */
 export function shiftHeadings(html: string): string {
-  return html.replace(/<(\/?)h([1-6])>/g, (_, slash: string, level: string) => {
+  // Only the tag name changes, so attributes survive; the lookahead keeps <header> and <hr> out.
+  return html.replace(/<(\/?)h([1-6])(?=[\s>])/g, (_, slash: string, level: string) => {
     const shifted = Math.min(6, Number(level) + 2);
-    return `<${slash}h${shifted}>`;
+    return `<${slash}h${shifted}`;
   });
 }
 

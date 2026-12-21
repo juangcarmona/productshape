@@ -2,7 +2,11 @@ import type { ProductGraph } from '../graph.js';
 import { escapeHtml } from '../markdown.js';
 import { kindLabels, kindTokens } from './theme.js';
 
-/** Fragments of the opening document: kind tokens, the kind-level aggregate, its grid and map boxes. */
+/**
+ * Server-rendered fragments of the Overview, the view the page opens on: kind tokens, the kind-level
+ * aggregate, its grid and map boxes. The Overview's client code is in client/overview-map.ts and
+ * client/overview-entry-points.ts.
+ */
 
 export function token(kind: string): string {
   return `<span class="token k-${escapeHtml(kind)}" data-kind="${escapeHtml(kind)}" title="${escapeHtml(kindLabels[kind] ?? kind)}">${escapeHtml(kindTokens[kind] ?? '?')}</span>`;
@@ -18,8 +22,8 @@ export interface AggregateRow {
 /** Aggregate the relationships by source kind, relationship type and target kind, with counts. */
 export function kindAggregate(graph: ProductGraph): AggregateRow[] {
   const kindOf = new Map(graph.nodes.map((n) => [n.id, n.type]));
-  // Keyed by the triple itself rather than a delimited string: no separator to choose, nothing to
-  // parse back, and the source stays plain text.
+  // Keyed by the triple joined with U+0000, which kind and relationship names do not contain, so two
+  // different triples never share a key. Written as an escape so the source stays plain text.
   const counts = new Map<string, AggregateRow>();
   for (const edge of graph.edges) {
     const from = kindOf.get(edge.from);

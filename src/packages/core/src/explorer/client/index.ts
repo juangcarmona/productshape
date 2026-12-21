@@ -11,7 +11,7 @@ import { focus } from './focus.js';
 import { columns } from './columns.js';
 import { mapEvents } from './map-events.js';
 import { search } from './search.js';
-import { entryPoints } from './entry-points.js';
+import { overviewEntryPoints } from './overview-entry-points.js';
 import { init } from './init.js';
 
 /**
@@ -38,7 +38,7 @@ const parts = [
   columns,
   mapEvents,
   search,
-  entryPoints,
+  overviewEntryPoints,
   init,
 ];
 
