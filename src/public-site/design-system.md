@@ -12,7 +12,7 @@ The Product Explorer is the reference implementation for ProductShape's compact 
 
 ## Core tokens
 
-The exact Explorer values live in `src/packages/core/src/explorer.ts`. The public site maps them to its `--paper`, `--surface`, `--ink`, `--text`, `--muted`, `--line`, `--accent` and `--code` aliases in `assets/site.css`.
+The exact Explorer values live in `src/packages/core/src/explorer/theme.ts` (tokens) and `src/packages/core/src/explorer/style.ts` (stylesheet). The public site maps them to its `--paper`, `--surface`, `--ink`, `--text`, `--muted`, `--line`, `--accent` and `--code` aliases in `assets/site.css`.
 
 | Role            | Light     | Dark      |
 | --------------- | --------- | --------- |
@@ -74,7 +74,7 @@ Product Explorer identity is configurable at generation time: `prodshape graph -
 
 ## Reference implementation
 
-- Explorer tokens, SVG symbols, list and shell: `src/packages/core/src/explorer.ts`.
+- Explorer tokens and kind icons: `src/packages/core/src/explorer/theme.ts`; stylesheet: `explorer/style.ts`; client application, split by section into ordered parts: `explorer/client/`; page assembly: `src/packages/core/src/explorer.ts`.
 - Public site aliases and component styles: `src/public-site/assets/site.css`.
 - ArcShape's standalone architecture reader: sibling repository `arcshape/tools/arc42-site/shell.mjs`.
 
