@@ -4,9 +4,9 @@ import { renderMarkdown } from '../markdown.js';
 import type { LoadedArtifact } from '../model.js';
 import { kindLabels, kindOrder, kindTokens } from './theme.js';
 
-/** The inert data region the page renders from, and the helpers that shape it. */
+/** The inert data region the page renders from, including each artifact's rendered body, and the helpers that shape it. */
 
-export function metaValue(value: unknown): string {
+function metaValue(value: unknown): string {
   if (Array.isArray(value)) return value.map((item) => metaValue(item)).join(', ');
   if (value !== null && typeof value === 'object') {
     return Object.entries(value as Record<string, unknown>)

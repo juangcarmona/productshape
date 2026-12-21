@@ -74,7 +74,7 @@ Product Explorer identity is configurable at generation time: `prodshape graph -
 
 ## Reference implementation
 
-- Explorer tokens and kind icons: `src/packages/core/src/explorer/theme.ts`; stylesheet: `explorer/style.ts`; client application, one file per section: `explorer/client/`; page assembly: `src/packages/core/src/explorer.ts`.
+- Explorer tokens and kind icons: `src/packages/core/src/explorer/theme.ts`; stylesheet: `explorer/style.ts`; client application, split by section into ordered parts: `explorer/client/`; page assembly: `src/packages/core/src/explorer.ts`.
 - Public site aliases and component styles: `src/public-site/assets/site.css`.
 - ArcShape's standalone architecture reader: sibling repository `arcshape/tools/arc42-site/shell.mjs`.
 

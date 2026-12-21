@@ -27,7 +27,7 @@ import {
  *
  * Deterministic by construction: fixed kind order, ID-sorted artifacts, LF line endings, no
  * timestamps, no randomness. Determinism is a property of the file, so rendering on demand does not
- * weaken it. The only scripts are the inert JSON data block and the static application block below.
+ * weaken it. The only scripts are the inert JSON data block and the static application block (explorer/client/).
  */
 
 // The theme and helpers live in ./explorer/; this file stays the public entry point.

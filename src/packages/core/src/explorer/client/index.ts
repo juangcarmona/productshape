@@ -19,8 +19,7 @@ import { init } from './init.js';
  * One router owns every state transition; views render from the inert data on demand; nothing is
  * persisted anywhere but the address; text is written with textContent and only the Markdown the
  * generator already escaped is assigned as HTML.
- */
-/*
+ *
  * The parts run as one script inside one function scope, in this order. Order is a hard dependency:
  * every part reads variables and functions the parts before it declare. Each part's literal starts
  * with a newline after its backtick, which is dropped when the parts are joined, so the joined

@@ -17,7 +17,7 @@ import { loadEvidence } from '../verification-evidence.js';
  * QR-DETERMINISM). These pins record the sha256 of the generated page for fixed inputs, and of the
  * stylesheet and client script on their own, so a refactor that moves code cannot change a byte
  * unnoticed. The inputs are fixtures and examples, not this repository's model, so a product change
- * does not move them.
+ * does not move them. Editing examples/shop or the evidence-coverage fixture does, on purpose.
  *
  * When a change alters the page on purpose, refresh the pins and review the JSON diff:
  *   UPDATE_EXPLORER_PINS=1 pnpm vitest run src/packages/core/src/explorer/output-stability.test.ts
@@ -26,13 +26,17 @@ import { loadEvidence } from '../verification-evidence.js';
 const repoRoot = fileURLToPath(new URL('../../../../../', import.meta.url));
 const pinsFile = fileURLToPath(new URL('./output-stability.json', import.meta.url));
 const update = process.env['UPDATE_EXPLORER_PINS'] === '1';
+// Rewriting the pins always passes, so it is refused where the pins are meant to be checked.
+if (update && process.env['CI']) throw new Error('UPDATE_EXPLORER_PINS is refused when CI is set');
 
 const sha = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex');
 
 function between(html: string, open: string, close: string): string {
   const start = html.indexOf(open);
   if (start < 0) throw new Error(`missing ${open}`);
-  return html.slice(start + open.length, html.indexOf(close, start + open.length));
+  const end = html.indexOf(close, start + open.length);
+  if (end < 0) throw new Error(`missing ${close}`);
+  return html.slice(start + open.length, end);
 }
 
 const minimal = [
