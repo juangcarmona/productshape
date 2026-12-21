@@ -31,6 +31,6 @@
 
 ## 5. Verification
 
-- [ ] 5.1 Run `pnpm verify`, `prodshape validate`, `prodshape change validate` and `prodshape citations verify --provider openspec` for this change's documents. Verify that all pass and that the counts are no worse than main.
-- [ ] 5.2 Generate this repository's Explorer before and after the change with the same revision and confirm the files are byte-identical with `cmp`.
+- [x] 5.1 Run `pnpm verify`, `prodshape validate`, `prodshape change validate` and `prodshape citations verify --provider openspec` for this change's documents. Verify that all pass and that the counts are no worse than main.
+- [x] 5.2 Generate this repository's Explorer before and after the change with the same revision and confirm the files are byte-identical with `cmp`.
 - [ ] 5.3 Open the pull request, recording what was verified and what was not (no independent review, nothing released).
