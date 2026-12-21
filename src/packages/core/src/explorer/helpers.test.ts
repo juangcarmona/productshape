@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  explorerDataJson,
-  kindAggregate,
-  metaPairs,
-  shiftHeadings,
-  sortedByKind,
-  textLines,
-} from '../explorer.js';
+import { explorerDataJson, metaPairs, shiftHeadings, sortedByKind, textLines } from './data.js';
+import { kindAggregate } from './overview.js';
 import { compileGraph } from '../graph.js';
 import { artifact } from '../test-support.js';
 

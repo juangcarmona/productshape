@@ -6,7 +6,7 @@
  * unit of status is the verification entry; Use Cases and bounded contexts get counts only. No
  * surface labels anything implemented, complete, done or proof, and the maps are untouched.
  */
-import { escapeHtml } from './markdown.js';
+import { escapeHtml } from '../markdown.js';
 import {
   entryStateLabels,
   entryStates,
@@ -14,9 +14,9 @@ import {
   type CoverageReport,
   type RollUp,
   type StateCounts,
-} from './evidence-coverage.js';
-import { entryLabel } from './evidence-coverage-render.js';
-import type { LoadedArtifact } from './model.js';
+} from '../evidence-coverage.js';
+import { entryLabel } from '../evidence-coverage-render.js';
+import type { LoadedArtifact } from '../model.js';
 
 const emptyStates = (): StateCounts => ({ passing: 0, failing: 0, outdated: 0, 'no-evidence': 0 });
 

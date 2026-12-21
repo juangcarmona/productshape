@@ -11,10 +11,10 @@
 
 ## 2. Server modules
 
-- [ ] 2.1 Move the theme constants and `kindIconPaths` to `explorer/theme.ts`, re-exported from `explorer.ts`. Verify that the pins, `evidence-coverage-html` tests and the typecheck pass.
-- [ ] 2.2 Move the stylesheet to `explorer/style.ts`. Verify that the stylesheet pin and the page pins pass.
-- [ ] 2.3 Move the payload helpers to `explorer/data.ts` and the aggregate, grid, token and map-box helpers to `explorer/overview.ts`, pointing the 1.3 tests at the new modules. Verify that the pins and unit tests pass.
-- [ ] 2.4 Move `explorer-evidence.ts` to `explorer/evidence.ts`. Verify that the evidence pin and `graph-evidence.test.ts` pass.
+- [x] 2.1 Move the theme constants and `kindIconPaths` to `explorer/theme.ts`, re-exported from `explorer.ts`. Verify that the pins, `evidence-coverage-html` tests and the typecheck pass.
+- [x] 2.2 Move the stylesheet to `explorer/style.ts`. Verify that the stylesheet pin and the page pins pass.
+- [x] 2.3 Move the payload helpers to `explorer/data.ts` and the aggregate, grid, token and map-box helpers to `explorer/overview.ts`, pointing the 1.3 tests at the new modules. Verify that the pins and unit tests pass.
+- [x] 2.4 Move `explorer-evidence.ts` to `explorer/evidence.ts`. Verify that the evidence pin and `graph-evidence.test.ts` pass.
 
 ## 3. Client chunks
 
