@@ -2,7 +2,13 @@ import type { ProductGraph } from './graph.js';
 import { escapeHtml } from './markdown.js';
 import type { LoadedArtifact } from './model.js';
 import { explorerDataJson, sortedByKind } from './explorer/data.js';
-import { kindAggregate, kindAggregateRows, kindGrid, mapBox, token } from './explorer/overview.js';
+import {
+  kindAggregate,
+  kindAggregateRows,
+  kindGrid,
+  mapBox,
+  token,
+} from './explorer/overview-fragments.js';
 import { style } from './explorer/style.js';
 import { clientScript } from './explorer/client/index.js';
 import { kindLabels } from './explorer/theme.js';

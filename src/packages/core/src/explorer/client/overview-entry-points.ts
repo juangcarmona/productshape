@@ -1,5 +1,5 @@
 // Part of the Product Explorer client script; see ./index.ts for how the parts are joined.
-export const entryPoints = String.raw`
+export const overviewEntryPoints = String.raw`
   /* --------------------------------------------------------------- overview */
 
   var entryBuilt = false;
