@@ -1,16 +1,12 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import {
-  computeEvidenceCoverage,
-  contractPair,
   gitHead,
-  loadEvidence,
   parseCoverageStatuses,
   renderCoverageHtml,
   renderCoverageMarkdown,
   renderCoverageText,
   resolveCoverageScope,
-  scanLiveCitations,
   stableJson,
   validateBaseline,
   type CoverageReport,
@@ -22,6 +18,7 @@ import {
   resolveRepository,
   type CliIo,
 } from '../context.js';
+import { computeCoverageFor, requireCoverageContract } from './coverage-input.js';
 
 export interface CoverageOptions {
   format: string;
@@ -58,13 +55,8 @@ export async function runEvidenceCoverage(io: CliIo, options: CoverageOptions): 
   if (error) throw new CliError(error, exitCodes.invalidInvocation);
 
   const repo = await resolveRepository(io, options.root, options.format as 'text' | 'json');
-  const contract = contractPair(repo);
   // Coverage views are defined by PDaC 0.5.0. Refuse before reading the model or any evidence.
-  if (contract.specification !== '0.5.0')
-    throw new CliError(
-      `Coverage views are defined by PDaC 0.5.0, but this invocation applies specification ${contract.specification}. Select it with --spec-version 0.5.0.`,
-      exitCodes.invalidInvocation,
-    );
+  const contract = requireCoverageContract(repo);
   let explorerUrl = options.explorerUrl ?? repo.config.prodshape.evidence['explorer-url'];
   if (explorerUrl !== undefined) {
     try {
@@ -109,43 +101,12 @@ export async function runEvidenceCoverage(io: CliIo, options: CoverageOptions): 
   }
   const modelRevision = await gitHead(repo.root);
 
-  // Evidence is always named: on the command line (from the working directory) or in
-  // configuration (from the configuration root). Nothing is discovered.
-  const selected =
-    options.evidence.length > 0
-      ? options.evidence.map((path) => resolve(io.cwd, path))
-      : repo.config.prodshape.evidence.paths.map((path) => resolve(repo.root, path));
-  const documents = [];
-  for (const absolute of [...new Set(selected)]) {
-    const inside = relative(repo.root, absolute);
-    const file =
-      inside && !inside.startsWith('..') && !isAbsolute(inside)
-        ? inside.split(sep).join('/')
-        : absolute.split(sep).join('/');
-    documents.push({
-      file,
-      evaluation: await loadEvidence(absolute, file, baseline.artifacts, modelRevision),
-    });
-  }
-
-  // Only to say "cited by code" on an entry without evidence; it never supports an entry.
-  let codeCitations: { id: string; anchor?: string }[] = [];
-  try {
-    codeCitations = (await scanLiveCitations(repo, baseline.artifacts)).records.map((r) => ({
-      id: r.id,
-      ...(r.anchor !== undefined ? { anchor: r.anchor } : {}),
-    }));
-  } catch {
-    // The note is informational; a consumer scan failure must not hide the coverage.
-  }
-
-  const report = computeEvidenceCoverage({
-    artifacts: baseline.artifacts,
-    documents,
+  const report = await computeCoverageFor(io, repo, baseline.artifacts, {
+    evidence: options.evidence,
+    fromConfig: true,
     statuses,
     scope,
     modelRevision,
-    codeCitations,
   });
   let output: string;
   if (options.format === 'json') output = coverageJson(report, contract);

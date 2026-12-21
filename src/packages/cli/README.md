@@ -50,6 +50,7 @@ prodshape recover report                    # final recovery report; candidates 
 prodshape citations verify                  # check citations in consumer documents
 prodshape --spec-version 0.5.0 evidence coverage   # recorded test results per verification entry (derived, read-only)
 prodshape --spec-version 0.5.0 evidence coverage --scope BC-SHORTENING   # the same view, limited to one bounded context
+prodshape --spec-version 0.5.0 graph --format html --evidence-from-config # the Product Explorer with recorded test results
 prodshape doctor                            # repository health
 ```
 
