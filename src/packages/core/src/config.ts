@@ -58,6 +58,18 @@ export interface ProdshapeSettings {
      */
     'consumer-roots': string[];
   };
+  /**
+   * Inputs of `evidence coverage`. Both are read-only: the command opens the listed documents and
+   * never writes beside them. Explicit evidence paths on the command line replace `paths`; the
+   * documents are always named, never discovered, because Verification Evidence forbids scanning
+   * arbitrary JSON as evidence.
+   */
+  evidence: {
+    /** Evidence documents to read, resolved from the configuration root. */
+    paths: string[];
+    /** Base URL of a published Product Explorer, for the artifact links on the coverage page. */
+    'explorer-url'?: string;
+  };
 }
 
 /**
@@ -97,6 +109,9 @@ function defaultProdshapeSettings(): ProdshapeSettings {
     },
     citations: {
       'consumer-roots': ['openspec'],
+    },
+    evidence: {
+      paths: [],
     },
   };
 }
@@ -173,7 +188,7 @@ function parseProdshapeSettings(raw: unknown, out: Violation[]): ProdshapeSettin
     return settings;
   }
   const record = raw as Record<string, unknown>;
-  const knownKeys = new Set(['generated', 'integrations', 'citations']);
+  const knownKeys = new Set(['generated', 'integrations', 'citations', 'evidence']);
   for (const key of Object.keys(record)) {
     if (!knownKeys.has(key)) {
       out.push({ path: appendPointerToken(nsPointer, key), message: `Unknown key '${ns}.${key}'` });
@@ -290,6 +305,45 @@ function parseProdshapeSettings(raw: unknown, out: Violation[]): ProdshapeSettin
         settings.citations['consumer-roots'] = roots as string[];
       }
     }
+  }
+
+  const evidence = section('evidence');
+  if (evidence) {
+    // A misspelt key here would silently select no evidence at all, so unknown keys are refused.
+    for (const key of Object.keys(evidence)) {
+      if (key !== 'paths' && key !== 'explorer-url') {
+        out.push({
+          path: appendPointerToken(appendPointerToken(nsPointer, 'evidence'), key),
+          message: `Unknown key '${ns}.evidence.${key}'`,
+        });
+      }
+    }
+    const paths = evidence.paths;
+    if (paths !== undefined) {
+      if (
+        !Array.isArray(paths) ||
+        paths.some((entry) => typeof entry !== 'string' || entry.length === 0)
+      ) {
+        out.push({
+          path: appendPointerToken(appendPointerToken(nsPointer, 'evidence'), 'paths'),
+          message: `'${ns}.evidence.paths' must be a list of non-empty strings`,
+        });
+      } else {
+        settings.evidence.paths = paths as string[];
+      }
+    }
+    readString(evidence, 'evidence', 'explorer-url', (v) => {
+      try {
+        const url = new URL(v);
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('scheme');
+        settings.evidence['explorer-url'] = v;
+      } catch {
+        out.push({
+          path: appendPointerToken(appendPointerToken(nsPointer, 'evidence'), 'explorer-url'),
+          message: `'${ns}.evidence.explorer-url' must be an http or https URL`,
+        });
+      }
+    });
   }
 
   return settings;

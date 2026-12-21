@@ -48,6 +48,8 @@ prodshape recover next | mark | check       # bounded batches (tier-ordered), pe
 prodshape recover unmark --source <id>      # retract a wrong finding; session state is never edited by hand
 prodshape recover report                    # final recovery report; candidates stay proposed under CHG-INITIAL
 prodshape citations verify                  # check citations in consumer documents
+prodshape --spec-version 0.5.0 evidence coverage   # recorded test results per verification entry (derived, read-only)
+prodshape --spec-version 0.5.0 evidence coverage --scope BC-SHORTENING   # the same view, limited to one bounded context
 prodshape doctor                            # repository health
 ```
 

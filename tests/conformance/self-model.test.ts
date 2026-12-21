@@ -48,6 +48,8 @@ const expectedIds: Record<string, string[]> = {
     // Added by CHG-ARC42-SNAPSHOT-001 (publication surfaces).
     'UC-ENGINEERING-PORTAL',
     'UC-PUBLIC-SITE',
+    // Added by CHG-EVIDENCE-COVERAGE (recorded test results per verification entry).
+    'UC-EVIDENCE-COVERAGE',
   ],
   'business-rule': [
     'BR-CANONICAL',
@@ -132,6 +134,8 @@ const expectedIds: Record<string, string[]> = {
     'FR-RELEASE',
     // Added by CHG-ARC42-SNAPSHOT-001 (publication surfaces).
     'FR-ENGINEERING-PORTAL',
+    // Added by CHG-EVIDENCE-COVERAGE (recorded test results per verification entry).
+    'FR-EVIDENCE-COVERAGE',
     'FR-PUBLIC-SITE',
   ],
   'quality-requirement': [

@@ -1,0 +1,7 @@
+version: v1alpha2
+product-root: product
+extensions:
+  prodshape:
+    evidence:
+      paths:
+        - evidence/run-a.json
