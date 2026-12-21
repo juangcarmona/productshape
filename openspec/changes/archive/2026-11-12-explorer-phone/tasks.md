@@ -22,7 +22,7 @@
 - [x] 3.1 Stick the Reader bar to the top of the detail on a phone.
 - [x] 3.2 Step to the next or previous artifact on a horizontal swipe, ignoring vertical scrolls and scrollable content.
 
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 
 ## 4. Verification
 

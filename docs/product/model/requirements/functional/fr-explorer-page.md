@@ -13,6 +13,7 @@ verification:
   - scenario: Regenerating from identical model content yields a byte-identical file
   - scenario: Generation reports parse diagnostics and never emits a Product Explorer that silently omits artifacts
   - scenario: Generation writes `explorer.html` and removes a `snapshot.html` that an earlier release left in the generated-output area
+  - scenario: Generating without evidence yields a page that carries no evidence data; generating with the same model and the same evidence documents yields a byte-identical file
 ---
 
 ## Requirement
@@ -20,6 +21,8 @@ verification:
 The product MUST generate a Product Explorer from the authored product model with a single CLI command. The output MUST be exactly one self-contained HTML file: no external scripts, styles, fonts, images or data are fetched at open time, and the page MUST function completely when opened from local disk without any server. The page MUST record the source revision of the model it was generated from, visibly to the reader. Generation MUST be deterministic — identical model content MUST yield a byte-identical file — and MUST never modify any authored file. When artifacts cannot be parsed, generation MUST report diagnostics rather than emit a page that silently omits part of the model.
 
 The file is `explorer.html` in the generated-output area. Releases before the Product Explorer name wrote `snapshot.html`; generation MUST remove that file when it finds it, so a repository never carries two generated pages of which one is stale.
+
+Generation MAY be given explicitly selected Verification Evidence documents, as FR-EXPLORER-RECORDED-RESULTS defines. Without them, the page MUST carry no evidence data and no recorded-results surface. With them, determinism covers the model content and the bytes of the selected evidence documents together, and the page MUST record which evidence revision it reports alongside the model revision.
 
 ## Rationale
 

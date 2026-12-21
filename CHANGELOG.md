@@ -11,6 +11,7 @@ The supported published CLI baseline is `@prodshape/cli@0.27.0`. Every stable pu
 ### Added
 
 - `prodshape evidence coverage` implements the optional PDaC 0.5.0 coverage view (RFC 0183). It reports the recorded test results per verification entry as `text`, deterministic `json` (with `contract: { specification, serialization }`), `markdown` or a self-contained `html` page, and is derived and read-only. Requirements and Use Cases show counts of their entries, never a state, score or verdict. It requires `--spec-version 0.5.0`, takes evidence documents from `--evidence` or `extensions.prodshape.evidence.paths`, and shows active artifacts by default (`--status`). `--scope` limits it to a bounded context, Use Case or requirement and what derives from it, as a partial view that says so. It reports recorded results, not proof of implementation. See [the reference](docs/specification/evidence-coverage.md).
+- `prodshape graph --format html --evidence <path>` (or `--evidence-from-config`) shows the same recorded test results in the Product Explorer: totals on the Overview, a Recorded test results section in the Reader, and a "Recorded results" Catalog filter. Use Cases and bounded contexts show counts only, the maps are unchanged, and without the option the page carries no evidence data. Requires `--spec-version 0.5.0`.
 
 ## [0.27.0]
 

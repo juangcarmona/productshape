@@ -30,7 +30,7 @@ The graph compiler SHALL build nodes (id, type, title, status, path, content dig
 
 `product-definition graph` SHALL write `product-graph.json` (carrying a versioned schema identifier), `product-index.json`, `traceability.json` and `product-graph.mmd` under the configured generated root, and these files SHALL be reproducible and never required as input.
 
-{pdac:cite id="BR-CANONICAL" digest="sha256:421247e93cb714cad638c5b902a5e33491432afe842739db1de3950d2ba5617f"}
+{pdac:cite id="BR-CANONICAL" digest="sha256:25fe5062689c51ce9ad46f95f779dc054b75bb8660bcbcb308464ca559f952bf"}
 
 #### Scenario: Rebuild after deletion
 

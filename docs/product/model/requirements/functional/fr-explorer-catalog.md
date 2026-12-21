@@ -14,13 +14,14 @@ verification:
   - scenario: Opening an artifact from the Catalog preserves the active query and filters, and returning resumes them
   - scenario: Search, filtering and browsing remain responsive at the reference model scale
   - scenario: No requirement of the Catalog names a UI framework, virtualization library or implementation algorithm
+  - scenario: On a page generated with evidence, the recorded-results filter narrows by entry state, combines with the type, status and bounded-context filters, and is absent from a page generated without evidence
 ---
 
 ## Requirement
 
 The Product Explorer MUST provide a Catalog: the primary large-scale discovery mechanism over the complete model.
 
-The Catalog MUST support search by stable identifier, by title and by indexed content — ranked as FR-EXPLORER-SEARCH defines — and browsing by canonical artifact family. It MUST support narrowing by canonical fields: artifact type, status, and bounded context where the model declares one. It MUST NOT invent filterable properties the canonical model does not record. Whatever narrowing is active MUST be visible beside the list as named filters, each removable in one step, with a single step that clears them all: a reader looking at a narrowed list must always be able to see that it is narrowed, and by what.
+The Catalog MUST support search by stable identifier, by title and by indexed content — ranked as FR-EXPLORER-SEARCH defines — and browsing by canonical artifact family. It MUST support narrowing by canonical fields: artifact type, status, and bounded context where the model declares one. It MUST NOT invent filterable properties the canonical model does not record. The one exception is the recorded-results filter FR-EXPLORER-RECORDED-RESULTS defines: it is offered only on a page generated with evidence, it is labelled as recorded test results and not as a property of the artifact, and it combines with the other filters like any of them. Whatever narrowing is active MUST be visible beside the list as named filters, each removable in one step, with a single step that clears them all: a reader looking at a narrowed list must always be able to see that it is narrowed, and by what.
 
 A given query-and-filter state MUST produce a deterministic result set for identical model content, and that state MUST be linkable: its address reproduces the same result set, consistent with FR-EXPLORER-ADDRESSING. Opening an artifact from the Catalog MUST preserve the active query and filters, so that returning to the Catalog resumes the discovery in progress rather than restarting it.
 

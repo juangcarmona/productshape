@@ -82,7 +82,19 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 - `text`: header, notices and warnings, then each status group with its Use Case roll-ups, requirements and entries with their reasons.
 - `markdown`: a compact table per status group, one square per entry (🟩 passing, 🟥 failing, 🟨 outdated, ⬜ no evidence) and the counts in text, then the failing and outdated entries. Use it for a GitHub job summary or a PR comment, which cannot embed the page.
 - `json`: deterministic. Top-level keys are `schema` (`prodshape/evidence-coverage/v1alpha1`), `contract` (`{ specification, serialization }`, the pair applied), `statement`, `statuses`, `modelRevision`, `documents`, `notices`, `warnings`, `entries`, `requirementLevelResults`, `requirements`, `useCases`, `summary` and `diagnostics`. Entries are ordered by artifact ID in Unicode code-point order, then by position. Identical repository content, configuration and evidence documents give byte-identical output.
-- `html`: one self-contained page with the data embedded as JSON, a legend, filter buttons (all, needs attention, all entries passing, some without evidence), stacked bars per requirement and Use Case, and Explorer links. It reuses the Product Explorer's design tokens and kind icons, follows the system light or dark appearance and is laid out for a phone. It is a separate page, not part of the Explorer.
+- `html`: one self-contained page with the data embedded as JSON, a legend, filter buttons (all, needs attention, all entries passing, some without evidence), stacked bars per requirement and Use Case, and Explorer links. It reuses the Product Explorer's design tokens and kind icons, follows the system light or dark appearance and is laid out for a phone. It is a separate page; the Product Explorer can show the same data, as the next section describes.
+
+## In the Product Explorer
+
+`prodshape --spec-version 0.5.0 graph --format html --evidence <path>` (repeatable), or `--evidence-from-config` to read `extensions.prodshape.evidence.paths`, generates the Product Explorer with the same coverage this command computes for active artifacts. The two surfaces share one computation, so they never disagree about an entry. On that page:
+
+- the header names the evidence run revision;
+- the Overview shows the totals of entries by state, each a link to the Catalog filter;
+- the Reader of a Functional Requirement, Quality Requirement or Structured Behaviour lists each entry with its state, reason and tests;
+- the Reader of a Use Case or bounded context shows counts and a stacked bar, never a state of its own. A bounded context also lists the requirements and behaviours it selects (the same selection as `--scope`), each with its counts;
+- the Catalog offers a "Recorded results" filter by entry state (`r=` in the address), which combines with the other filters.
+
+Without an evidence option the page carries no evidence data. The Overview, Focus and Columns maps never change. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` (phase 1 of issue #344).
 
 ## Warnings and exit codes
 

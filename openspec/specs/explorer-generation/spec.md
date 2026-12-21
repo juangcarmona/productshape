@@ -10,7 +10,7 @@ Specify the generation of the Product Explorer: a static, self-contained, read-o
 
 The system SHALL generate a Product Explorer when the graph command is invoked with the HTML format (`prodshape graph --format html`). Generation SHALL produce exactly one self-contained HTML file, `explorer.html`, under the generated-output area and SHALL report the output path. Generation SHALL remove a `snapshot.html` that an earlier release left there. Generation SHALL never modify any authored file.
 
-{pdac:cite id="FR-EXPLORER-PAGE" digest="sha256:5df4704a5c3b0338a00c1a9781a55ddf68a396764f83ccf49ce7fd45e3e07ff2"}
+{pdac:cite id="FR-EXPLORER-PAGE" digest="sha256:dc0ccf35fd846017719333c78c91f103d4b080540aecdf7574d7f256ba862a34"}
 
 {pdac:cite id="UC-EXPLORER-GENERATE" digest="sha256:692203743201c59d57bde454316acf602647ab21a17fe3abe1c9458972da2d2c"}
 
@@ -33,7 +33,7 @@ The system SHALL generate a Product Explorer when the graph command is invoked w
 
 The generated page SHALL function completely when opened from local disk with no server and no network access: no external scripts, styles, fonts, images or data are referenced. All CSS and any data the page needs SHALL be embedded in the single file.
 
-{pdac:cite id="FR-EXPLORER-PAGE" digest="sha256:5df4704a5c3b0338a00c1a9781a55ddf68a396764f83ccf49ce7fd45e3e07ff2"}
+{pdac:cite id="FR-EXPLORER-PAGE" digest="sha256:dc0ccf35fd846017719333c78c91f103d4b080540aecdf7574d7f256ba862a34"}
 
 {pdac:cite id="CON-NO-WEB-UI" digest="sha256:904f71b5e64c97a1e0fe5d813a288a7abd417180a6a231c5b0c323f534c274fc"}
 
@@ -53,7 +53,7 @@ The single generated file SHALL contain every product artifact — its frontmatt
 
 Completeness is a property of the file, not of the display: all artifacts are embedded, and none but the selected one is rendered.
 
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 
 #### Scenario: Browse by kind and select one artifact
 
@@ -180,7 +180,7 @@ Every map SHALL be pannable by dragging and zoomable by wheel and pinch, and SHA
 
 The orientation view SHALL draw the Overview map from the embedded data at open: one tile per artifact kind present, in the Columns order, headed by the kind's token, name and exact count, holding every artifact of that kind as a chip carrying its identifier, with use cases and domain terms grouped under their bounded context's title. Tiles SHALL flow into rows of a width derived from their total area alone. The map SHALL draw no relationship line until the reader attends to an artifact, and then only that artifact's lines.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:87366fa76924c95cc1a449004ab8b1e03ba500117d148887237a9ffa0322f25c" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:07d221e25ff5e13f0c237fc47256ba378218c430660dd605d29dbb464a2ae2aa" -->
 <!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:3d907ff7af20caec11d8a18f38e0d03c113697de32fe78b89f74f336bb6e0582" -->
 
 #### Scenario: Every artifact is a chip
@@ -358,7 +358,7 @@ The orientation view MAY report the artifacts that hold no relationships, statin
 
 Everything displayed SHALL be derived from the compiled model. A derived ordering SHALL state its criterion where it is shown and SHALL NOT be worded as importance, priority or a recommended reading order. The orientation view SHALL NOT assert importance, centrality, health, completeness, quality, ownership, ranking, ordering or lifecycle progression that the model does not record. It SHALL describe only the artifact kinds the model actually contains.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:87366fa76924c95cc1a449004ab8b1e03ba500117d148887237a9ffa0322f25c" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:07d221e25ff5e13f0c237fc47256ba378218c430660dd605d29dbb464a2ae2aa" -->
 
 #### Scenario: Oriented before reading anything
 
@@ -546,7 +546,7 @@ Artifact-selection latency, Overview map drawing, neighbourhood lighting and ope
 
 An artifact's relationships SHALL be presented grouped within each direction, by relationship type and by the artifact kind at the other end, rather than as one undifferentiated list. Every group SHALL state its direction, its relationship type, the kind at the other end and the exact number of relationships it contains, and each direction SHALL state its total. Grouping and ordering SHALL be derived from the compiled graph and SHALL be identical for identical model content.
 
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 
 #### Scenario: Neighbours arrive grouped, not spilled
 
@@ -567,7 +567,7 @@ An artifact's relationships SHALL be presented grouped within each direction, by
 
 A relationship group large enough to overwhelm the view SHALL start collapsed, showing its exact count rather than its members, and SHALL reveal its members only when the reader expands it. Expansion SHALL be operable by keyboard, and the collapsed or expanded state SHALL be exposed to assistive technology as state rather than conveyed only by appearance. A group small enough to read at a glance SHALL be shown expanded, so nothing is hidden without reason.
 
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 
 #### Scenario: A high-degree artifact stays readable
 
@@ -604,7 +604,7 @@ The catalog's active query and filters SHALL be part of the page address, serial
 
 Every active filter SHALL be shown beside the list as a named chip, each removable in one step, with one control that clears them all; clearing them all SHALL restore the complete list.
 
-<!-- pdac:cite id="FR-EXPLORER-CATALOG" digest="sha256:bda227c9fc05b63587a6371aaddfcdcbec24f0afed88359fdec0bc4eee02df90" -->
+<!-- pdac:cite id="FR-EXPLORER-CATALOG" digest="sha256:4edacf4c10ce8e947b4064e70b6b91bf909b202a45d72646cb78beb08952f75d" -->
 
 #### Scenario: A discovery is shareable
 
@@ -630,7 +630,7 @@ Every active filter SHALL be shown beside the list as a named chip, each removab
 
 Each artifact kind on the orientation view SHALL be an entry point into the catalog narrowed to that family, and the orientation view SHALL present a control on its first screen that opens the search dialog.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:87366fa76924c95cc1a449004ab8b1e03ba500117d148887237a9ffa0322f25c" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:07d221e25ff5e13f0c237fc47256ba378218c430660dd605d29dbb464a2ae2aa" -->
 <!-- pdac:cite id="FR-EXPLORER-SEARCH" digest="sha256:fc94ae1f65de7695b7e78ac45647d7e355996c73154ccf31d6a9926d2cb03f9e" -->
 
 #### Scenario: Family entry
@@ -649,7 +649,7 @@ Relationship links on the artifact detail SHALL carry the active catalog state, 
 
 Every identifier of an artifact the model contains, where it appears in the selected artifact's metadata or authored body, SHALL be a link that makes that artifact the new focus and carries the active catalog state; the authored text SHALL otherwise be displayed exactly as written, and an identifier the model does not contain SHALL remain plain text. The detail SHALL offer the previous and the next artifact of the current list in one step each, SHALL state the selected artifact's position within its kind, and SHALL offer to copy the artifact's identifier and the address of the current view.
 
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 
 #### Scenario: Following an edge keeps the discovery
 
@@ -718,7 +718,7 @@ The artifact list SHALL group artifacts by kind in groups the reader can open an
 
 The reader SHALL be able to collapse the master area to a rail of the artifact kinds — each an icon with its text token — through a visible control and a stated shortcut, and to restore it the same ways. The rail SHALL mark the selected artifact's kind by more than colour, and activating a kind on the rail SHALL restore the master area with that kind's group open and in view. While collapsed, the Reader SHALL take the freed width.
 
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 <!-- pdac:cite id="QR-ACCESSIBILITY" digest="sha256:70d2e408d81bf54c938dff3da9f45fd0b7629ed926aeb82a3f2166490a462188" -->
 
 #### Scenario: The selection's group opens and shows the entry
@@ -751,7 +751,7 @@ In the Reader, a reference in the metadata SHALL be named by its kind and title.
 
 <!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:3d907ff7af20caec11d8a18f38e0d03c113697de32fe78b89f74f336bb6e0582" -->
 <!-- pdac:cite id="FR-EXPLORER-TOPOLOGY" digest="sha256:015932a604e9ca3a3e74a09a4e48b97c9244a1fe7c128847e8d3abc081498996" -->
-<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:32c1e6cfffebf8fefb15994e1b61b25f877f1ad5dbf19f569b25c1e31c8c1e41" -->
+<!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 <!-- pdac:cite id="QR-PRESENTATION" digest="sha256:c1ad61f92d09b08c0f85c257f3735c4f6176268672a7cca6e8e56c3fef1ae3e9" -->
 
 #### Scenario: The Focus view stacks on a phone

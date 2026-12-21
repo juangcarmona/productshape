@@ -2,6 +2,14 @@ import type { ProductGraph } from './graph.js';
 import { putInQuestionBy } from './impact.js';
 import { escapeHtml, renderMarkdown } from './markdown.js';
 import type { LoadedArtifact } from './model.js';
+import type { CoverageReport } from './evidence-coverage.js';
+import {
+  evidenceHeaderMark,
+  evidenceOverviewHtml,
+  evidenceScript,
+  evidenceStyle,
+  explorerEvidenceJson,
+} from './explorer-evidence.js';
 
 /**
  * The Product Explorer: one self-contained, read-only HTML file that contains the whole
@@ -821,6 +829,8 @@ const script = String.raw`
   if (!dataEl) return;
   var DATA = JSON.parse(dataEl.textContent || '{}');
   var ARTIFACTS = DATA.artifacts || [];
+  /* Recorded test results (FR-EXPLORER-RECORDED-RESULTS): present only on a page generated with evidence. */
+  var EV = window.ProductExplorerEvidence || null;
   var EDGES = DATA.edges || [];
   var LABELS = DATA.kindLabels || {};
   var TOKENS = DATA.kindTokens || {};
@@ -928,12 +938,13 @@ const script = String.raw`
    * states produce identical addresses: k = kind, s = status, c = bounded context, f = name/ID filter
    * (inbound from earlier pages), q = search query while the search dialog is open, x = the Focus
    * view groups whose disclosure the reader flipped, a = chosen appearance, m = collapsed master
-   * area, l = the business lens.
+   * area, l = the business lens, r = the recorded-results filter (only on a page generated with
+   * evidence).
    */
-  var CAT_KEYS = ['k', 's', 'c', 'f', 'q', 'x', 'a', 'm', 'l'];
+  var CAT_KEYS = ['k', 's', 'c', 'f', 'r', 'q', 'x', 'a', 'm', 'l'];
   var PRESENTATION = ['a', 'm', 'l'];
   var emptyCat = function () {
-    return { k: null, s: null, c: null, f: null, q: null, x: null, a: null, m: null, l: null };
+    return { k: null, s: null, c: null, f: null, r: null, q: null, x: null, a: null, m: null, l: null };
   };
   var catWith = function (base, changes) {
     var cat = emptyCat();
@@ -971,6 +982,7 @@ const script = String.raw`
     if (cat.a !== 'light' && cat.a !== 'dark') cat.a = null;
     if (cat.m !== 'rail') cat.m = null;
     if (cat.l !== 'b') cat.l = null;
+    if (cat.r && !(EV && EV.valid(cat.r))) cat.r = null;
     if (cat.x && !/^[a-z-]+(,[a-z-]+)*$/.test(cat.x)) cat.x = null;
     return cat;
   };
@@ -1187,12 +1199,13 @@ const script = String.raw`
   /* ------------------------------------------------------------ master list */
 
   var filtersActive = function () {
-    return Boolean(state.cat.k || state.cat.s || state.cat.c || state.cat.f);
+    return Boolean(state.cat.k || state.cat.s || state.cat.c || state.cat.f || state.cat.r);
   };
   var matchesFilters = function (a) {
     if (state.cat.k && a.kind !== state.cat.k) return false;
     if (state.cat.s && a.status !== state.cat.s) return false;
     if (state.cat.c && a.context !== state.cat.c) return false;
+    if (state.cat.r && !(EV && EV.has(a.id, state.cat.r))) return false;
     if (state.cat.f) {
       var needle = state.cat.f.toLowerCase();
       if (a.id.toLowerCase().indexOf(needle) < 0 && (a.title || '').toLowerCase().indexOf(needle) < 0) return false;
@@ -1331,6 +1344,7 @@ const script = String.raw`
     if (state.cat.s) chips.push(['s', 'Status: ' + state.cat.s]);
     if (state.cat.c) chips.push(['c', 'Context: ' + contextName(state.cat.c)]);
     if (state.cat.f) chips.push(['f', 'Name or ID: “' + state.cat.f + '”']);
+    if (state.cat.r && EV) chips.push(['r', 'Recorded results: ' + EV.label(state.cat.r) + ' entries']);
     host.hidden = chips.length === 0;
     for (var i = 0; i < chips.length; i += 1) {
       var chip = el('button', 'chip');
@@ -1565,6 +1579,7 @@ const script = String.raw`
     if (state.cat.s) crumbs.push(state.cat.s);
     if (state.cat.c) crumbs.push(state.cat.c);
     if (state.cat.f) crumbs.push('filter “' + state.cat.f + '”');
+    if (state.cat.r && EV) crumbs.push(EV.label(state.cat.r) + ' entries');
     back.textContent = crumbs.length > 0 ? '← Results · ' + crumbs.join(' · ') : '← All artifacts';
     p.appendChild(back);
     return p;
@@ -1720,6 +1735,7 @@ const script = String.raw`
     body.innerHTML = a.body;
     linkIdentifiers(body);
     host.appendChild(body);
+    if (EV) EV.section(host, a);
 
     var rels = el('div', 'rels');
     rels.appendChild(el('h4', 'relhead', 'Relationships'));
@@ -3292,6 +3308,7 @@ const script = String.raw`
       });
     }
     row('Context', 'c', distinctValues('context'), contextName);
+    if (EV) row('Recorded results', 'r', EV.states(), EV.label);
   };
 
   var focusables = function (container) {
@@ -3621,7 +3638,7 @@ const script = String.raw`
   );
 
   var clearChanges = function (which) {
-    if (which === 'all') return { k: null, s: null, c: null, f: null };
+    if (which === 'all') return { k: null, s: null, c: null, f: null, r: null };
     var changes = {};
     changes[which] = null;
     return changes;
@@ -4097,6 +4114,11 @@ export interface ExplorerOptions {
   productUrl?: string;
   /** ProductShape CLI version used to generate the Product Explorer. */
   productVersion?: string;
+  /**
+   * Recorded test results to show (FR-EXPLORER-RECORDED-RESULTS). Absent: the page carries no
+   * evidence data and no recorded-results surface.
+   */
+  evidence?: CoverageReport;
 }
 
 export function buildExplorerHtml(
@@ -4113,6 +4135,7 @@ export function buildExplorerHtml(
     throw new Error('Product attribution URL must use http or https.');
   }
   const groups = sortedByKind(artifacts);
+  const evidence = options.evidence;
   const revisionText = revision
     ? `revision <span class="rev">${escapeHtml(revision)}</span>`
     : 'revision unavailable (not generated from a Git checkout)';
@@ -4171,12 +4194,14 @@ export function buildExplorerHtml(
     '<meta name="color-scheme" content="light dark">',
     `<title>${escapeHtml(explorerTitle)}</title>`,
     `<style>\n${style}\n</style>`,
+    evidence ? `<style>\n${evidenceStyle}\n</style>` : '',
     '</head>',
     '<body data-pane="master" data-master="open">',
     '<a class="skip" href="#main">Skip to content</a>',
     '<header class="site">',
     `<h1 title="${escapeHtml(explorerTitle)}">${escapeHtml(explorerTitle)}</h1>`,
     revisionShort,
+    evidence ? evidenceHeaderMark(evidence) : '',
     '<nav class="views" id="site-views" aria-label="Explorer views">',
     '<a href="#/" data-view="overview" aria-current="page">Overview</a>',
     '<a href="#/focus" data-view="focus">Focus</a>',
@@ -4221,6 +4246,7 @@ export function buildExplorerHtml(
     `<div><dt>Relationships</dt><dd>${graph.edges.length}</dd></div>`,
     `<div><dt>Artifact kinds</dt><dd>${groups.size}</dd></div>`,
     '</dl>',
+    evidence ? evidenceOverviewHtml(evidence) : '',
     '<h3 class="block" id="h-composition">Composition</h3>',
     '<ul class="kinds" aria-labelledby="h-composition">',
     ...kindRows,
@@ -4332,6 +4358,10 @@ export function buildExplorerHtml(
     '</div>',
     '<p class="toast" id="toast" role="status" aria-live="polite"></p>',
     `<script id="explorer-data" type="application/json">${explorerDataJson(graph, groups)}</script>`,
+    evidence
+      ? `<script id="explorer-evidence" type="application/json">${explorerEvidenceJson(evidence, artifacts)}</script>`
+      : '',
+    evidence ? `<script>\n${evidenceScript}\n</script>` : '',
     `<script>\n${script}\n</script>`,
     '</body>',
     '</html>',

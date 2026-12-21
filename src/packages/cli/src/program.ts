@@ -350,11 +350,23 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
     )
     .option('--product-name <name>', 'name shown in the generated Product Explorer title')
     .option('--product-url <url>', 'destination for the ProductShape attribution link')
+    .option(
+      '--evidence <path>',
+      'with --format html: show recorded test results from this evidence document (repeatable; PDaC 0.5.0)',
+      (value: string, previous: string[]) => [...previous, value],
+      [],
+    )
+    .option(
+      '--evidence-from-config',
+      'with --format html: show recorded test results from extensions.prodshape.evidence.paths',
+    )
     .action(
       async (options: {
         format: 'summary' | 'json' | 'mermaid' | 'html';
         productName?: string;
         productUrl?: string;
+        evidence: string[];
+        evidenceFromConfig?: boolean;
       }) => {
         capture.code = await runGraph(io, { ...options, productVersion: cliPackage.version });
       },

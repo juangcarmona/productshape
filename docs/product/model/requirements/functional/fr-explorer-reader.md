@@ -40,6 +40,8 @@ On viewports too narrow for a side-by-side arrangement, the master and detail MU
 
 Authored content MUST NOT be able to become executable or structural: content that reaches the page as rendered markup and content that reaches it as embedded data the page renders at open time MUST both be escaped or otherwise neutralized so that authored HTML, script or attribute sequences are displayed as the text the author wrote. The page MUST offer no capability to create, edit, annotate or approve anything, and MUST NOT persist anything a reader does outside the address of the current view.
 
+On a page generated with evidence, the detail MAY add a Recorded test results section as FR-EXPLORER-RECORDED-RESULTS defines. The section MUST be kept apart from the artifact's authored content and its relationships, and MUST NOT appear on a page generated without evidence.
+
 ## Rationale
 
 The relationships are the methodology: a pile of rendered documents would communicate less than the repository already does, because the graph — who serves whom, what governs what, what derives from what — is where the product's coherence lives. But relationships only become legible relative to something selected, and a document containing every artifact's body has nothing selected. One active artifact is what makes "these are its incoming relationships" a meaningful statement rather than a section heading in a very long report.
