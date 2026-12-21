@@ -2,7 +2,7 @@
 id: CHG-EVIDENCE-COVERAGE
 type: product-change
 title: Report recorded test results per verification entry in a derived coverage view
-status: proposed
+status: applied
 base-revision: 464259a
 operations:
   add:
@@ -32,10 +32,7 @@ Verification Evidence integration and the generated, non-authoritative views ove
 
 ## Open Questions
 
-- Split topology: when code repositories hold the consumer documents and evidence, how does the model repository read them? CI could copy evidence into a selected location, or ProductShape could read configured consumer repositories at pinned revisions. This change supports only evidence documents passed or configured explicitly.
-- Conflicting runs: evidence carries a revision, not a time order, so a current failure is shown next to a current pass. The specification requires this; whether a team wants a different policy is not decided here.
-- Tracker items: GitHub or Jira issues cannot carry citations today, so work tracked only in a tracker shows as No evidence.
-- Vocabulary: issue #338 settles one vocabulary for "declared example", "linked verifier" and "executed result" across the Business Lens and this view. This change uses "recorded test result" and does not settle it.
+Resolved at approval by narrowing scope. Split topology: this change reads only evidence documents passed or configured explicitly; reading consumer repositories at pinned revisions is left to a later change. Conflicting runs: a current failure is shown next to a current pass, as the specification requires; a different team policy is out of scope. Tracker items: work tracked only in GitHub or Jira shows as No evidence until trackers can carry citations. Vocabulary: this change uses "recorded test result"; issue #338 settles the shared vocabulary separately.
 
 ## Product Acceptance
 
