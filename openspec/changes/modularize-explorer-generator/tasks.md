@@ -18,16 +18,16 @@
 
 ## 3. Client chunks
 
-- [ ] 3.1 Create `explorer/client/` with one `String.raw` chunk per section group (`core`, `routing`, `presentation`, `catalog`, `reader`, `maps`, `cards`, `overview-map`, `focus`, `columns`, `map-events`, `search`, `entry-points`, `init`), and `client/index.ts` that concatenates them in order, applies the `/*KIND_ICONS*/` splice and trims. Move one group per step. Verify that the script pin passes after every step.
-- [ ] 3.2 Confirm that every escaping path in the reader and search chunks is unchanged, with no edits other than the move. Verify that the hostile-content tests in `explorer.test.ts` pass and that `git diff --color-moved` on those chunks shows only moved lines.
+- [x] 3.1 Create `explorer/client/` with one `String.raw` chunk per section group (`core`, `routing`, `presentation`, `catalog`, `reader`, `maps`, `cards`, `overview-map`, `focus`, `columns`, `map-events`, `search`, `entry-points`, `init`), and `client/index.ts` that concatenates them in order, applies the `/*KIND_ICONS*/` splice and trims. Done in one scripted move that asserted the joined chunks equal the original literal character for character, then the script pin and page pins passed. Lighting sits with `overview-map` because the cards section lies between it and the other map helpers, and the order cannot change.
+- [x] 3.2 Confirm that every escaping path in the reader and search chunks is unchanged, with no edits other than the move. Verified by the equality assertion of 3.1 (no line changed), the unchanged script pin and the hostile-content tests in `explorer.test.ts`.
 
 <!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:8347b1fa2d7ac7064fdfc47c4a85ac46eea30c3f83c989bebde48c6d5b52382e" -->
 
 ## 4. Guards and documentation
 
-- [ ] 4.1 Generalize `tests/conformance/source-hygiene.test.ts` to check every `String.raw` literal under `explorer/client/` for backticks and `${`. Verify that injecting `${style}` into one chunk makes it fail, then revert.
-- [ ] 4.2 Update the architecture documentation that names `explorer.ts` as one file, if any, to describe the module layout. Verify with `git grep -n "explorer.ts" docs`.
-- [ ] 4.3 Check that no file under `src/packages/core/src/explorer/` and `explorer.ts` exceeds about 700 lines. Verify with `wc -l`.
+- [x] 4.1 Generalize `tests/conformance/source-hygiene.test.ts` to check every `String.raw` literal under `explorer/client/` for backticks and `${`. Verified by injecting `${'quiet'}` (which compiles) into one chunk: the test failed, and passed again after the revert. A placeholder naming a missing binding such as `${style}` now fails to load, which is loud.
+- [x] 4.2 Update the architecture documentation that names `explorer.ts` as one file, if any, to describe the module layout. Verify with `git grep -n "explorer.ts" docs`.
+- [x] 4.3 Check that no file under `src/packages/core/src/explorer/` and `explorer.ts` exceeds about 700 lines. Verify with `wc -l`.
 
 ## 5. Verification
 
