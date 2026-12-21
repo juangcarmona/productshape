@@ -94,7 +94,7 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 - the Reader of a Use Case or bounded context shows counts and a stacked bar, never a state of its own. A bounded context also lists the requirements and behaviours it selects (the same selection as `--scope`), each with its counts;
 - the Catalog offers a "Recorded results" filter by entry state (`r=` in the address), which combines with the other filters.
 
-Without an evidence option the page carries no evidence data. The Overview, Focus and Columns maps never change. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements the proposed `CHG-EXPLORER-RECORDED-RESULTS` (phase 1 of issue #344).
+Without an evidence option the page carries no evidence data. The Overview, Focus and Columns maps never change. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` (phase 1 of issue #344).
 
 ## Warnings and exit codes
 

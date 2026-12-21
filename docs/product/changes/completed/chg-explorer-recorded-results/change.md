@@ -2,7 +2,7 @@
 id: CHG-EXPLORER-RECORDED-RESULTS
 type: product-change
 title: Show recorded test results in a Product Explorer generated with evidence
-status: proposed
+status: applied
 base-revision: 2d8adc7
 operations:
   add:

@@ -2,7 +2,7 @@
 id: FR-EXPLORER-RECORDED-RESULTS
 type: functional-requirement
 title: Show recorded test results in a Product Explorer generated with evidence
-status: draft
+status: active
 derived-from:
   - UC-EXPLORER-BROWSE
   - UC-EVIDENCE-COVERAGE
