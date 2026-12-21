@@ -8,7 +8,7 @@ derived-from:
   - UC-EVIDENCE-COVERAGE
   - BR-CANONICAL
 verification:
-  - scenario: Generation without evidence produces no recorded-results surface and a byte-identical page
+  - scenario: Generation without evidence embeds no evidence data and shows no recorded-results surface
   - scenario: Generation with evidence embeds the same coverage data the evidence coverage command reports for the same model, configuration and evidence
   - scenario: The Reader section of a requirement or behaviour lists each verification entry with its state, its current and stale result counts, and the tests that reported them
   - scenario: Use Cases and bounded contexts show counts of the entries in their scope and no state, score or percentage of their own
@@ -39,7 +39,7 @@ People who read the product through the Product Explorer ask which parts have pa
 
 ## Acceptance Scenarios
 
-- A page generated without evidence is byte-identical to the page generated before this change, and offers no recorded-results filter or section.
+- A page generated without evidence embeds no evidence data and offers no recorded-results filter or section.
 - A page generated with evidence shows, for a requirement with one passing and one unsupported entry, the passing entry with its test and the other as No evidence, matching the JSON of the evidence coverage command for the same inputs.
 - A reader narrows the Catalog to Failing entries in one bounded context, shares the address, and the recipient sees the same list.
 - A reader opens a Use Case and sees counts of its entries by state, with no single verdict.

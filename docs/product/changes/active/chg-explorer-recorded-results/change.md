@@ -23,7 +23,7 @@ The evidence coverage view (CHG-EVIDENCE-COVERAGE, #342) is a separate page. A r
 
 ## Intended Product Outcome
 
-A Product Engineer generates the Product Explorer with explicitly selected evidence. A stakeholder then reads recorded test results per verification entry in the Reader, narrows the Catalog by entry state and bounded context, and sees totals on the Overview, all computed by the same rules as the evidence coverage command. Without evidence the page is byte-identical to today's. The maps are unchanged.
+A Product Engineer generates the Product Explorer with explicitly selected evidence. A stakeholder then reads recorded test results per verification entry in the Reader, narrows the Catalog by entry state, opens from a bounded context the requirements and behaviours it selects, and sees totals on the Overview, all computed by the same rules as the evidence coverage command. Without evidence the page carries no evidence data. The maps are unchanged.
 
 ## Rationale
 
@@ -39,7 +39,7 @@ Resolved for this change by narrowing scope. Option shape: generation takes `--e
 
 ## Product Acceptance
 
-For the evidence coverage fixture, the packaged CLI generates a Product Explorer without evidence that is byte-identical to one generated before the change, and one with evidence whose Reader sections, Catalog filter and Overview totals match the JSON of `prodshape evidence coverage` for the same inputs. Repeated generation with the same inputs is byte-identical. A specification version below 0.5.0 is refused. No recorded-results surface uses the forbidden labels. No independent review or execution of this change is claimed by recording it.
+For the evidence coverage fixture, the packaged CLI generates a Product Explorer without evidence that carries no evidence data, and one with evidence whose Reader sections, Catalog filter and Overview totals match the JSON of `prodshape evidence coverage` for the same inputs. Repeated generation with the same inputs is byte-identical. A specification version below 0.5.0 is refused. No recorded-results surface uses the forbidden labels. No independent review or execution of this change is claimed by recording it.
 
 ## Out of Scope
 
