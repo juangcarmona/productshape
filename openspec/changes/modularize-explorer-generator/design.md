@@ -38,7 +38,7 @@ The generated page must not change by one byte.
 
 `src/packages/core/src/explorer/output-stability.test.ts` builds the page for fixed inputs and compares sha256 digests with a committed JSON file (`output-stability.json`). The inputs are:
 
-- this repository's model;
+- the `examples/shop` model (not this repository's model, which every product change would move);
 - the evidence-coverage fixture, with and without evidence;
 - a minimal model, with a fixed revision and product name.
 

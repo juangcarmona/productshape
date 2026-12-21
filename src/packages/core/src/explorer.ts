@@ -3912,7 +3912,7 @@ function metaValue(value: unknown): string {
 }
 
 /** Frontmatter beyond the fields the header already shows, as plain key/value text pairs. */
-function metaPairs(frontmatter: Record<string, unknown>): [string, string][] {
+export function metaPairs(frontmatter: Record<string, unknown>): [string, string][] {
   const skip = new Set(['id', 'type', 'title', 'status']);
   return Object.entries(frontmatter)
     .filter(([key, value]) => !skip.has(key) && value !== undefined && value !== null)
@@ -3920,7 +3920,7 @@ function metaPairs(frontmatter: Record<string, unknown>): [string, string][] {
     .map(([key, value]) => [key, metaValue(value)]);
 }
 
-function sortedByKind(artifacts: LoadedArtifact[]): Map<string, LoadedArtifact[]> {
+export function sortedByKind(artifacts: LoadedArtifact[]): Map<string, LoadedArtifact[]> {
   const groups = new Map<string, LoadedArtifact[]>();
   const known = artifacts.filter((a) => a.id && a.type);
   const extraKinds = [...new Set(known.map((a) => a.type as string))]
@@ -3939,7 +3939,7 @@ function sortedByKind(artifacts: LoadedArtifact[]): Map<string, LoadedArtifact[]
  * Shift a rendered body's headings down so they nest under the detail's h3 artifact title without
  * skipping a level: h2 (the convention artifact bodies use) becomes h4, and deeper levels clamp at h6.
  */
-function shiftHeadings(html: string): string {
+export function shiftHeadings(html: string): string {
   return html.replace(/<(\/?)h([1-6])>/g, (_, slash: string, level: string) => {
     const shifted = Math.min(6, Number(level) + 2);
     return `<${slash}h${shifted}>`;
@@ -3947,7 +3947,7 @@ function shiftHeadings(html: string): string {
 }
 
 /** A frontmatter value as a list of text lines: a string is one line, an array one line per item. */
-function textLines(value: unknown): string[] {
+export function textLines(value: unknown): string[] {
   if (value === undefined || value === null) return [];
   if (Array.isArray(value))
     return value.map((item) => metaValue(item)).filter((line) => line !== '');
@@ -3963,7 +3963,10 @@ function textLines(value: unknown): string[] {
  * behaviour's given / when / then as lists of lines, and `q`, the artifacts a change to this one
  * puts in question — the same one-hop rule `prodshape impact` applies.
  */
-function explorerDataJson(graph: ProductGraph, groups: Map<string, LoadedArtifact[]>): string {
+export function explorerDataJson(
+  graph: ProductGraph,
+  groups: Map<string, LoadedArtifact[]>,
+): string {
   const artifacts: Record<string, unknown>[] = [];
   for (const [kind, members] of groups) {
     for (const a of members) {
@@ -4003,7 +4006,7 @@ function explorerDataJson(graph: ProductGraph, groups: Map<string, LoadedArtifac
   return JSON.stringify(payload).replaceAll('<', '\\u003c');
 }
 
-interface AggregateRow {
+export interface AggregateRow {
   from: string;
   relKind: string;
   to: string;
@@ -4011,7 +4014,7 @@ interface AggregateRow {
 }
 
 /** Aggregate the relationships by source kind, relationship type and target kind, with counts. */
-function kindAggregate(graph: ProductGraph): AggregateRow[] {
+export function kindAggregate(graph: ProductGraph): AggregateRow[] {
   const kindOf = new Map(graph.nodes.map((n) => [n.id, n.type]));
   // Keyed by the triple itself rather than a delimited string: no separator to choose, nothing to
   // parse back, and the source stays plain text.

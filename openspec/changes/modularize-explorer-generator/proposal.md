@@ -21,7 +21,7 @@ The client renders authored content that must never become markup or script. Mov
 
 ## What Changes
 
-- **Characterization test first.** A test pins the sha256 of the generated page for representative inputs, and of the stylesheet and client script on their own. It passes on `main` before any code moves. Every later step must keep it green. A documented update path refreshes the pins when a future change alters the page on purpose.
+- **Characterization test first.** A test pins the sha256 of the generated page for representative fixed inputs (fixtures and an example, not this repository's model), and of the stylesheet and client script on their own. It passes on `main` before any code moves. Every later step must keep it green. A documented update path refreshes the pins when a future change alters the page on purpose.
 - **Server side split into modules** under `src/packages/core/src/explorer/`:
   - the theme (tokens, colours, icons);
   - the stylesheet;

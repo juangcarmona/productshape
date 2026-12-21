@@ -2,9 +2,9 @@
 
 ## 1. Safety net (tests first, green on main)
 
-- [ ] 1.1 Add `explorer/output-stability.test.ts` and `output-stability.json` with sha256 pins for this repository's model, the evidence-coverage fixture with and without evidence, a minimal model, and the stylesheet and client script on their own. Verify it passes against the unchanged `explorer.ts`, and fails when one character of the script is changed by hand and then reverted.
-- [ ] 1.2 Support `UPDATE_EXPLORER_PINS=1` to rewrite the pins. Verify that running it on unchanged code leaves `output-stability.json` byte-identical.
-- [ ] 1.3 Add unit tests for `kindAggregate`, `metaPairs`, `shiftHeadings`, `textLines`, `sortedByKind` and the `<` escape of the payload, exporting them from their current location. Verify they pass on the unchanged code.
+- [x] 1.1 Add `explorer/output-stability.test.ts` and `output-stability.json` with sha256 pins for the `examples/shop` model, the evidence-coverage fixture with and without evidence, a minimal model, and the stylesheet and client script on their own. Verify it passes against the unchanged `explorer.ts`, and fails when one character of the script is changed by hand and then reverted.
+- [x] 1.2 Support `UPDATE_EXPLORER_PINS=1` to rewrite the pins. Verify that running it on unchanged code leaves `output-stability.json` byte-identical.
+- [x] 1.3 Add unit tests for `kindAggregate`, `metaPairs`, `shiftHeadings`, `textLines`, `sortedByKind` and the `<` escape of the payload, exporting them from their current location. Verify they pass on the unchanged code.
 
 <!-- pdac:cite id="FR-EXPLORER-PAGE" digest="sha256:dc0ccf35fd846017719333c78c91f103d4b080540aecdf7574d7f256ba862a34" -->
 <!-- pdac:cite id="QR-DETERMINISM" digest="sha256:96900884875f14787927c8bc1d20f1c1e083171167609ec1b754dfb097610409" -->
