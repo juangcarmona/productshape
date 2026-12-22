@@ -147,7 +147,7 @@ The page SHALL provide the kind-level aggregate and exactly three map views — 
 
 Every map SHALL be pannable by dragging and zoomable by pinch and by wheel with Ctrl or Cmd held. A wheel without that key SHALL never zoom: it scrolls the page past the Overview map and pans the Focus and Columns views. On a desktop viewport the Overview map SHALL open fitted to the width with its labels at full size, and the other maps SHALL open at a legible size rather than shrunk until the whole drawing fits. Every map SHALL also offer zoom-in, zoom-out and fit controls and the `+`, `-` and `0` keys; arrow keys SHALL move between drawn artifacts, or pan when the map itself has focus. Each map SHALL expose one tab stop: the selected artifact when drawn, otherwise the first one drawn. Hovering or keyboard-focusing an artifact SHALL light it, its direct neighbours and their lines with a neon glow tuned per appearance, dim everything else, and show a summary card, without changing the address or the selection. Clicking or pressing Enter on an artifact SHALL select it in the view the reader is in, on every map; doing so on the artifact already selected SHALL open the side panel on it. Double-click or `f` SHALL open the Focus view on it. On the Overview map and the Columns view, clicking empty space or pressing Escape SHALL clear the selection. The camera SHALL NOT be part of the address.
 
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:f0c4c6c2167668969f799ccc22f8e79a0168bccf06b537ce6e0ee47999896f7d" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:ad5cd8bf2d9f47465157f526c9b058a9f2731c39230cf9d02896345700494b3b" -->
 <!-- pdac:cite id="TERM-PRODUCT-EXPLORER" digest="sha256:be6c25b64768948b3c5f2bb0c8707733661eb1ae01244180ebd18586042cc964" -->
 <!-- pdac:cite id="QR-ACCESSIBILITY" digest="sha256:70d2e408d81bf54c938dff3da9f45fd0b7629ed926aeb82a3f2166490a462188" -->
 
@@ -191,7 +191,7 @@ Every map SHALL be pannable by dragging and zoomable by pinch and by wheel with 
 The orientation view SHALL draw the Overview map from the embedded data at open: one tile per artifact kind present, in the Columns order, headed by the kind's token, name and exact count, holding every artifact of that kind as a chip carrying its identifier, with use cases and domain terms grouped under their bounded context's title. Tiles SHALL flow into rows of a width derived from their total area alone. The map SHALL draw no relationship line until the reader attends to an artifact, and then only that artifact's lines.
 
 <!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:06ee7e5fd5273a915e04a4839bef9522014699830881c38f0761196753baca0b" -->
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:f0c4c6c2167668969f799ccc22f8e79a0168bccf06b537ce6e0ee47999896f7d" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:ad5cd8bf2d9f47465157f526c9b058a9f2731c39230cf9d02896345700494b3b" -->
 
 #### Scenario: Every artifact is a chip
 
@@ -234,7 +234,7 @@ The Focus view SHALL draw the selected artifact at the centre and each direct ne
 
 The Columns view SHALL draw one column per kind present, in the order actors, journeys, use cases, bounded contexts, business rules, domain terms, domain lifecycles, functional requirements, quality requirements, constraints, structured behaviours, followed by any other kind; every artifact as a box and every relationship of the compiled graph drawn, several from one artifact to the same other artifact sharing one line. Selecting an artifact SHALL keep it and its neighbourhood lit and, while the side panel is closed, show an interactive summary card.
 
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:f0c4c6c2167668969f799ccc22f8e79a0168bccf06b537ce6e0ee47999896f7d" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:ad5cd8bf2d9f47465157f526c9b058a9f2731c39230cf9d02896345700494b3b" -->
 
 #### Scenario: Columns and lines are complete
 
@@ -479,7 +479,7 @@ Everything displayed SHALL be derived from the compiled model. A derived orderin
 
 The page SHALL provide a kind-level aggregate projection: the model's artifacts and relationships grouped by artifact kind and relationship type, with exact counts, communicating composition and traceability without rendering individual artifacts. It SHALL display nothing absent from the compiled graph, SHALL imply no importance, health, ownership or ordering, and SHALL be arranged identically for identical model content.
 
-{pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:f0c4c6c2167668969f799ccc22f8e79a0168bccf06b537ce6e0ee47999896f7d"}
+{pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:ad5cd8bf2d9f47465157f526c9b058a9f2731c39230cf9d02896345700494b3b"}
 
 #### Scenario: Composition and traceability without artifacts
 
@@ -504,7 +504,7 @@ Changing a presentation choice SHALL update the address in place, replacing the 
 
 Opening the page at an address naming an artifact SHALL open on that artifact. Browser Back and Forward SHALL restore previously visited views and selections. An address naming an artifact the Product Explorer does not contain SHALL produce an explicit state naming the identifier it could not resolve and offering a way to continue exploring.
 
-<!-- pdac:cite id="FR-EXPLORER-ADDRESSING" digest="sha256:58720ef891c83fab234ffb19c5216619b73d82bad51d59eca8df03e6a6420beb" -->
+<!-- pdac:cite id="FR-EXPLORER-ADDRESSING" digest="sha256:486017a8ff4a732dd01d996cdc78a7a7ca8734e878018dcff66c17a0d1adbdb6" -->
 
 #### Scenario: Selection is shared and addressable
 
@@ -834,7 +834,7 @@ In the Focus view, a neighbour's box SHALL name it by its kind and title, the ti
 
 In the Reader, a reference in the metadata SHALL be named by its kind and title. Its identifier SHALL stay in the reference's accessible name. The back, previous and next controls SHALL stay within reach while the artifact scrolls. A horizontal swipe across the artifact SHALL step to the next or previous artifact exactly as those controls do, and a vertical scroll SHALL NOT.
 
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:f0c4c6c2167668969f799ccc22f8e79a0168bccf06b537ce6e0ee47999896f7d" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:ad5cd8bf2d9f47465157f526c9b058a9f2731c39230cf9d02896345700494b3b" -->
 <!-- pdac:cite id="FR-EXPLORER-TOPOLOGY" digest="sha256:33447cb1613b1c22f53f7dde0f1377294200246ea8ee8da4ccd6b910873732f6" -->
 <!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:703e0e932a201e0b14db07cf21929449a7bbfd4bf1e18465be0ef055ce6445d8" -->
 <!-- pdac:cite id="QR-PRESENTATION" digest="sha256:14b2f5afa7738d105ae604d027727ed73a571656fdb54f60a25bee56451300e3" -->

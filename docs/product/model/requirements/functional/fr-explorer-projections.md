@@ -24,6 +24,8 @@ verification:
   - scenario: On a phone-width viewport every map opens with its artifact labels at their full size rather than shrunk to fit the whole drawing; the Overview map stacks its kind regions in one column fitted to the width and is read by panning down, the Columns view opens with one column across the width and reaches the others by panning sideways, and the fit control fits the width
   - scenario: Identical model content, viewport and reader state produce identical map layouts; no layout depends on the clock or on unseeded randomness
   - scenario: No map draws a node, relationship or direction the compiled graph does not contain, and no position, size or ordering implies importance, lifecycle or sequence the model does not record
+  - scenario: The only marks a map carries from outside the compiled graph are those of the coverage overlay FR-EXPLORER-RECORDED-RESULTS defines, drawn only while the reader has it on and explained by a visible legend
+  - scenario: Turning the coverage overlay on or off changes no position, size, ordering, line or label of any map
 ---
 
 ## Requirement
@@ -46,13 +48,15 @@ On a viewport as narrow as a phone, a map shrunk until the whole drawing fits is
 
 Completeness is a property of reachability, not of drawing: every artifact and every canonical relationship MUST be reachable and readable through the Artifact Reader, the Catalog, search and deep links, so that no traversal depends on interpreting a map. A map is an accelerator over the Reader, never the only route.
 
-Selecting an artifact in any view MUST make it the page's single selected artifact as FR-EXPLORER-ADDRESSING defines; no view holds a selection of its own. No map MAY draw a node, relationship or direction the compiled graph does not contain, and no position, size, colour, ordering or animation MAY imply importance, maturity, lifecycle, sequence or causality the model does not record. For identical model content, an identical viewport and identical reader state, every map MUST be laid out identically: layout MUST NOT depend on the clock or on unseeded randomness.
+Selecting an artifact in any view MUST make it the page's single selected artifact as FR-EXPLORER-ADDRESSING defines; no view holds a selection of its own. No map MAY draw a node, relationship or direction the compiled graph does not contain, and no position, size, colour, ordering or animation MAY imply importance, maturity, lifecycle, sequence or causality the model does not record. The one exception is the **coverage overlay** FR-EXPLORER-RECORDED-RESULTS defines for the Focus and Columns views of a page generated with evidence: while the reader has it on, those views MAY carry one coverage mark per artifact and a legend that names every mark it uses. The overlay MUST NOT change any position, size, ordering, line or label, and turning it off MUST restore the views exactly. Its marks report recorded test results, which the model does not record, so they MUST be visibly distinct from the model's own kind colours and MUST NOT appear while the overlay is off. For identical model content, an identical viewport and identical reader state, every map MUST be laid out identically: layout MUST NOT depend on the clock or on unseeded randomness.
 
 ## Rationale
 
 The earlier prohibition on drawing the whole product rested on two failed designs: a whole-model circle that was illegible, and a banded map that was legible but said nothing a reader could not derive from the identifiers. A map built on the same three ideas readers already use to talk about a product — what kinds of thing it holds, which context each belongs to, and what touches what — has since proved the opposite in front of real audiences: grouping by kind and context, lighting a neighbourhood on hover, and centring one artifact with its neighbours around it made the model's shape legible at a glance where the aggregate table and the bounded projection did not.
 
 The guarantees that made the old rule worth having are kept rather than discarded. Every traversal still exists without the visual, so the map never gatekeeps. Nothing is drawn that the graph does not contain, and nothing is implied by position that the model does not record. Layout is reproducible, so two people looking at the same file and the same view are looking at the same picture. The order of the Columns view is fixed and stated because it is the order in which the methodology explains a product — who, through which journeys and use cases, in which contexts, under which rules and language, demanding what, illustrated how — and a stated order is a convention, not a claim of importance.
+
+Recorded test results are the first information from outside the model that readers have asked to see on the maps themselves, grouped the way they think about the product. They are admitted as one named overlay, never as a change to the drawing: the reader turns it on, a legend says what every mark means, and the map underneath is the same map. The prohibition on implying maturity still holds for everything the model draws.
 
 ## Acceptance Scenarios
 
@@ -66,3 +70,4 @@ The guarantees that made the old rule worth having are kept rather than discarde
 - Double-clicking a chip on the Overview map, double-clicking a box in the Columns view, and choosing Focus in the side panel and in the Reader each open the Focus view on that artifact.
 - Every traversal demonstrated on a map is repeated using only the Reader, the Catalog, search and deep links, reaching the same artifacts and relationships.
 - Two windows of the same size open the same address on the same file: every map is laid out identically.
+- On a page generated with evidence, the reader turns the coverage overlay on in the Columns view: marks and a legend appear, and every box, line and label stays where it was. Turning it off restores the view exactly.

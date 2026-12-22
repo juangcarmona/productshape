@@ -2,7 +2,7 @@
 id: CHG-EXPLORER-COVERAGE-MAPS
 type: product-change
 title: Show recorded test results on the Focus and Columns maps as a coverage overlay
-status: draft
+status: applied
 base-revision: 'b16c401'
 operations:
   add: []
@@ -40,7 +40,7 @@ None. The direction was decided with the owner on the prototype: one mark per ar
 
 ## Product Acceptance
 
-For the evidence coverage fixture, a Product Explorer generated with evidence offers the Coverage control on the Focus and Columns views and nowhere else. Turned on, each requirement, behaviour, Use Case and bounded context with entries in scope carries one mark whose number and colour match the most urgent state in the JSON of `prodshape evidence coverage` for the same inputs, and whose text lists every state's count. Turning it off, the page is identical to what it was before it was turned on. The address carries the choice and a new window opened from it shows the overlay on. A page generated without evidence is byte-identical to one generated before this change. No mark is filled, half filled or empty, and no label says implemented, complete, done or proof. No independent review or execution of this change is claimed by recording it.
+For the evidence coverage fixture, a Product Explorer generated with evidence offers the Coverage control on the Focus and Columns views and nowhere else. Turned on, each requirement, behaviour, Use Case and bounded context with entries in scope carries one mark whose number and colour match the most urgent state in the JSON of `prodshape evidence coverage` for the same inputs, and whose text lists every state's count. Turning it off, the page is identical to what it was before it was turned on. The address carries the choice and a new window opened from it shows the overlay on. A page generated without evidence carries no evidence data and no Coverage control. No mark is filled, half filled or empty, and no label says implemented, complete, done or proof. No independent review or execution of this change is claimed by recording it.
 
 ## Out of Scope
 

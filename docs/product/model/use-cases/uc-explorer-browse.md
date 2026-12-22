@@ -53,7 +53,7 @@ The Product Stakeholder receives or opens a Product Explorer — a file someone 
 - Isolated artifact: both directions report that there are no relationships, and the artifact reads normally.
 - Narrow viewport: the Catalog and the Reader become distinct navigable states rather than a compressed desktop layout.
 - Search finds nothing: the page says so and names the query; clearing it returns to browsing without losing the selected artifact.
-- Recorded test results: the Product Explorer was generated with evidence. The stakeholder reads, for a requirement or behaviour, which tests cite each of its verification entries and what they last reported, narrows the Catalog to artifacts with failing or no recorded results, and from a bounded context opens the requirements and behaviours it selects, each with its counts. The page states which evidence revision it reports and that recorded results are not proof that behaviour is implemented.
+- Recorded test results: the Product Explorer was generated with evidence. The stakeholder reads, for a requirement or behaviour, which tests cite each of its verification entries and what they last reported, narrows the Catalog to artifacts with failing or no recorded results, and from a bounded context opens the requirements and behaviours it selects, each with its counts. On the Focus and Columns maps the stakeholder turns Coverage on and sees, on each artifact, how many of its entries are in the most urgent state present, without the map moving. The page states which evidence revision it reports and that recorded results are not proof that behaviour is implemented.
 
 ## Failure Conditions
 
