@@ -1,0 +1,15 @@
+citations:
+  - id: FR-CART
+    digest: sha256:b6b8564f1cd5acdda52c5a6868b71c72662214cd4816a7bc83f336c2c2deba81
+  - id: FR-CHECKOUT
+    digest: sha256:62ad98249b9e825c82db1309d3bd11d37a76ceb387e25c2bc58b58fcdd6a03e7
+  - id: SB-CONFIRM
+    digest: sha256:a3318163ea92511046a10d44e46bdbd9149ada884cddfbd3b153b2de31c7ac83
+  - id: SB-DISPATCH
+    digest: sha256:83e8ce9e8ce22f663ae13e1fb8d78555eeee11484bb772dc54d57144f9f8bc89
+  - id: FR-CANCEL
+    digest: sha256:1423af1f18475cb8cf99507ada110fe5ba06b1a811211a3915c02c08e8863719
+  - id: SB-CANCEL-OPEN
+    digest: sha256:ab7cb3f2a0666e9e45e4f8f30e39b88109f2d9a91a0ff8f3622f1cf7b6039757
+  - id: SB-CANCEL
+    digest: sha256:aab38a831ecb6f6265287fca45c45a0ad2e0ca59b6a1a24b9a66588738d5e975

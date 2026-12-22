@@ -160,12 +160,12 @@ describe('prodshape validate', () => {
     const validation = await run(['validate', '--root', root], workDir);
     expect(validation.err).toEqual([]);
     expect(validation.code).toBe(0);
-    expect(validation.out.at(-1)).toMatch(/0 error\(s\), 0 warning\(s\) across 39 artifact\(s\)/);
+    expect(validation.out.at(-1)).toMatch(/0 error\(s\), 0 warning\(s\) across 45 artifact\(s\)/);
     const citations = await run(['citations', 'verify', '--root', root], workDir);
     expect(citations.err).toEqual([]);
     expect(citations.code).toBe(0);
     expect(citations.out.join('\n')).toMatch(
-      /5 citation\(s\): 5 current, 0 stale, 0 tampered, 0 unresolved/,
+      /12 citation\(s\): 12 current, 0 stale, 0 tampered, 0 unresolved/,
     );
   });
 

@@ -3,9 +3,6 @@ id: BR-REFUND-001
 type: business-rule
 title: Refund window
 status: active
-applies-to:
-  - UC-REQUEST-REFUND
-  - UC-APPROVE-REFUND
 uses-terms:
   - TERM-REFUND
   - TERM-DELIVERY

@@ -4,7 +4,7 @@
 
 Let a customer request a refund for a delivered order, and a support agent approve it.
 
-<!-- pdac:cite id="BR-REFUND-001" digest="sha256:b1ae4e4cbc6a19a762a5de5b9e2a46a9acb8e48f5cc7161b8456fa7135bfd2e9" -->
+<!-- pdac:cite id="BR-REFUND-001" digest="sha256:6db0e969200a2dcb4b69f5d237e0089bd6a9af6fb81a030520a8afafd9374c92" -->
 
 ## Requirements
 

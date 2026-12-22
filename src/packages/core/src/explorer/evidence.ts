@@ -238,6 +238,19 @@ export const evidenceStyle = `
 .recorded ul.inctx .aid { font-family: var(--mono); font-size: 0.8rem; }
 .recorded ul.tests li { font-family: var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 .recorded ul.tests .oc { font-family: var(--sans, inherit); color: var(--ink); }
+/* Narrow screens: the switch stays at the end of the bar, the legend takes a line of its own and
+   the breadcrumb wraps instead of running under them. */
+@media (max-width: 62rem) {
+  .mapbar { flex-wrap: wrap; }
+  .mapbar .trail, .mapbar .note { flex: 1 1 0; min-width: 0; }
+  .mapbar .trail ol { flex-wrap: wrap; }
+  .covctl { display: contents; }
+  .covbtn { flex: none; margin-left: auto; }
+  .covlegend { order: 1; flex: 1 0 100%; flex-wrap: wrap; gap: 0.3rem 0.75rem; }
+}
+@media (max-width: 40rem) {
+  .covbtn { min-height: 2.5rem; }
+}
 `;
 
 /**

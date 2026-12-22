@@ -1,9 +1,12 @@
-version: v1alpha1
+version: v1alpha2
 product-root: docs/product
 validation:
   warnings-as-errors: true
 extensions:
   prodshape:
+    evidence:
+      paths:
+        - evidence/verification-evidence.json
     generated:
       root: .product/generated
       commit: false
