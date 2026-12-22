@@ -23,6 +23,8 @@ export const init = String.raw`
     }
     doc.body.setAttribute('data-pane', state.view === 'artifacts' && (state.id || state.unknown) ? 'detail' : 'master');
 
+    var fromPanel = Boolean(panelEl) && panelEl.contains(doc.activeElement);
+    renderPanel();
     var changedView = state.view !== lastView;
     var changedId = state.id !== lastId;
     if (state.view === 'overview') renderEntryPoints();
@@ -55,14 +57,14 @@ export const init = String.raw`
     if (state.view === 'artifacts' && (changedView || changedId)) revealCurrent();
 
     /* Focus lands somewhere meaningful after a view or selection change, never lost. */
-    if ((changedView || changedId) && !findOpen) {
+    if ((changedView || changedId) && !findOpen && !(fromPanel && !changedView)) {
       var focusTarget = null;
       if (state.view === 'artifacts' && (state.id || state.unknown)) {
         focusTarget = doc.querySelector('#detail h3.artifact');
       } else if (state.view === 'focus' && maps.focus.els[state.id]) {
         /* Refocusing keeps the keyboard on the map: the new centre takes focus. */
         focusTarget = maps.focus.els[state.id];
-      } else if (state.view === 'columns' && !changedView) {
+      } else if ((state.view === 'columns' || state.view === 'overview') && !changedView) {
         focusTarget = null;
       } else {
         var shownSection = doc.getElementById('view-' + state.view);
@@ -204,7 +206,7 @@ export const init = String.raw`
     if (!m || !m.plane) return;
     /* Crossing the phone boundary changes the layout and redraws once; any other resize refits. */
     var want = '|' + (isPhone() ? 'phone' : 'wide');
-    if (m.key && m.key.indexOf(want) < 0) syncMap(true);
+    if (m.name !== 'columns' || (m.key && m.key.indexOf(want) < 0)) syncMap(true);
     else fitMap(m);
   });
 
@@ -278,8 +280,8 @@ export const init = String.raw`
       ev.preventDefault();
       if (ev.key === '0') fitMap(activeMap());
       else zoomCentre(activeMap(), ev.key === '-' ? 0.8 : 1.25);
-    } else if (ev.key === 'Escape' && state.view === 'columns' && state.id) {
-      selectInColumns(null);
+    } else if (ev.key === 'Escape' && (state.view === 'columns' || state.view === 'overview') && state.id) {
+      stayOn(null);
     }
   });
 

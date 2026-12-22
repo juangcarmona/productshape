@@ -55,7 +55,11 @@ export const columns = String.raw`
     }
     var rects = {};
     for (var p = 0; p < placedAt.length; p += 1) rects[placedAt[p].a.id] = placedAt[p].rect;
+    var drawn = {};
     for (var e = 0; e < EDGES.length; e += 1) {
+      var pair = EDGES[e].from + ' ' + EDGES[e].to;
+      if (hasOwn(drawn, pair)) continue;
+      drawn[pair] = true;
       var ra = rects[EDGES[e].from];
       var rb = rects[EDGES[e].to];
       if (!ra || !rb) continue;

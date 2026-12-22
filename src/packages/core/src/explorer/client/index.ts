@@ -6,6 +6,7 @@ import { catalog } from './catalog.js';
 import { reader } from './reader.js';
 import { maps } from './maps.js';
 import { cards } from './cards.js';
+import { lifecycle } from './lifecycle.js';
 import { overviewMap } from './overview-map.js';
 import { focus } from './focus.js';
 import { columns } from './columns.js';
@@ -33,6 +34,7 @@ const parts = [
   reader,
   maps,
   cards,
+  lifecycle,
   overviewMap,
   focus,
   columns,

@@ -13,7 +13,12 @@ export const presentation = String.raw`
     }
     doc.body.setAttribute('data-lens', state.cat.l === 'b' ? 'business' : 'off');
     var lens = doc.getElementById('lens-toggle');
-    if (lens) lens.setAttribute('aria-pressed', String(state.cat.l === 'b'));
+    doc.body.setAttribute('data-panel', state.cat.l ? 'open' : 'closed');
+    if (lens) {
+      lens.setAttribute('aria-expanded', String(Boolean(state.cat.l)));
+      lens.setAttribute('aria-label', state.cat.l ? 'Close panel' : 'Open panel');
+      lens.title = (state.cat.l ? 'Close panel' : 'Open panel') + ' (l)';
+    }
     var toggle = doc.getElementById('master-toggle');
     if (toggle) {
       var rail = state.cat.m === 'rail';
@@ -29,11 +34,10 @@ export const presentation = String.raw`
   var toggleMaster = function () {
     setPresentation({ m: state.cat.m === 'rail' ? null : 'rail' });
   };
+  /* The panel speaks the business's words unless the reader asked for the model's. */
+  var panelMode = 'b';
   var toggleLens = function () {
-    setPresentation({ l: state.cat.l === 'b' ? null : 'b' });
-    /* The docked card changes the room the map has. */
-    var m = maps[state.view];
-    if (m && m.plane) fitMap(m);
+    setPresentation({ l: state.cat.l ? null : panelMode });
   };
 
   var toastTimer = null;

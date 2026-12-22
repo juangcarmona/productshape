@@ -180,9 +180,9 @@ describe('static HTML page', () => {
   });
 
   it('reuses the Explorer design tokens and kind icons, in light and dark', () => {
-    expect(html).toContain('--ink: #12161d');
+    expect(html).toContain('--ink: #1f2328');
     expect(html).toContain('prefers-color-scheme: dark');
-    expect(html).toContain('--bg: #0f1216');
+    expect(html).toContain('--bg: #0d1117');
     expect(doc.querySelector('symbol#i-functional-requirement')).not.toBeNull();
     expect(doc.querySelector('.token.k-functional-requirement')!.textContent).toBe('FR');
   });

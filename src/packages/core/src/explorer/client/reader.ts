@@ -48,7 +48,17 @@ export const reader = String.raw`
   };
   var memberList = function (edges, direction) {
     var list = el('ul', 'members');
-    for (var i = 0; i < edges.length; i += 1) list.appendChild(relationshipEntry(edges[i], direction));
+    /* One row per artifact: a relationship repeated by several transitions states how often. */
+    var times = {};
+    for (var c = 0; c < edges.length; c += 1) times[otherEnd(edges[c], direction)] = (times[otherEnd(edges[c], direction)] || 0) + 1;
+    for (var i = 0; i < edges.length; i += 1) {
+      var id = otherEnd(edges[i], direction);
+      if (!times[id]) continue;
+      var row = relationshipEntry(edges[i], direction);
+      if (times[id] > 1) row.appendChild(el('span', 'aid', '× ' + times[id]));
+      list.appendChild(row);
+      times[id] = 0;
+    }
     return list;
   };
   /** Direction, type, kind and count, each as text: the label carries every fact on its own. */
@@ -318,12 +328,6 @@ export const reader = String.raw`
       header.appendChild(dl);
     }
     host.appendChild(header);
-    if (lensOn() && a.kind === 'use-case') {
-      var lens = el('section', 'mcard lenscard k-' + a.kind);
-      lens.setAttribute('aria-label', 'Business lens: ' + (a.title || a.id));
-      businessCard(lens, a);
-      host.appendChild(lens);
-    }
 
     var nOut = (outgoing[a.id] || []).length;
     var nIn = (incoming[a.id] || []).length;
@@ -339,6 +343,7 @@ export const reader = String.raw`
     sum.appendChild(toIn);
     host.appendChild(sum);
 
+    if (a.lc) lifecycleSection(host, a);
     var body = el('div', 'body');
     /* a.body is Markdown already rendered and escaped at generation time. */
     body.innerHTML = a.body;

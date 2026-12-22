@@ -52,7 +52,7 @@ export const routing = String.raw`
     }
     if (cat.a !== 'light' && cat.a !== 'dark') cat.a = null;
     if (cat.m !== 'rail') cat.m = null;
-    if (cat.l !== 'b') cat.l = null;
+    if (cat.l !== 'b' && cat.l !== 'm') cat.l = null;
     if (cat.r && !(EV && EV.valid(cat.r))) cat.r = null;
     if (cat.x && !/^[a-z-]+(,[a-z-]+)*$/.test(cat.x)) cat.x = null;
     return cat;

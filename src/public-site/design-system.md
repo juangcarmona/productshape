@@ -16,14 +16,14 @@ The exact Explorer values live in `src/packages/core/src/explorer/theme.ts` (tok
 
 | Role            | Light     | Dark      |
 | --------------- | --------- | --------- |
-| Page            | `#ffffff` | `#0f1216` |
-| Panel           | `#f6f7f9` | `#141920` |
-| Raised surface  | `#ffffff` | `#1a2029` |
-| Primary text    | `#12161d` | `#eef1f5` |
-| Supporting text | `#4f5560` | `#9aa3b2` |
-| Divider         | `#dfe3ea` | `#262d37` |
-| Strong divider  | `#bfc6d1` | `#3a4350` |
-| Accent          | `#1c4fa3` | `#7aa7ff` |
+| Page            | `#ffffff` | `#0d1117` |
+| Panel           | `#f6f8fa` | `#10161e` |
+| Raised surface  | `#ffffff` | `#151b23` |
+| Primary text    | `#1f2328` | `#f0f6fc` |
+| Supporting text | `#59636e` | `#9aa3b2` |
+| Divider         | `#d8dee4` | `#2a313a` |
+| Strong divider  | `#c4ccd4` | `#3d444d` |
+| Accent          | `#0759b8` | `#7aa7ff` |
 
 Use the system sans-serif stack for prose and controls, and a system monospace stack for identifiers, kind tokens, shortcuts and code. The working density is 14px interface text, 1.5 line-height, 4px spacing increments, compact rows and 2px keyboard focus outlines.
 
@@ -38,6 +38,7 @@ Every kind keeps a stable color in both appearances and across projects. Pair it
 | Use case               | UC    | `#18794e` | `#4fcb8c` |
 | Business rule          | BR    | `#b54708` | `#f79c50` |
 | Domain term            | TERM  | `#8a6100` | `#e3b544` |
+| Domain lifecycle       | LC    | `#8a2fb0` | `#dc8cf7` |
 | Bounded context        | BC    | `#0b7285` | `#43c4da` |
 | Functional requirement | FR    | `#b0287a` | `#f27ec2` |
 | Quality requirement    | QR    | `#56607a` | `#a9b2c5` |
@@ -63,7 +64,7 @@ Engineering sections use four semantic color families instead of twelve unrelate
 - **Engineering overview:** use the standard 1160px content width; center a clear page title above twelve linked section cards. Each card carries its section icon, short code, title and description, using its semantic color family; explain all four families in a small legend below the grid. Collapse the two-column grid to one column on narrow screens. On mobile, turn the section sidebar into a horizontally scrollable row of complete, labeled section links.
 - **Public page rhythm:** keep marketing and documentation pages within the same compact scale as the Explorer. Page titles top out at 2.75rem, page-hero top padding at 3.25rem, and section spacing at 4rem. Keep the home hero's product image beside its text on wide screens, then stack them on narrow screens. Check actual content and navigation at desktop, tablet and phone widths; responsive behavior should preserve the hierarchy and access to every action at each size.
 - **Controls:** square or 3–4px radius, with hover and selected states expressed through surface and border changes. Keyboard focus uses a 2px accent outline with offset.
-- **Panels:** use the page and panel surfaces with 1px dividers. Use elevation only for transient dialogs and menus.
+- **Panels:** use the page and panel surfaces with 1px dividers. Use elevation only for transient dialogs, menus and a side panel that overlays its view. A side panel follows the selection, never hover, and sits beside the view when there is room.
 - **Appearance:** system mode follows `prefers-color-scheme`; explicit light and dark selections override it. Keep kind and status meanings stable as the surfaces change.
 
 ## Customization

@@ -1,3 +1,12 @@
+import { productArtifactTypesV2 } from '../artifact.js';
+import {
+  kindColors,
+  kindColorsDark,
+  kindIconPaths,
+  kindLabels,
+  kindOrder,
+  kindTokens,
+} from './theme.js';
 import { describe, expect, it } from 'vitest';
 import { explorerDataJson, metaPairs, shiftHeadings, sortedByKind, textLines } from './data.js';
 import { kindAggregate } from './overview-fragments.js';
@@ -98,5 +107,16 @@ describe('explorerDataJson', () => {
     const json = explorerDataJson(compileGraph(model), sortedByKind(model));
     expect(json).not.toContain('<');
     expect(JSON.parse(json).artifacts[0].body).toContain('&lt;/script&gt;');
+  });
+});
+
+describe('the kind theme', () => {
+  it('names, colours and draws every artifact kind the specification defines', () => {
+    for (const kind of productArtifactTypesV2) {
+      expect(kindOrder).toContain(kind);
+      for (const table of [kindLabels, kindTokens, kindColors, kindColorsDark, kindIconPaths]) {
+        expect(table[kind], kind).toBeTruthy();
+      }
+    }
   });
 });

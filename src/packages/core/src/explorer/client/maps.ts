@@ -5,7 +5,7 @@ export const maps = String.raw`
   /* The Columns order, which is also the order the methodology explains a product in. A kind the
      model holds outside it follows, in the generator's kind order. */
   var COLUMN_ORDER = [
-    'actor', 'journey', 'use-case', 'bounded-context', 'business-rule', 'domain-term',
+    'actor', 'journey', 'use-case', 'bounded-context', 'business-rule', 'domain-term', 'domain-lifecycle',
     'functional-requirement', 'quality-requirement', 'constraint', 'structured-behaviour',
   ];
   var COLUMNS = [];
@@ -185,12 +185,11 @@ export const maps = String.raw`
      the drawing into the room it leaves. */
   var viewSize = function (m) {
     var w = m.view.clientWidth || 1200;
-    var docked = state.cat.l === 'b' && w > 900 ? Math.min(416, Math.round(w * 0.4)) + 16 : 0;
-    return { w: w - docked, h: m.view.clientHeight || 700 };
+    return { w: w, h: m.view.clientHeight || 700 };
   };
   /* Fit the drawing to the viewport. The Columns view fits its width and starts at the top, so its
      boxes stay readable however tall the columns grow. */
-  var fitMap = function (m) {
+  var fitMap = function (m, opening) {
     if (!m.plane) return;
     var box = m.view.parentNode;
     if (m.name === 'overview' && box && box.style) {
@@ -219,11 +218,24 @@ export const maps = String.raw`
         if (box && box.style) box.style.height = Math.ceil(pad + 42 + f.h * k + pad) + 'px';
         m.view.style.touchAction = 'pan-y';
       }
+    } else if (m.name === 'overview') {
+      k = Math.min(1, kx);
+      m.cam = { x: pad, y: 16, k: k };
+      if (box && box.style) box.style.height = Math.ceil(f.h * k + 32) + 'px';
+      m.view.style.touchAction = 'pan-y';
     } else if (m.name === 'columns') {
-      k = Math.max(0.45, Math.min(1, kx));
-      m.cam = { x: Math.max(pad, (size.w - f.w * k) / 2) - f.x * k, y: pad + 18 - f.y * k, k: k };
+      /* Open at a size that can be read and pan sideways; the Fit control shows every column. */
+      k = Math.max(opening ? 0.88 : 0.2, Math.min(1, kx));
+      m.cam = { x: Math.max(pad, (size.w - f.w * k) / 2) - f.x * k, y: 16 - f.y * k, k: k };
     } else {
-      k = Math.max(0.2, Math.min(m.name === 'focus' ? 1.25 : 1.8, kx, ky));
+      k = Math.max(opening ? Math.min(0.82, kx) : 0.2, Math.min(1.25, kx, ky));
+      if (f.h * k > size.h - 32 && opening && state.id && m.rects[state.id]) {
+        /* Taller than the view at a readable size: open on the focus and let the wheel reach the rest. */
+        m.cam = { x: (size.w - f.w * k) / 2 - f.x * k, y: size.h / 2 - (m.rects[state.id].y + m.rects[state.id].h / 2) * k, k: k };
+        m.fitK = k;
+        applyCam(m);
+        return;
+      }
       m.cam = { x: (size.w - f.w * k) / 2 - f.x * k, y: pad + 22 + Math.max(0, (size.h - 2 * pad - 28 - f.h * k) / 2) - f.y * k, k: k };
     }
     m.fitK = k;
@@ -232,7 +244,7 @@ export const maps = String.raw`
   /* On a phone the Overview lets vertical swipes scroll the page; once zoomed in, the map takes
      them back so every part of the drawing can still be panned to. */
   var syncTouch = function (m) {
-    if (m.name === 'overview' && isPhone()) m.view.style.touchAction = m.cam.k > (m.fitK || 0) + 0.01 ? 'none' : 'pan-y';
+    if (m.name === 'overview') m.view.style.touchAction = m.cam.k > (m.fitK || 0) + 0.01 ? 'none' : 'pan-y';
   };
   var zoomAt = function (m, px, py, factor) {
     var k = Math.max(0.12, Math.min(4, m.cam.k * factor));
@@ -250,6 +262,10 @@ export const maps = String.raw`
   };
   /** Pan just enough to bring a drawn rectangle into the viewport. */
   var ensureVisible = function (m, rect) {
+    if (m.name === 'overview' && Math.abs(m.cam.k - (m.fitK || 1)) < 0.01) {
+      for (var id in m.rects) if (m.rects[id] === rect && m.els[id].scrollIntoView) m.els[id].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      return;
+    }
     var size = viewSize(m);
     var margin = 32;
     var left = m.cam.x + rect.x * m.cam.k;
@@ -337,7 +353,7 @@ export const maps = String.raw`
 
   var PLAIN_KIND = {
     actor: 'actor', journey: 'journey', 'use-case': 'use case', 'bounded-context': 'context',
-    'business-rule': 'business rule', 'domain-term': 'term', 'functional-requirement': 'requirement',
+    'business-rule': 'business rule', 'domain-term': 'term', 'domain-lifecycle': 'lifecycle', 'functional-requirement': 'requirement',
     'quality-requirement': 'quality requirement', constraint: 'constraint', 'structured-behaviour': 'behaviour',
   };
   var plainKind = function (kind) {
@@ -365,10 +381,20 @@ export const maps = String.raw`
         return out ? 'part of' : 'contains';
       case 'derived-from':
         return out ? 'comes from' : 'must do';
+      case 'subject':
+        return out ? 'is the life of' : 'lives through';
+      case 'transitions[].initiated-by':
+        return out ? 'moved by' : 'moves';
+      case 'transitions[].governed-by':
+        return out ? 'must obey' : 'obeyed by';
+      case 'transitions[].realized-by':
+        return out ? 'happens in' : 'carries out';
+      case 'covers-transition.lifecycle':
+        return out ? 'illustrates' : 'illustrated by';
       case 'illustrates':
-        return out ? 'proves' : 'proved by';
+        return out ? 'illustrates' : 'illustrated by';
       case 'verification[].scenario-ref':
-        return out ? 'proved by' : 'proves';
+        return out ? 'illustrated by' : 'illustrates';
       default:
         return relKind.replace('[].', ' ').replace(/-/g, ' ');
     }

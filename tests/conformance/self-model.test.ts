@@ -130,6 +130,9 @@ const expectedIds: Record<string, string[]> = {
     'FR-EXPLORER-BUSINESS-LENS',
     // Added by CHG-EXPLORER-RECORDED-RESULTS (recorded test results in the Product Explorer).
     'FR-EXPLORER-RECORDED-RESULTS',
+    // Added by CHG-EXPLORER-PANEL (side panel and lifecycle state diagram).
+    'FR-EXPLORER-PANEL',
+    'FR-EXPLORER-LIFECYCLE',
     // Added by CHG-RECOVERY-SESSIONS (deterministic brownfield recovery).
     'FR-RECOVER',
     // Added by CHG-RELEASE-CONTRACT-001 (executable release contract).
