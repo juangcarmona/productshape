@@ -431,7 +431,7 @@ describe('buildExplorerHtml — accessibility of the opening document', () => {
       expect(ratio(t['text']!, t['mark']!), `${appearance} highlight`).toBeGreaterThanOrEqual(4.5);
       // Every kind colour is used as text on every surface of its appearance.
       const kinds = Object.entries(t).filter(([name]) => name.startsWith('k-'));
-      expect(kinds.length).toBe(10);
+      expect(kinds.length).toBe(11);
       for (const [name, hex] of kinds) {
         for (const behind of surfaces) {
           expect(ratio(hex, behind), `${appearance} ${name} on ${behind}`).toBeGreaterThanOrEqual(

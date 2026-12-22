@@ -337,7 +337,7 @@ export const maps = String.raw`
 
   var PLAIN_KIND = {
     actor: 'actor', journey: 'journey', 'use-case': 'use case', 'bounded-context': 'context',
-    'business-rule': 'business rule', 'domain-term': 'term', 'functional-requirement': 'requirement',
+    'business-rule': 'business rule', 'domain-term': 'term', 'domain-lifecycle': 'lifecycle', 'functional-requirement': 'requirement',
     'quality-requirement': 'quality requirement', constraint: 'constraint', 'structured-behaviour': 'behaviour',
   };
   var plainKind = function (kind) {
