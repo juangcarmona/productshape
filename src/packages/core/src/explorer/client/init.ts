@@ -204,7 +204,7 @@ export const init = String.raw`
     if (!m || !m.plane) return;
     /* Crossing the phone boundary changes the layout and redraws once; any other resize refits. */
     var want = '|' + (isPhone() ? 'phone' : 'wide');
-    if (m.key && m.key.indexOf(want) < 0) syncMap(true);
+    if (m.name !== 'columns' || (m.key && m.key.indexOf(want) < 0)) syncMap(true);
     else fitMap(m);
   });
 

@@ -595,6 +595,93 @@ dl.keys dd { margin: 0; }
   .mcard[data-folded] > :not(.idline):not(.chead):not(.ctitle):not(.cardfold) { display: none; }
   .mcard[data-folded] h3.ctitle { margin-bottom: 0; }
 }
+
+/* ============================================================ proposal */
+kbd, .tbtn, .seg, .findbtn, .lensbtn, .iconbtn, .mchip, .fbox, .fgroup, .tile, .gridwrap, .entry section, a.ref, .detail dl.meta { border-radius: 6px; }
+.token, .revshort, .badge, .chip, .fchip { border-radius: 4px; }
+h2.view, h3.block, .masterhead h3, .rels h5, .metrics dt, .badge, .ctx, .mcard .ckind, .mcard .csec h4 { text-transform: none; letter-spacing: 0; }
+h3.block { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.masterhead h3 { font-size: 0.86rem; }
+.rels h5 { font-size: 0.8rem; }
+.badge { font-size: 0.74rem; }
+.badge::first-letter { text-transform: uppercase; }
+nav.views a { gap: 0.4rem; }
+nav.views a .ic { color: var(--muted); }
+.pill { font: 500 0.74rem/1.25rem var(--sans); padding: 0 0.4rem; border-radius: 1rem; background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--text); font-variant-numeric: tabular-nums; }
+#h-overview, #h-focus, #h-columns { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tile { border: 1px solid var(--line); background: var(--bg); }
+.tile-h { right: auto; max-width: calc(100% - 20px); font-size: 14px; top: 8px; padding-right: 6px; background: var(--bg); }
+.ctx { font-size: 12px; width: auto; padding-right: 6px; background: var(--bg); }
+/* Lines run over the panels and under everything that is read. */
+svg.edges { z-index: 1; }
+.tile-h, .ctx, .mchip, .fbox, .fgroup, .colhead { z-index: 2; }
+.fgroup { border-style: solid; border-color: transparent; background: transparent; font-size: 12.5px; padding: 0 2px; }
+.fgroup .lbl { white-space: nowrap; }
+.dot { opacity: 0.28; }
+#map-columns svg.edges path { opacity: 0.2; }
+#map-columns[data-attending] svg.edges path { opacity: 0.05; }
+#map-columns[data-attending] svg.edges path.lit { opacity: 1; }
+.fbox .bt { font-size: 13px; }
+.fbox .bid, .fbox .rel { font-size: 12px; }
+@media (min-width: 40.01rem) {
+  .mchip { font-size: 12px; line-height: 28px; padding: 0 8px; }
+  .mchip.lit { line-height: 26px; padding: 0 7px 0 8px; }
+  header.site { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto auto auto; height: auto; padding: 0 1rem; gap: 0 0.6rem; background: var(--panel); border-bottom-color: var(--line); }
+  header.site h1 { font-weight: 600; line-height: 3rem; }
+  header.site > * { grid-row: 1; align-self: center; }
+  header.site .spacer { grid-column: 3; }
+  header.site .findbtn { background: var(--bg); }
+  header.site nav.views { grid-row: 2; grid-column: 1 / -1; align-self: stretch; height: 2.5rem; margin-left: -0.5rem; }
+  nav.views a { padding: 0 0.75rem; font-weight: 400; color: var(--text); }
+  nav.views a[aria-current='page'] { font-weight: 600; }
+  .ovhead { padding: 0.55rem 1.5rem; gap: 0.2rem 1.2rem; }
+  .ovhead .ident { color: var(--ink); font-size: 0.86rem; }
+  .ovhead .lead { flex: 1 1 auto; }
+  #view-overview .mapbox { height: 40rem; }
+  .mapbar { min-height: 2.3rem; padding: 0.2rem 1.5rem; }
+  /* One reserved strip carries the hint, the attended artifact and the zoom controls, so the
+     summary never covers a lit neighbour. */
+  body:has(.mapview) main { position: relative; }
+  #view-overview { padding-bottom: 2.9rem; }
+  #view-focus, #view-columns { padding-bottom: 2.9rem; }
+  .maphint, .mapctl { position: fixed; top: auto; bottom: 0; height: 2.9rem; z-index: 9; display: flex; align-items: center; }
+  .maphint { left: 0; right: 0; max-width: none; padding: 0 1.5rem; font-size: 0.8rem; border-top: 1px solid var(--line-strong); background: var(--bg); }
+  .mapctl { right: 1rem; z-index: 12; }
+  .mapctl .tbtn { height: 1.9rem; }
+  body:not([data-lens='business']) #mcard {
+    left: 0; right: 0; bottom: 0; width: auto; height: 2.9rem; max-height: none; overflow: hidden; z-index: 10;
+    display: flex; align-items: center; gap: 0.7rem; padding: 0 11rem 0 1.5rem;
+    border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; background: var(--bg);
+  }
+  body:not([data-lens='business']) #mcard[hidden] { display: none; }
+  body:not([data-lens='business']) #mcard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--kc); }
+  body:not([data-lens='business']) #mcard .idline { flex: none; flex-wrap: nowrap; }
+  body:not([data-lens='business']) #mcard h3.ctitle { margin: 0; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 6rem; }
+  body:not([data-lens='business']) #mcard p { margin: 0; padding: 0; border: 0; flex: none; font-size: 0.82rem; }
+  body[data-lens='business'] #mcard { bottom: 3.6rem; }
+}
+@media (min-width: 40.01rem) and (max-width: 62rem) { body:not([data-lens='business']) #mcard .cnote { display: none; } }
+/* The Reader uses its empty right side for what the artifact connects to. */
+@media (min-width: 80rem) {
+  body:not([data-lens='business']) .detail:has(> .body) {
+    display: grid; grid-template-columns: minmax(0, 50rem) minmax(17rem, 21rem); column-gap: 2.4rem; justify-content: start; align-content: start;
+    grid-template-rows: repeat(5, auto) 1fr;
+  }
+  body:not([data-lens='business']) .detail > * { grid-column: 1; }
+  body:not([data-lens='business']) .detail > header { display: contents; }
+  body:not([data-lens='business']) .detail > .rbar, body:not([data-lens='business']) .detail .idline, body:not([data-lens='business']) .detail h3.artifact { grid-column: 1 / -1; max-width: none; }
+  body:not([data-lens='business']) .detail dl.meta { grid-column: 2; grid-row: 4; display: block; border: 0; background: none; padding: 0; margin: 0; }
+  body:not([data-lens='business']) .detail dl.meta dt { margin-top: 0.7rem; }
+  body:not([data-lens='business']) .detail dl.meta dt:first-child { margin-top: 0; }
+  body:not([data-lens='business']) .detail dl.meta dd { padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+  body:not([data-lens='business']) .detail > .relsum { display: none; }
+  body:not([data-lens='business']) .detail > .body { grid-row: 4 / span 3; }
+  body:not([data-lens='business']) .detail > .rels { grid-column: 2; grid-row: 5; margin-top: 1rem; border-top: 0; padding-top: 0; }
+  body:not([data-lens='business']) .detail a.ref { max-width: 100%; flex-wrap: wrap; }
+  body:not([data-lens='business']) .detail dl.meta a.ref { border-color: transparent; padding-left: 0; background: none; row-gap: 0; }
+  body:not([data-lens='business']) .detail dl.meta a.ref .rid { flex-basis: 100%; }
+  body:not([data-lens='business']) .detail dl.meta a.ref:hover .rt { text-decoration: underline; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }

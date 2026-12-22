@@ -61,6 +61,9 @@ export const core = String.raw`
     link: '<path d="M6.7 9.3a2.9 2.9 0 0 0 4.1 0l2.3-2.3a2.9 2.9 0 0 0-4.1-4.1l-.9.9M9.3 6.7a2.9 2.9 0 0 0-4.1 0L2.9 9a2.9 2.9 0 0 0 4.1 4.1l.9-.9"/>',
     close: '<path d="M4 4l8 8M12 4l-8 8"/>',
     focus: '<circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2.6M8 11.9v2.6M1.5 8h2.6M11.9 8h2.6"/><circle cx="8" cy="8" r="5.2"/>',
+    overview: '<rect x="1.8" y="2" width="5.2" height="5" rx="1"/><rect x="9" y="2" width="5.2" height="5" rx="1"/><rect x="1.8" y="9.2" width="12.4" height="4.8" rx="1"/>',
+    columns: '<path d="M3 2.5v11M8 2.5v11M13 2.5v11"/>',
+    list: '<path d="M5.5 4h8.5M5.5 8h8.5M5.5 12h8.5M2.2 4h.1M2.2 8h.1M2.2 12h.1"/>',
     menu: '<path d="M2.5 4.2h11M2.5 8h11M2.5 11.8h11"/>',
     lens: '<path d="M1.5 8s2.4-4.6 6.5-4.6S14.5 8 14.5 8s-2.4 4.6-6.5 4.6S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2.1"/>',
   };

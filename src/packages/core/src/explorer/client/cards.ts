@@ -196,8 +196,10 @@ export const cards = String.raw`
     host.appendChild(el('p', 'cnote', 'Declares ' + nOut + ' · referenced by ' + nIn + ' · ' + nbrs[a.id].length + ' direct neighbours'));
     if (interactive) {
       var foot = el('p', 'cfoot');
-      foot.appendChild(cardLink(a.id, 'Focus', 'focus'));
-      foot.appendChild(doc.createTextNode(' · '));
+      if (state.view !== 'focus') {
+        foot.appendChild(cardLink(a.id, 'Focus', 'focus'));
+        foot.appendChild(doc.createTextNode(' · '));
+      }
       foot.appendChild(cardLink(a.id, 'Read', 'read'));
       host.appendChild(foot);
     }

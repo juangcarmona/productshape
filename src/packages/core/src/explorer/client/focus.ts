@@ -158,7 +158,7 @@ export const focus = String.raw`
     var centre = byId[id];
     if (!m.view || !centre) return false;
     var phone = isPhone();
-    var key = id + '|' + (state.cat.x || '') + '|' + (state.cat.l || '') + '|' + (phone ? 'phone' : 'wide');
+    var key = id + '|' + (state.cat.x || '') + '|' + (state.cat.l || '') + '|' + (phone ? 'phone' : 'wide|' + viewSize(m).w + 'x' + viewSize(m).h);
     if (m.key === key) return false;
     var refocused = !m.key || m.key.split('|')[0] !== id;
     m.key = key;
@@ -181,20 +181,34 @@ export const focus = String.raw`
          joined to it by an elbow from a spine at the left. No background marks. */
       sides = { left: [], right: sides.left.concat(sides.right) };
     }
-    var heightOf = function (groups) {
+    var heightOf = function (groups, n) {
+      n = n || 1;
       var h = 0;
-      for (var g = 0; g < groups.length; g += 1) h += FHEAD + 6 + (groups[g].collapsed ? 0 : groups[g].list.length * (FBOX_H + FBOX_GAP)) + FGROUP_GAP;
+      for (var g = 0; g < groups.length; g += 1) h += FHEAD + 6 + (groups[g].collapsed ? 0 : Math.ceil(groups[g].list.length / n) * (FBOX_H + FBOX_GAP)) + FGROUP_GAP;
       return groups.length > 0 ? h - FGROUP_GAP : 0;
     };
     if (phone) {
       drawPhoneFocus(m, id, centre, rels, sides.right, heightOf);
       return refocused;
     }
-    var H = Math.max(heightOf(sides.left), heightOf(sides.right), CENTRE_H + 40);
+    var room = viewSize(m);
+    var sideW = function (n) {
+      return n * FBOX_W + (n - 1) * FBOX_GAP;
+    };
+    var sideCols = null;
+    for (var nl = 1; nl <= 3; nl += 1) {
+      for (var nr = 1; nr <= 3; nr += 1) {
+        var tryH = Math.max(heightOf(sides.left, nl), heightOf(sides.right, nr), CENTRE_H + 40);
+        var tryW = sideW(nl) + sideW(nr) + CENTRE_W + 2 * 96;
+        var tryK = Math.min(1.1, (room.w - 48) / (tryW + 48), (room.h - 60) / (tryH + 24));
+        if (!sideCols || tryK > sideCols.k + 0.02) sideCols = { k: tryK, l: nl, r: nr, h: tryH };
+      }
+    }
+    var H = sideCols.h;
     var LX = 0;
-    var CX = FBOX_W + SIDE_GAP;
-    var RX = CX + CENTRE_W + SIDE_GAP;
-    var W = RX + FBOX_W;
+    var CX = sideW(sideCols.l) + 96;
+    var RX = CX + CENTRE_W + 96;
+    var W = RX + sideW(sideCols.r);
 
     /* The rest of the model sits in a ring of slots around the content, assigned in a seeded
        shuffle: every other artifact is placed, and placed identically every time. */
@@ -233,21 +247,22 @@ export const focus = String.raw`
     var ox = margin;
     var oy = margin;
     /* The camera fits the focus and its neighbours; the background spills past the edges. */
-    m.fit = { x: ox - 40, y: oy - 20, w: W + 80, h: H + 40 };
+    m.fit = { x: ox - 24, y: oy - 12, w: W + 48, h: H + 24 };
     for (var d = 0; d < rest.length && d < slots.length; d += 1) {
       placeButton(m, 'dot', rest[d].id, { x: ox + slots[d].x, y: oy + slots[d].y, w: DOT_W, h: DOT_H }, rest[d].kind);
     }
 
     var cRect = { x: ox + CX, y: oy + (H - CENTRE_H) / 2, w: CENTRE_W, h: CENTRE_H };
     var placed = [];
-    var sideList = [['left', sides.left, ox + LX], ['right', sides.right, ox + RX]];
+    var sideList = [['left', sides.left, ox + LX, sideCols.l], ['right', sides.right, ox + RX, sideCols.r]];
     for (var sd = 0; sd < sideList.length; sd += 1) {
       var groups = sideList[sd][1];
       var gx = sideList[sd][2];
-      var gy = oy + (H - heightOf(groups)) / 2;
+      var sn = sideList[sd][3];
+      var gy = oy + (H - heightOf(groups, sn)) / 2;
       for (var g = 0; g < groups.length; g += 1) {
         var group = groups[g];
-        var hr = { x: gx, y: gy, w: FBOX_W, h: FHEAD };
+        var hr = { x: gx, y: gy, w: sideW(sn), h: FHEAD };
         focusGroupHead(m, group, hr);
         gy += FHEAD + 6;
         for (var gm = 0; gm < group.list.length; gm += 1) {
@@ -255,9 +270,9 @@ export const focus = String.raw`
             placed.push({ rel: group.list[gm], rect: hr, box: false });
             continue;
           }
-          placed.push({ rel: group.list[gm], rect: { x: gx, y: gy, w: FBOX_W, h: FBOX_H }, box: true });
-          gy += FBOX_H + FBOX_GAP;
+          placed.push({ rel: group.list[gm], rect: { x: gx + (gm % sn) * (FBOX_W + FBOX_GAP), y: gy + Math.floor(gm / sn) * (FBOX_H + FBOX_GAP), w: FBOX_W, h: FBOX_H }, box: true });
         }
+        if (!group.collapsed) gy += Math.ceil(group.list.length / sn) * (FBOX_H + FBOX_GAP);
         gy += FGROUP_GAP;
       }
     }

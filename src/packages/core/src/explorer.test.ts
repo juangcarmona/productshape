@@ -214,7 +214,7 @@ describe('buildExplorerHtml — orientation view', () => {
     expect(opening).toMatch(/<h1\b[^>]*>Product Explorer<\/h1>/);
     expect(opening).toContain('5 artifacts');
     expect(opening).toContain('4 relationships');
-    expect(opening).toContain('generated, read-only projection');
+    expect(opening).toMatch(/generated, read-only view/i);
   });
 
   it('counts artifacts per kind, matching the compiled graph exactly', () => {
@@ -604,9 +604,9 @@ describe('the embedded application', () => {
 
   it('states the map gestures on screen rather than leaving them to be discovered', () => {
     load('#/');
-    expect(doc.getElementById('maphint-overview')?.textContent).toContain('Drag to pan');
-    expect(doc.getElementById('maphint-focus')?.textContent).toContain('Enter');
-    expect(doc.getElementById('maphint-columns')?.textContent).toContain('Esc');
+    expect(doc.getElementById('maphint-overview')?.textContent).toContain('Click to focus');
+    expect(doc.getElementById('maphint-focus')?.textContent).toContain('Click the centre');
+    expect(doc.getElementById('maphint-columns')?.textContent).toContain('Wheel pans');
   });
 
   it('resolves a legacy bare-identifier fragment and normalizes it in place', () => {
@@ -1466,7 +1466,7 @@ describe('the overview and the catalog (SLI-EXPLORER-001)', () => {
 
   it('keeps global search one gesture from the first screen', () => {
     open('');
-    const control = doc.getElementById('ov-find') as HTMLButtonElement;
+    const control = doc.getElementById('find-open') as HTMLButtonElement;
     expect(control).not.toBeNull();
     control.click();
     expect(doc.getElementById('find')?.hidden).toBe(false);
@@ -1962,7 +1962,7 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       const was = shift();
       fire(view, 'keydown', { key: 'ArrowLeft' });
       expect(shift()).not.toBe(was);
-      fire(view, 'wheel', { deltaY: -200, clientX: 100, clientY: 100 });
+      fire(view, 'wheel', { deltaY: -200, clientX: 100, clientY: 100, ctrlKey: true });
       expect(scale()).toBeGreaterThan(before);
       expect(dom.window.location.hash).toBe(hash);
     });
@@ -2245,7 +2245,7 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
         expect(keys).toContain(phrase);
       }
       for (const map of ['overview', 'focus', 'columns']) {
-        expect(doc.querySelector(`#maphint-${map}`)?.textContent).toMatch(/Enter/);
+        expect(doc.querySelector(`#maphint-${map}`)?.textContent).toMatch(/Click/);
         for (const zoom of ['in', 'out', 'fit']) {
           expect(
             doc

@@ -190,7 +190,7 @@ export const maps = String.raw`
   };
   /* Fit the drawing to the viewport. The Columns view fits its width and starts at the top, so its
      boxes stay readable however tall the columns grow. */
-  var fitMap = function (m) {
+  var fitMap = function (m, opening) {
     if (!m.plane) return;
     var box = m.view.parentNode;
     if (m.name === 'overview' && box && box.style) {
@@ -219,9 +219,15 @@ export const maps = String.raw`
         if (box && box.style) box.style.height = Math.ceil(pad + 42 + f.h * k + pad) + 'px';
         m.view.style.touchAction = 'pan-y';
       }
+    } else if (m.name === 'overview') {
+      k = Math.min(1, kx);
+      m.cam = { x: pad, y: 16, k: k };
+      if (box && box.style) box.style.height = Math.ceil(f.h * k + 32) + 'px';
+      m.view.style.touchAction = 'pan-y';
     } else if (m.name === 'columns') {
-      k = Math.max(0.45, Math.min(1, kx));
-      m.cam = { x: Math.max(pad, (size.w - f.w * k) / 2) - f.x * k, y: pad + 18 - f.y * k, k: k };
+      /* Open at a size that can be read and pan sideways; the Fit control shows every column. */
+      k = Math.max(opening ? 0.88 : 0.2, Math.min(1, kx));
+      m.cam = { x: Math.max(pad, (size.w - f.w * k) / 2) - f.x * k, y: 16 - f.y * k, k: k };
     } else {
       k = Math.max(0.2, Math.min(m.name === 'focus' ? 1.25 : 1.8, kx, ky));
       m.cam = { x: (size.w - f.w * k) / 2 - f.x * k, y: pad + 22 + Math.max(0, (size.h - 2 * pad - 28 - f.h * k) / 2) - f.y * k, k: k };
@@ -232,7 +238,7 @@ export const maps = String.raw`
   /* On a phone the Overview lets vertical swipes scroll the page; once zoomed in, the map takes
      them back so every part of the drawing can still be panned to. */
   var syncTouch = function (m) {
-    if (m.name === 'overview' && isPhone()) m.view.style.touchAction = m.cam.k > (m.fitK || 0) + 0.01 ? 'none' : 'pan-y';
+    if (m.name === 'overview') m.view.style.touchAction = m.cam.k > (m.fitK || 0) + 0.01 ? 'none' : 'pan-y';
   };
   var zoomAt = function (m, px, py, factor) {
     var k = Math.max(0.12, Math.min(4, m.cam.k * factor));

@@ -101,6 +101,15 @@ export const mapEvents = String.raw`
     view.addEventListener(
       'wheel',
       function (ev) {
+        /* A plain wheel scrolls the page past the Overview and pans the other maps; Ctrl or Cmd zooms. */
+        if (!ev.ctrlKey && !ev.metaKey) {
+          if (m.name === 'overview') return;
+          ev.preventDefault();
+          m.cam.x -= ev.shiftKey ? ev.deltaY : ev.deltaX;
+          m.cam.y -= ev.shiftKey ? 0 : ev.deltaY;
+          applyCam(m);
+          return;
+        }
         ev.preventDefault();
         var box = view.getBoundingClientRect();
         zoomAt(m, ev.clientX - box.left, ev.clientY - box.top, Math.exp(-ev.deltaY * 0.0015));
@@ -197,7 +206,7 @@ export const mapEvents = String.raw`
     else if (m.name === 'focus') rebuilt = buildFocusView();
     else rebuilt = buildColumnsView();
     if (rebuilt || changedView) {
-      fitMap(m);
+      fitMap(m, true);
       setRoving(m, defaultRoving(m));
     } else if (changedId && state.id && m.els[state.id]) {
       setRoving(m, state.id);
