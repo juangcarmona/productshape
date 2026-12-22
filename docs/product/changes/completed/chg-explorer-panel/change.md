@@ -2,7 +2,7 @@
 id: CHG-EXPLORER-PANEL
 type: product-change
 title: Read the selected artifact in a side panel and draw domain lifecycles
-status: approved
+status: applied
 base-revision: '659a743'
 operations:
   add:

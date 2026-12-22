@@ -16,6 +16,7 @@ verification:
   - scenario: Choosing a neighbour or a background artifact refocuses the view on it; the view never accumulates the traversal
   - scenario: A breadcrumb shows the artifacts recently focused in this visit, each one step from becoming the focus again, and browser Back returns to the previous focus
   - scenario: The focus is addressable, so opening the address of a Focus view opens that view on that artifact
+  - scenario: Choosing the focus itself opens the side panel on it
   - scenario: The Focus view is one step from the Reader, and the Reader is one step from the Focus view, on the same artifact
   - scenario: Every neighbour shown or counted is also reachable through the Reader, the Catalog, search and deep links
   - scenario: The view is deterministic for the same model, focus, viewport and disclosure state
@@ -34,7 +35,7 @@ Every artifact that is neither the focus nor one of its neighbours MUST appear a
 
 On a viewport as narrow as a phone, the two sides do not fit beside the focus at a legible size. There the focus MUST be drawn at the top, its kind groups MUST be stacked beneath it in the Columns order, each drawn neighbour MUST still be joined to the focus by a line, and labels MUST be drawn at their full size. There a neighbour MAY be named by its kind and title alone, its title using up to two lines: its identifier MUST stay in its accessible name and MUST be shown by its summary card and by the Reader. The faded background MUST NOT be drawn on such a viewport, because its marks are too small to read or select there; every artifact it would show remains reachable through the Overview map, the Catalog, search and deep links.
 
-The Focus view MUST be one step from the Reader on the same artifact, and the Reader MUST offer a Focus action that opens the Focus view on the artifact it shows. Every neighbour the view shows or counts MUST remain reachable through the Reader, the Catalog, search and deep links.
+Choosing the focus itself MUST open the side panel FR-EXPLORER-PANEL defines on it. The Focus view MUST be one step from the Reader on the same artifact, and the Reader MUST offer a Focus action that opens the Focus view on the artifact it shows. Every neighbour the view shows or counts MUST remain reachable through the Reader, the Catalog, search and deep links.
 
 For the same model content, focus, viewport and disclosure state, the Focus view MUST be identical. It MUST draw only nodes, relationships and directions the compiled graph contains, and no visual device MAY invent lifecycle, maturity, importance, sequence, causality or dependency absent from the canonical relationships.
 
