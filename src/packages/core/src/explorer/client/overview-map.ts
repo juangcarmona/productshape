@@ -28,10 +28,14 @@ export const overviewMap = String.raw`
       while (m.svg.firstChild) m.svg.removeChild(m.svg.firstChild);
       if (id) {
         var touching = (outgoing[id] || []).concat(incoming[id] || []);
+        var drawn = {};
         for (var t = 0; t < touching.length; t += 1) {
           var ra = m.rects[touching[t].from];
           var rb = m.rects[touching[t].to];
           if (!ra || !rb) continue;
+          var pair = touching[t].from + ' ' + touching[t].to;
+          if (hasOwn(drawn, pair)) continue;
+          drawn[pair] = true;
           m.svg.appendChild(svgEl('path', { d: curve(ra, rb), class: 'lit k-' + byId[touching[t].from].kind }));
         }
       }

@@ -12,6 +12,17 @@ The supported published CLI baseline is `@prodshape/cli@0.27.0`. Every stable pu
 
 - `prodshape evidence coverage` implements the optional PDaC 0.5.0 coverage view (RFC 0183). It reports the recorded test results per verification entry as `text`, deterministic `json` (with `contract: { specification, serialization }`), `markdown` or a self-contained `html` page, and is derived and read-only. Requirements and Use Cases show counts of their entries, never a state, score or verdict. It requires `--spec-version 0.5.0`, takes evidence documents from `--evidence` or `extensions.prodshape.evidence.paths`, and shows active artifacts by default (`--status`). `--scope` limits it to a bounded context, Use Case or requirement and what derives from it, as a partial view that says so. It reports recorded results, not proof of implementation. See [the reference](docs/specification/evidence-coverage.md).
 - `prodshape graph --format html --evidence <path>` (or `--evidence-from-config`) shows the same recorded test results in the Product Explorer: totals on the Overview, a Recorded test results section in the Reader, and a "Recorded results" Catalog filter. Use Cases and bounded contexts show counts only, the maps are unchanged, and without the option the page carries no evidence data. Requires `--spec-version 0.5.0`.
+- The Product Explorer has a side panel that follows the selected artifact on every view, opened by one header control or `l`. It reads the artifact in Business wording (the former business lens, now for every kind, including who a structured behaviour relates to) or in Model wording (identifier, metadata, typed relationships).
+- The Product Explorer draws a domain lifecycle as a state diagram, with a numbered list that states each transition's origins, destination, trigger, actors, rules, use cases and covering behaviours.
+
+### Changed
+
+- Choosing an artifact on a Product Explorer map selects it without leaving the view; choosing it again opens the panel, and a double-click or `f` opens the Focus view. A plain wheel scrolls past the Overview map and pans the other maps; Ctrl or Cmd with the wheel zooms.
+- The Product Explorer has a quieter visual style. The Overview opens on the map, with labels at full size and the totals below it. The business lens says "illustrated by" for structured behaviours, never "proved by". Several relationships between the same two artifacts share one line.
+
+### Fixed
+
+- The Product Explorer names, colours and draws the Domain Lifecycle kind, which was shown as an empty square under its raw type name.
 
 ## [0.27.0]
 

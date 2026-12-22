@@ -16,18 +16,19 @@ export const mapEvents = String.raw`
   var focusOn = function (id) {
     if (byId[id]) go({ view: 'focus', id: id, cat: catWith(state.cat, { x: null }) });
   };
-  var readArtifact = function (id) {
-    if (byId[id]) go({ view: 'artifacts', id: id, cat: linkCat() });
+  /* Choosing an artifact never changes the view: every surface selects in place. */
+  var stayOn = function (id) {
+    if (id && !byId[id]) return;
+    if (id === state.id) return;
+    go({ view: state.view, id: id, cat: state.view === 'artifacts' ? linkCat() : catWith(state.cat, { x: null }) });
   };
-  var selectInColumns = function (id) {
-    go({ view: 'columns', id: id && id !== state.id ? id : null, cat: state.cat });
+  var openPanel = function () {
+    if (!state.cat.l) setPresentation({ l: panelMode });
   };
-  /** What choosing an artifact does on each map: the Overview and the Focus view focus it; the
-      Columns view selects it; the Focus view's centre opens the Reader. */
+  /** Choosing an artifact selects it; choosing the selected one opens the panel on it. */
   var activate = function (m, id) {
-    if (m.name === 'columns') selectInColumns(id);
-    else if (m.name === 'focus' && id === state.id) readArtifact(id);
-    else focusOn(id);
+    if (id === state.id) openPanel();
+    else stayOn(id);
   };
 
   var wireMap = function (m) {
@@ -146,12 +147,13 @@ export const mapEvents = String.raw`
         return;
       }
       var id = idAt(target);
-      if (id) activate(m, id);
-      else if (m.name === 'columns' && state.id) selectInColumns(null);
+      /* The second click of a double-click belongs to the double-click. */
+      if (id && ev.detail < 2) activate(m, id);
+      else if (!id && m.name !== 'focus' && state.id) stayOn(null);
     });
     view.addEventListener('dblclick', function (ev) {
       var id = idAt(ev.target);
-      if (id && m.name === 'columns' && !m.dragged) focusOn(id);
+      if (id && m.name !== 'focus' && !m.dragged) focusOn(id);
     });
     view.addEventListener('keydown', function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -202,11 +204,17 @@ export const mapEvents = String.raw`
       return;
     }
     var rebuilt = false;
+    var held = m.name === 'columns' && m.plane && !changedView ? m.cam : null;
     if (m.name === 'overview') rebuilt = buildOverviewMap();
     else if (m.name === 'focus') rebuilt = buildFocusView();
     else rebuilt = buildColumnsView();
     if (rebuilt || changedView) {
       fitMap(m, true);
+      if (held) {
+        m.cam = held;
+        applyCam(m);
+      }
+      if (m.name !== 'focus' && state.id && m.els[state.id]) ensureVisible(m, m.rects[state.id]);
       setRoving(m, defaultRoving(m));
     } else if (changedId && state.id && m.els[state.id]) {
       setRoving(m, state.id);

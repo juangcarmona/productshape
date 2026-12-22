@@ -250,19 +250,19 @@ const shots: Shot[] = [
     route: '#/focus/UC-EXPLORER-BROWSE?l=b',
     ...DESKTOP,
     caption:
-      'The business lens on a use case: goal, trigger, users, the rules it must obey, how they are proved, and what a change would put in question, with no identifiers.',
+      'The side panel on a use case in Business wording: goal, trigger, users, the rules it must obey, the behaviours that illustrate them, and what a change would put in question.',
   },
   {
     name: '32-lens-focus-dark',
     route: '#/focus/UC-CHANGE?a=dark&l=b',
     ...DESKTOP,
-    caption: 'The business lens in the dark appearance, on another use case.',
+    caption: 'The side panel in the dark appearance, on another use case.',
   },
   {
     name: '33-lens-reader',
     route: '#/artifacts/UC-EXPLORER-BROWSE?l=b',
     ...DESKTOP,
-    caption: 'The business card joins the Reader when the lens is on.',
+    caption: 'The side panel beside the Reader.',
   },
   {
     name: '34-overview-narrow',
@@ -282,7 +282,7 @@ const shots: Shot[] = [
     route: '#/artifacts/UC-EXPLORER-BROWSE',
     ...PHONE,
     caption:
-      'The phone menu: the views, the business lens and the appearance open beneath the header.',
+      'The phone menu: the views, the side panel control and the appearance open beneath the header.',
     prepare: `document.getElementById('menu-toggle').click()`,
   },
   {

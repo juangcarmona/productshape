@@ -212,9 +212,19 @@ describe('buildExplorerHtml — orientation view', () => {
     const html = build();
     const opening = openingDocument(html);
     expect(opening).toMatch(/<h1\b[^>]*>Product Explorer<\/h1>/);
-    expect(opening).toContain('5 artifacts');
-    expect(opening).toContain('4 relationships');
+    expect(opening).toContain('<dt>Artifacts</dt><dd>5</dd>');
+    expect(opening).toContain('<dt>Relationships</dt><dd>4</dd>');
     expect(opening).toMatch(/generated, read-only view/i);
+  });
+
+  it('puts nothing but the view name between the header and the Overview map', () => {
+    const opening = openingDocument(build());
+    const from = opening.indexOf('<section id="view-overview"');
+    const map = opening.indexOf('<div class="mapview"', from);
+    const totals = opening.indexOf('<dt>Artifacts</dt>');
+    const between = opening.slice(from, map).replace(/<[^>]*>/g, ' ');
+    expect(between.replace(/\s+/g, ' ').trim()).toBe('Overview');
+    expect(totals).toBeGreaterThan(map);
   });
 
   it('counts artifacts per kind, matching the compiled graph exactly', () => {
@@ -604,9 +614,13 @@ describe('the embedded application', () => {
 
   it('states the map gestures on screen rather than leaving them to be discovered', () => {
     load('#/');
-    expect(doc.getElementById('maphint-overview')?.textContent).toContain('Click to focus');
+    expect(doc.getElementById('maphint-overview')?.textContent).toContain('Click to select');
     expect(doc.getElementById('maphint-focus')?.textContent).toContain('Click the centre');
     expect(doc.getElementById('maphint-columns')?.textContent).toContain('Wheel pans');
+    // The keyboard equivalents are stated in the shortcuts dialog, one visible control away.
+    const keys = doc.getElementById('keys')?.textContent ?? '';
+    expect(keys).toContain('select the artifact');
+    expect(keys).toContain('clear the selection');
   });
 
   it('resolves a legacy bare-identifier fragment and normalizes it in place', () => {
@@ -1927,13 +1941,18 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       expect(lit('overview')).toContain(moved.getAttribute('data-id'));
     });
 
-    it('opens the Focus view on click and on Enter', () => {
+    it('selects on click and on Enter without leaving the Overview, and focuses on double-click', () => {
       open('#/');
       fire(item('overview', 'BR-PAY'), 'click');
-      expect(dom.window.location.hash).toBe('#/focus/BR-PAY');
+      expect(dom.window.location.hash).toBe('#/overview/BR-PAY');
       open('#/');
       fire(item('overview', 'UC-ORDER'), 'keydown', { key: 'Enter' });
-      expect(dom.window.location.hash).toBe('#/focus/UC-ORDER');
+      expect(dom.window.location.hash).toBe('#/overview/UC-ORDER');
+      navigate('#/overview/UC-ORDER');
+      fire(doc.body, 'keydown', { key: 'Escape' });
+      expect(dom.window.location.hash).toBe('#/');
+      fire(item('overview', 'BR-PAY'), 'dblclick');
+      expect(dom.window.location.hash).toBe('#/focus/BR-PAY');
     });
 
     it('marks the selection it carries and lights its neighbourhood', () => {
@@ -1962,6 +1981,10 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       const was = shift();
       fire(view, 'keydown', { key: 'ArrowLeft' });
       expect(shift()).not.toBe(was);
+      // A plain wheel belongs to the page; with the modifier key it zooms.
+      const still = shift();
+      fire(view, 'wheel', { deltaY: -200, clientX: 100, clientY: 100 });
+      expect(shift()).toBe(still);
       fire(view, 'wheel', { deltaY: -200, clientX: 100, clientY: 100, ctrlKey: true });
       expect(scale()).toBeGreaterThan(before);
       expect(dom.window.location.hash).toBe(hash);
@@ -2068,13 +2091,14 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       expect(doc.querySelector('#focus-trail [aria-current="page"]')?.textContent).toBe('BR-PAY');
     });
 
-    it('is one step from the Reader both ways, and Enter on the centre reads it', () => {
+    it('is one step from the Reader both ways, and Enter on the centre opens the panel on it', () => {
       open('#/artifacts/UC-ORDER');
       const toFocus = doc.querySelector('#detail a[data-focus]') as HTMLAnchorElement;
       expect(toFocus.getAttribute('href')).toBe('#/focus/UC-ORDER');
       open('#/focus/UC-ORDER');
       fire(doc.querySelector('#map-focus .fbox.centre')!, 'keydown', { key: 'Enter' });
-      expect(dom.window.location.hash).toBe('#/artifacts/UC-ORDER');
+      expect(dom.window.location.hash).toBe('#/focus/UC-ORDER?l=b');
+      expect(doc.querySelector('#panel a[href^="#/artifacts/UC-ORDER"]')).not.toBeNull();
     });
 
     it('takes keyboard focus on the centre when the focus moves, and keeps the shortcut f', () => {
@@ -2162,7 +2186,7 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       );
     });
 
-    it('selects on click or Enter, keeps the neighbourhood lit, and clears by click, Esc or a second click', () => {
+    it('selects on click or Enter, keeps the neighbourhood lit, opens the panel on a second click, and clears by Esc', () => {
       open('#/columns');
       fire(item('columns', 'BR-PAY'), 'click');
       expect(dom.window.location.hash).toBe('#/columns/BR-PAY');
@@ -2178,7 +2202,9 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       expect(card.hasAttribute('data-passive')).toBe(false);
       expect(card.querySelector('a[href="#/focus/BR-PAY"]')).not.toBeNull();
       fire(item('columns', 'BR-PAY'), 'click');
-      expect(dom.window.location.hash).toBe('#/columns');
+      expect(dom.window.location.hash).toBe('#/columns/BR-PAY?l=b');
+      fire(doc.body, 'keydown', { key: 'l' });
+      expect(dom.window.location.hash).toBe('#/columns/BR-PAY');
       navigate('#/columns/UC-ORDER');
       fire(doc.body, 'keydown', { key: 'Escape' });
       expect(dom.window.location.hash).toBe('#/columns');
@@ -2241,7 +2267,13 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
     it('states every map shortcut, each backed by a visible control', () => {
       open('#/');
       const keys = doc.getElementById('keys')?.textContent ?? '';
-      for (const phrase of ['Zoom the map', 'Focus view', 'business lens', 'nearest artifact']) {
+      for (const phrase of [
+        'Zoom the map',
+        'Focus view',
+        'details panel',
+        'select the artifact',
+        'nearest artifact',
+      ]) {
         expect(keys).toContain(phrase);
       }
       for (const map of ['overview', 'focus', 'columns']) {
@@ -2254,28 +2286,30 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
           ).toBeTruthy();
         }
       }
-      expect(doc.getElementById('lens-toggle')?.textContent).toContain('Business lens');
+      expect(doc.getElementById('lens-toggle')?.getAttribute('aria-label')).toBe('Open panel');
     });
   });
 
   describe('the business lens', () => {
-    const cardText = (): string => doc.getElementById('mcard')?.textContent ?? '';
+    const cardText = (): string => doc.querySelector('#panel .pbody')?.textContent ?? '';
 
     it('is one control and one key, a presentation choice held in the address in place', () => {
       open('#/focus/UC-ORDER');
       const toggle = doc.getElementById('lens-toggle')!;
-      expect(toggle.getAttribute('aria-pressed')).toBe('false');
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
       const history = dom.window.history.length;
       fire(toggle, 'click');
       expect(dom.window.location.hash).toBe('#/focus/UC-ORDER?l=b');
       expect(dom.window.history.length).toBe(history);
-      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
       fire(doc.body, 'keydown', { key: 'l' });
       expect(dom.window.location.hash).toBe('#/focus/UC-ORDER');
     });
 
     it('presents a use case as goal, trigger, users, rules, proof, demands and reach, in plain words', () => {
       open('#/focus/UC-ORDER?l=b');
+      // The full definition below the card is shown as authored and is not part of it.
+      doc.querySelector('#panel .pfull')!.remove();
       const text = cardText();
       for (const quoted of [
         'The customer gets what they chose.',
@@ -2298,7 +2332,7 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
         'Used by',
         'Part of',
         'Must obey',
-        'Proved by',
+        'Illustrated by',
         'Must do',
         'Must also be',
         'A change here puts in question',
@@ -2319,16 +2353,18 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       ]) {
         expect(text).not.toContain(technical);
       }
-      // Each named artifact is one step from becoming the focus.
-      expect(doc.querySelector('#mcard a[href="#/focus/BR-PAY"]')).not.toBeNull();
-      expect(doc.querySelector('#mcard a[href^="#/artifacts/UC-ORDER"]')).not.toBeNull();
+      // A structured behaviour is a declared example, never presented as proof.
+      expect(text).not.toMatch(/\bprove[sdn]?\b|\bproof\b/i);
+      // Each named artifact is selected in one step, in the same view.
+      expect(doc.querySelector('#panel a[href="#/focus/BR-PAY"]')).not.toBeNull();
+      expect(doc.querySelector('#panel a[href^="#/artifacts/UC-ORDER"]')).not.toBeNull();
     });
 
     it('states what a change would put in question, from the same rule prodshape impact applies', () => {
       open('#/focus/UC-ORDER?l=b');
       const graph = compileGraph(product);
       const questioned = [...new Set(putInQuestionBy(graph, 'UC-ORDER').map((e) => e.id))].sort();
-      const reach = [...doc.querySelectorAll('#mcard .creach a')].map((a) =>
+      const reach = [...doc.querySelectorAll('#panel .creach a')].map((a) =>
         (a.getAttribute('href') ?? '').replace('#/focus/', ''),
       );
       expect(reach.sort()).toEqual(questioned);
@@ -2356,7 +2392,6 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       fire(doc.getElementById('lens-toggle')!, 'click');
       expect(item('focus', 'BR-PAY').querySelector('.rel')?.textContent).toBe('governed-by →');
       expect(item('focus', 'BR-PAY').querySelector('.bid')?.textContent).toBe('BR-PAY');
-      expect(cardText()).toContain('UC-ORDER');
     });
 
     it('presents other kinds by title, plain kind and first statement, and joins the Reader', () => {
@@ -2365,11 +2400,26 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
       expect(cardText()).toContain('No order ships before it is paid.');
       expect(cardText()).not.toContain('BR-PAY');
       open('#/artifacts/UC-ORDER?l=b');
-      expect(doc.querySelector('#detail .lenscard')?.textContent).toContain(
-        'The customer confirms the basket.',
-      );
+      expect(cardText()).toContain('The customer confirms the basket.');
       open('#/artifacts/UC-ORDER');
-      expect(doc.querySelector('#detail .lenscard')).toBeNull();
+      expect(doc.getElementById('panel')!.hidden).toBe(true);
+    });
+
+    it('presents a behaviour with its scene, what it illustrates and the use cases behind it', () => {
+      open('#/overview/SB-UNPAID?l=b');
+      const text = cardText();
+      for (const part of [
+        'An order that is not paid',
+        'Shipping is requested',
+        'Illustrates',
+        'Payment comes first',
+        'Use cases behind it',
+        'through Payment comes first',
+      ]) {
+        expect(text, part).toContain(part);
+      }
+      expect(doc.querySelector('#panel a[href="#/overview/UC-ORDER"]')).not.toBeNull();
+      expect(text).not.toMatch(/\bprove[sdn]?\b|\bproof\b/i);
     });
 
     it('embeds a behaviour’s given, when and then as lines', () => {
@@ -2390,9 +2440,220 @@ describe('the map views (CHG-SNAPSHOT-V2)', () => {
         a.id === 'UC-ORDER' ? { ...a, body: `## Goal\n\n${hostile}\n\n## Trigger\n\nNow.` } : a,
       );
       open('#/focus/UC-ORDER?l=b', nasty);
-      const card = doc.getElementById('mcard')!;
+      const card = doc.getElementById('panel')!;
       expect(card.querySelector('script, div[onload]')).toBeNull();
       expect(card.textContent).toContain('<script>alert(1)</script>');
+    });
+  });
+
+  describe('the side panel (CHG-EXPLORER-PANEL)', () => {
+    const title = (): string => doc.querySelector('#panel .ptitle')?.textContent ?? '';
+    const panel = (): HTMLElement => doc.getElementById('panel')!;
+
+    it('is closed by default and says so when nothing is selected', () => {
+      open('#/');
+      expect(panel().hidden).toBe(true);
+      fire(doc.getElementById('lens-toggle')!, 'click');
+      expect(panel().hidden).toBe(false);
+      expect(title()).toBe('Nothing selected');
+      expect(panel().textContent).toContain('Click an artifact on the map');
+    });
+
+    it('follows the selection in every view, and never the attention', () => {
+      for (const view of ['overview', 'focus', 'columns']) {
+        open(`#/${view}/UC-ORDER?l=b`);
+        const before = title();
+        fire(item(view, 'BR-PAY'), 'mouseover');
+        expect(title(), view).toBe(before);
+        fire(item(view, 'BR-PAY'), 'click');
+        expect(dom.window.location.hash).toBe(`#/${view}/BR-PAY?l=b`);
+        navigate(`#/${view}/BR-PAY?l=b`);
+        expect(title(), view).toBe('Payment comes first');
+      }
+    });
+
+    it('selects a related artifact in the same view', () => {
+      open('#/overview/UC-ORDER?l=b');
+      fire(doc.querySelector('#panel a[href="#/overview/BR-PAY"]')!, 'click', { button: 0 });
+      expect(dom.window.location.hash).toBe('#/overview/BR-PAY?l=b');
+      navigate('#/overview/BR-PAY?l=b');
+      expect(title()).toBe('Payment comes first');
+    });
+
+    it('switches wording in place, and Model wording carries identifiers, types and counts', () => {
+      open('#/overview/BR-PAY?l=b');
+      const history = dom.window.history.length;
+      fire(doc.querySelector('#panel [data-mode="m"]')!, 'click');
+      expect(dom.window.location.hash).toBe('#/overview/BR-PAY?l=m');
+      expect(dom.window.history.length).toBe(history);
+      const text = panel().textContent ?? '';
+      for (const part of ['BR-PAY', 'illustrates', 'applies to', 'Declares', 'Referenced by']) {
+        expect(text, part).toContain(part);
+      }
+      const touching = compileGraph(product).edges.filter(
+        (e) => e.from === 'BR-PAY' || e.to === 'BR-PAY',
+      );
+      expect(doc.querySelectorAll('#panel .rels li').length).toBe(touching.length);
+      expect(doc.querySelector('#panel [data-mode="m"]')?.getAttribute('aria-pressed')).toBe(
+        'true',
+      );
+    });
+
+    it('returns focus to its control when closed from inside', () => {
+      open('#/overview/BR-PAY?l=m');
+      fire(doc.querySelector('#panel [data-close]')!, 'click');
+      expect(panel().hidden).toBe(true);
+      expect(doc.activeElement?.id).toBe('lens-toggle');
+      expect(dom.window.location.hash).toBe('#/overview/BR-PAY');
+    });
+
+    it('draws one line between two artifacts however many relationships join them', () => {
+      const twice = product.map((a) =>
+        a.id === 'SB-UNPAID'
+          ? { ...a, frontmatter: { ...a.frontmatter, illustrates: ['BR-PAY', 'BR-PAY'] } }
+          : a,
+      );
+      open('#/columns', twice);
+      const pairs = new Set(compileGraph(twice).edges.map((e) => `${e.from} ${e.to}`));
+      expect(doc.querySelectorAll('#map-columns svg.edges path').length).toBe(pairs.size);
+      navigate('#/overview/SB-UNPAID');
+      expect(doc.querySelectorAll('#map-overview svg.edges path').length).toBe(1);
+    });
+  });
+
+  describe('a domain lifecycle (CHG-EXPLORER-PANEL)', () => {
+    const lifecycle = artifact(
+      'LC-ORDER',
+      'domain-lifecycle',
+      {
+        title: 'Order life',
+        subject: 'TERM-ORDER',
+        states: [
+          { id: 'OPEN', title: 'Open order', initial: true },
+          { id: 'PAID', title: 'Paid order' },
+          { id: 'DONE', title: 'Finished order', terminal: true },
+        ],
+        transitions: [
+          {
+            id: 'PAY',
+            title: 'Pay it',
+            from: ['OPEN'],
+            to: 'PAID',
+            trigger: 'The payment is confirmed',
+            'initiated-by': ['ACT-U'],
+            'governed-by': ['BR-PAY'],
+            'realized-by': ['UC-ORDER'],
+          },
+          { id: 'EDIT', title: 'Edit it', from: ['OPEN'], to: 'OPEN', trigger: 'A line changes' },
+          {
+            id: 'CLOSE',
+            title: 'Close it',
+            from: ['OPEN', 'PAID'],
+            to: 'DONE',
+            trigger: hostile,
+            'governed-by': ['BR-PAY'],
+          },
+        ],
+      },
+      { title: 'Order life', body: '## Purpose\n\nHow an order lives.' },
+    );
+    const covering = artifact(
+      'SB-PAY',
+      'structured-behaviour',
+      {
+        title: 'Paying moves the order on',
+        illustrates: ['BR-PAY'],
+        'covers-transition': { lifecycle: 'LC-ORDER', transition: 'PAY' },
+      },
+      { title: 'Paying moves the order on' },
+    );
+    const withLife = [...product, lifecycle, covering].map((a) => ({
+      ...a,
+      serializationVersion: 'v1alpha2' as const,
+    }));
+    const lines = (root: string): string[] =>
+      [...doc.querySelectorAll(`${root} .lcfig g`)].map(
+        (g) =>
+          `${g.getAttribute('data-a')}>${g.getAttribute('data-b')}:${g.getAttribute('data-t')!.trim()}`,
+      );
+
+    it('draws every state and every origin of every transition, in the Reader and in the panel', () => {
+      for (const [hash, root] of [
+        ['#/artifacts/LC-ORDER', '#detail'],
+        ['#/overview/LC-ORDER?l=b', '#panel'],
+        ['#/overview/LC-ORDER?l=m', '#panel'],
+      ] as const) {
+        open(hash, withLife);
+        const states = [...doc.querySelectorAll(`${root} .lcstate`)].map((n) => n.textContent);
+        expect(states.length).toBe(3);
+        expect(states[0]).toContain('Starts here');
+        expect(states[2]).toContain('Ends here');
+        expect(lines(root).sort()).toEqual(['0>0:1', '0>1:0', '0>2:2', '1>2:2']);
+      }
+    });
+
+    it('draws it once when the panel is open beside the Reader', () => {
+      for (const words of ['b', 'm']) {
+        open(`#/artifacts/LC-ORDER?l=${words}`, withLife);
+        expect(doc.querySelectorAll('.lcfig').length).toBe(1);
+      }
+    });
+
+    it('carries the whole transition as text, linked, with uncovered ones stated as a fact', () => {
+      open('#/artifacts/LC-ORDER', withLife);
+      const entries = [...doc.querySelectorAll('#detail .lclist > li')];
+      expect(entries.length).toBe(3);
+      const pay = entries[0]!;
+      for (const part of [
+        'Pay it',
+        'Open order → Paid order',
+        'The payment is confirmed',
+        'Payment comes first',
+        'Paying moves the order on',
+      ]) {
+        expect(pay.textContent, part).toContain(part);
+      }
+      expect(pay.querySelector('a[href^="#/artifacts/SB-PAY"]')).not.toBeNull();
+      expect(entries[1]!.textContent).toContain('stays the same');
+      expect(entries[1]!.textContent).toContain('No behaviour in this model.');
+      expect(entries[2]!.textContent).toContain('Open order or Paid order → Finished order');
+    });
+
+    it('opens the entry of the transition chosen on the diagram, and lights only its lines', () => {
+      open('#/artifacts/LC-ORDER', withLife);
+      fire(doc.querySelector('#detail button.lcno[data-n="2"]')!, 'click');
+      const entry = doc.querySelector(
+        '#detail .lclist li[data-n="2"] details',
+      ) as HTMLDetailsElement;
+      expect(entry.open).toBe(true);
+      expect(entry.contains(doc.activeElement)).toBe(true);
+      expect(doc.querySelectorAll('#detail .lcfig g.on').length).toBe(2);
+    });
+
+    it('never turns authored text into markup or a local identifier into a link, nor repeats it raw', () => {
+      open('#/artifacts/LC-ORDER', withLife);
+      const detail = doc.getElementById('detail')!;
+      expect(detail.querySelector('script, div[onload]')).toBeNull();
+      expect(detail.textContent).toContain('<script>alert(1)</script>');
+      for (const a of detail.querySelectorAll('.lcsec a')) {
+        expect(a.getAttribute('href')).not.toMatch(/OPEN|PAID|DONE|CLOSE/);
+      }
+      expect(detail.textContent).not.toContain('id: OPEN');
+    });
+
+    it('lists an artifact several transitions name once, and keeps the count of relationships', () => {
+      open('#/artifacts/LC-ORDER', withLife);
+      const named = [...doc.querySelectorAll('#detail .rels a[href^="#/artifacts/BR-PAY"]')];
+      expect(named.length).toBe(1);
+      expect(named[0]!.parentElement!.textContent).toContain('× 2');
+      expect(doc.querySelector('#detail .rels')?.textContent).toMatch(/Declares[^0-9]*5/);
+    });
+
+    it('is drawn identically on every open', () => {
+      open('#/artifacts/LC-ORDER', withLife);
+      const first = doc.querySelector('.lcfig')!.outerHTML;
+      open('#/artifacts/LC-ORDER', withLife);
+      expect(doc.querySelector('.lcfig')!.outerHTML).toBe(first);
     });
   });
 });

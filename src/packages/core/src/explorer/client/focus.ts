@@ -9,7 +9,6 @@ export const focus = String.raw`
   var FGROUP_GAP = 16;
   var CENTRE_W = 288;
   var CENTRE_H = 104;
-  var SIDE_GAP = 150;
   var DENSE = 12;
   var DOT_W = 22;
   var DOT_H = 12;
@@ -110,7 +109,7 @@ export const focus = String.raw`
   var focusCentreBox = function (m, id, centre, rect, count) {
     var cb = placeButton(m, 'fbox centre', id, rect, centre.kind);
     boxContent(cb, centre, null);
-    cb.setAttribute('aria-label', (lensOn() ? '' : id + ' — ') + (centre.title || id) + ' (' + (LABELS[centre.kind] || centre.kind) + '), the focus, ' + count + ' direct neighbours. Enter opens it in the Reader.');
+    cb.setAttribute('aria-label', (lensOn() ? '' : id + ' — ') + (centre.title || id) + ' (' + (LABELS[centre.kind] || centre.kind) + '), the focus, ' + count + ' direct neighbours. Enter opens its details.');
   };
   var PHONE_W = 280;
   var SPINE = 14;
@@ -192,23 +191,32 @@ export const focus = String.raw`
       return refocused;
     }
     var room = viewSize(m);
+    var tight = room.w < 1000;
+    var FBOX_W = tight ? 216 : 244;
+    var CENTRE_W = tight ? 232 : 288;
+    var gap = tight ? 56 : 96;
     var sideW = function (n) {
       return n * FBOX_W + (n - 1) * FBOX_GAP;
     };
+    /* A side with no neighbours takes no room, so the drawing stays centred. */
+    var leftOn = sides.left.length > 0;
+    var rightOn = sides.right.length > 0;
     var sideCols = null;
     for (var nl = 1; nl <= 3; nl += 1) {
       for (var nr = 1; nr <= 3; nr += 1) {
         var tryH = Math.max(heightOf(sides.left, nl), heightOf(sides.right, nr), CENTRE_H + 40);
-        var tryW = sideW(nl) + sideW(nr) + CENTRE_W + 2 * 96;
-        var tryK = Math.min(1.1, (room.w - 48) / (tryW + 48), (room.h - 60) / (tryH + 24));
+        var tryW = (leftOn ? sideW(nl) + gap : 0) + CENTRE_W + (rightOn ? sideW(nr) + gap : 0);
+        var tryK = (room.w - 48) / (tryW + 48);
+        /* Width decides what can be read; height only what needs the wheel. */
+        tryK = tryK < 0.8 ? tryK - 1 : Math.min(1.1, Math.max(0.8, (room.h - 60) / (tryH + 24)), tryK) - Math.max(0, (tryH * 0.8) / room.h - 1) * 0.3;
         if (!sideCols || tryK > sideCols.k + 0.02) sideCols = { k: tryK, l: nl, r: nr, h: tryH };
       }
     }
     var H = sideCols.h;
     var LX = 0;
-    var CX = sideW(sideCols.l) + 96;
-    var RX = CX + CENTRE_W + 96;
-    var W = RX + sideW(sideCols.r);
+    var CX = leftOn ? sideW(sideCols.l) + gap : 0;
+    var RX = CX + CENTRE_W + gap;
+    var W = rightOn ? RX + sideW(sideCols.r) : CX + CENTRE_W;
 
     /* The rest of the model sits in a ring of slots around the content, assigned in a seeded
        shuffle: every other artifact is placed, and placed identically every time. */

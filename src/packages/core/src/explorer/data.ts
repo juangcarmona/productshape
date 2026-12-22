@@ -61,6 +61,45 @@ export function textLines(value: unknown): string[] {
   return line === '' ? [] : [line];
 }
 
+/** The transition a behaviour covers, as [lifecycle, transition]. */
+function coveredTransition(frontmatter: Record<string, unknown>): string[] | null {
+  const value = frontmatter['covers-transition'];
+  if (typeof value !== 'object' || value === null) return null;
+  const { lifecycle, transition } = value as Record<string, unknown>;
+  return typeof lifecycle === 'string' && typeof transition === 'string'
+    ? [lifecycle, transition]
+    : null;
+}
+
+/** A lifecycle's states and transitions by title, in authored order. */
+function lifecycleSteps(frontmatter: Record<string, unknown>): Record<string, unknown> {
+  const rows = (value: unknown): Record<string, unknown>[] =>
+    Array.isArray(value)
+      ? value.filter((v): v is Record<string, unknown> => typeof v === 'object' && v !== null)
+      : [];
+  const states = rows(frontmatter['states']);
+  const titleOf = new Map(states.map((s) => [s['id'], textLines(s['title'] ?? s['id']).join(' ')]));
+  const named = (id: unknown): string => titleOf.get(id) ?? textLines(id).join(' ');
+  return {
+    states: states.map((s) => ({
+      id: textLines(s['id']).join(' '),
+      title: named(s['id']),
+      initial: s['initial'] === true,
+      terminal: s['terminal'] === true,
+    })),
+    transitions: rows(frontmatter['transitions']).map((t) => ({
+      id: textLines(t['id']).join(' '),
+      title: textLines(t['title'] ?? t['id']).join(' '),
+      from: textLines(t['from']),
+      to: textLines(t['to']).join(' '),
+      by: textLines(t['initiated-by']),
+      rules: textLines(t['governed-by']),
+      cases: textLines(t['realized-by']),
+      trigger: textLines(t['trigger']).join(' '),
+    })),
+  };
+}
+
 /**
  * The inert data region: every artifact's rendered body, metadata and status, plus every
  * relationship. `<` is escaped so the JSON can never terminate its containing script element.
@@ -87,7 +126,10 @@ export function explorerDataJson(
           typeof a.frontmatter['bounded-context'] === 'string'
             ? a.frontmatter['bounded-context']
             : null,
-        meta: metaPairs(a.frontmatter),
+        // A lifecycle's states and transitions are drawn from `lc`, not repeated as flat text.
+        meta: metaPairs(a.frontmatter).filter(
+          ([key]) => kind !== 'domain-lifecycle' || (key !== 'states' && key !== 'transitions'),
+        ),
         body: shiftHeadings(renderMarkdown(a.body.trim())),
         ...(kind === 'structured-behaviour'
           ? {
@@ -98,6 +140,10 @@ export function explorerDataJson(
               },
             }
           : {}),
+        ...(kind === 'structured-behaviour' && coveredTransition(a.frontmatter)
+          ? { covers: coveredTransition(a.frontmatter) }
+          : {}),
+        ...(kind === 'domain-lifecycle' ? { lc: lifecycleSteps(a.frontmatter) } : {}),
         q: questioned,
       });
     }
