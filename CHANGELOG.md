@@ -8,6 +8,10 @@ The supported published CLI baseline is `@prodshape/cli@0.28.0`. Every stable pu
 
 ## [Unreleased]
 
+### Fixed
+
+- On a narrow screen, the Coverage switch of a Product Explorer map stays inside the bar, its legend has a line of its own and the breadcrumb wraps. The legend covered the breadcrumb, and on a phone the switch went off the edge.
+
 ## [0.28.0]
 
 ### Added
