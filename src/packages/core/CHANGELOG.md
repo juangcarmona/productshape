@@ -1,5 +1,18 @@
 # @prodshape/core
 
+## 0.30.0
+
+### Minor Changes
+
+- 2d8adc7: Add `prodshape evidence coverage`, the optional PDaC 0.5.0 coverage view (RFC 0183): a derived, read-only report of the recorded test results per verification entry, as `text`, deterministic `json`, `markdown` or a self-contained static `html` page written with `--output`. Each entry of a Functional Requirement, Quality Requirement or Structured Behaviour is Passing, Failing, Outdated or No evidence; requirements and Use Cases show counts of their entries and never a verdict. Evidence documents are passed with `--evidence` (repeatable) or configured under `extensions.prodshape.evidence.paths`; `--status` selects the artifact statuses (default `active`). `--scope` limits the view to given artifacts, such as a bounded context or a Use Case, and what derives from them; the result is marked as a partial view and no entry changes state. The view reports recorded test results, not proof of implementation, and requires `--spec-version 0.5.0`.
+- b779b8e: A Product Explorer generated with evidence has a Coverage switch on the Focus and Columns maps. Turned on, each artifact with verification entries in scope shows one mark: the number of its entries in the most urgent recorded state (Failing, Outdated, No evidence, Passing), with every state's count on pointing and to assistive technology, and a legend. Use Cases and bounded contexts count the entries of their scope. Nothing on the map moves, the Overview map has no marks, the address carries the choice (`o=c`), and a page generated without evidence has no switch.
+- b16c401: The Product Explorer has a side panel that follows the selected artifact on every view, in Business or Model wording, and draws domain lifecycles as state diagrams with a numbered list of their transitions. Choosing an artifact on a map selects it without leaving the view; choosing it again opens the panel, and a double-click or `f` opens the Focus view. A plain wheel no longer zooms a map; hold Ctrl or Cmd. The business lens covers every kind and says "illustrated by" for structured behaviours. The visual style is quieter, and the Overview opens on the map.
+- 1ffa30e: `prodshape graph --format html` takes `--evidence <path>` (repeatable) or `--evidence-from-config` and shows recorded test results in the Product Explorer, computed exactly as `prodshape evidence coverage` computes them: the evidence revision in the header, totals by entry state on the Overview, a Recorded test results section in the Reader, and a "Recorded results" Catalog filter. Use Cases and bounded contexts show counts only; a bounded context lists the requirements and behaviours it selects. The maps are unchanged, and without an evidence option the page carries no evidence data. Requires `--spec-version 0.5.0`.
+
+### Patch Changes
+
+- b16c401: The Product Explorer names, colours and draws the Domain Lifecycle kind. It was shown as an empty square with a `?` token, in grey, under its raw type name. A test now fails when an artifact kind of the specification has no label, token, colour or icon.
+
 ## 0.29.0
 
 ### Minor Changes
