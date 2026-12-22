@@ -1,0 +1,68 @@
+name: CI runner retry
+
+# When GitHub has no hosted runner for a job (most often macOS arm64), it cancels the job after
+# about fifteen minutes with the annotation "The job was not acquired by Runner of type hosted even
+# after multiple attempts". Nothing ran, yet the CI run is red. This workflow re-runs such a run
+# once, and only when every job that did not succeed was cancelled that way: a run with a real
+# failure, a timeout or a manual cancellation is left as it is.
+#
+# It checks out no code and reads only the run's metadata, so it is safe to run with write access
+# to Actions on runs from forks. GitHub runs a workflow_run workflow from the default branch only.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+  pull-requests: read
+
+jobs:
+  retry:
+    name: re-run jobs that never got a runner
+    if: >-
+      github.event.workflow_run.run_attempt == 1 && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      EVENT: ${{ github.event.workflow_run.event }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+    steps:
+      - name: re-run when the only failures are jobs no runner acquired
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A superseded pull request run is cancelled on purpose; only the current head is worth a retry.
+          if [ "$EVENT" = "pull_request" ]; then
+            if [ -z "$PR_NUMBER" ]; then echo "No pull request on this run; nothing to do."; exit 0; fi
+            current=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq '.head.sha')
+            if [ "$current" != "$HEAD_SHA" ]; then echo "Run is for $HEAD_SHA, pull request head is $current; not retrying."; exit 0; fi
+          fi
+          jobs=$(gh api --paginate "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral") | [.id, .name, .conclusion] | @tsv')
+          if [ -z "$jobs" ]; then echo "No unsuccessful jobs."; exit 0; fi
+          unacquired=0
+          ids=()
+          while IFS=$'\t' read -r id name conclusion; do
+            messages=$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message')
+            if [ "$conclusion" = "cancelled" ] && grep -q "not acquired by Runner" <<<"$messages"; then
+              echo "No runner acquired: $name"
+              unacquired=$((unacquired + 1))
+              ids+=("$id")
+            else
+              echo "Left as is: $name ($conclusion). Not retrying the run."
+              exit 0
+            fi
+          done <<<"$jobs"
+          echo "Re-running $unacquired job(s) that never got a runner."
+          if [ "$unacquired" -eq 1 ]; then
+            gh api -X POST "repos/$REPO/actions/jobs/${ids[0]}/rerun"
+          else
+            gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          fi
