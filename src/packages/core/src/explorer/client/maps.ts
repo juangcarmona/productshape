@@ -300,6 +300,7 @@ export const maps = String.raw`
     b.setAttribute('aria-label', name);
     b.title = name;
     m.plane.appendChild(b);
+    if (EV) EV.mark(b, id, m.name);
     m.rects[id] = rect;
     m.els[id] = b;
     return b;

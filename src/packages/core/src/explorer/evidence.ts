@@ -150,6 +150,22 @@ function stackedBar(rollUp: RollUp): string {
   return `<span class="evbar" aria-hidden="true">${parts.join('')}</span>`;
 }
 
+/** The order in which the coverage overlay picks the state an artifact's mark counts. */
+const coverageUrgency = ['failing', 'outdated', 'no-evidence', 'passing'] as const;
+
+/**
+ * The coverage control of the Focus and Columns map bars, with its legend. The client script turns it
+ * on and off through the address; it is emitted only on a page generated with evidence.
+ */
+export function coverageControlHtml(): string {
+  const keys = coverageUrgency
+    .map((s) => `<span class="evkey ev-${s}"><i></i>${escapeHtml(entryStateLabels[s])}</span>`)
+    .join('');
+  const title =
+    'Show on each artifact how many of its verification entries are in the most urgent state its recorded test results report. Recorded test results are not proof that behaviour is implemented.';
+  return `<div class="covctl"><span class="covlegend" aria-hidden="true">${keys}</span><button type="button" class="covbtn" data-coverage-toggle aria-pressed="false" title="${escapeHtml(title)}"><span class="sw" aria-hidden="true"></span>Coverage</button></div>`;
+}
+
 /** The Overview block: totals of entries by state, each a way into the Catalog filter. */
 export function evidenceOverviewHtml(report: CoverageReport): string {
   const total = totals(report);
@@ -192,6 +208,20 @@ export const evidenceStyle = `
 .evbar i { display: block; min-width: 3px; background: var(--ev); }
 .evwarn { color: var(--ink); border-left: 3px solid var(--ev-outdated); padding-left: 0.5rem; }
 .evtotals dd a { color: inherit; text-decoration-color: var(--line-strong); }
+.covctl { margin-left: auto; display: flex; align-items: center; gap: 0.9rem; }
+.covlegend { display: none; gap: 0.75rem; font-size: 0.74rem; color: var(--muted); }
+:root[data-coverage='on'] .covlegend { display: inline-flex; }
+.evkey, .cov { display: inline-flex; align-items: center; gap: 0.25rem; }
+.evkey i, .cov i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--ev); }
+.covbtn { display: inline-flex; align-items: center; gap: 0.45rem; font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.22rem 0.6rem 0.22rem 0.45rem; cursor: pointer; }
+.covbtn:hover { border-color: var(--line-strong); }
+.covbtn .sw { position: relative; width: 22px; height: 12px; border-radius: 6px; background: var(--line-strong); }
+.covbtn .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 2px; background: var(--bg); }
+.covbtn[aria-pressed='true'] .sw { background: var(--accent); }
+.covbtn[aria-pressed='true'] .sw::after { left: 12px; }
+.fbox > .cov { display: none; }
+:root[data-coverage='on'] .fbox > .cov { display: inline-flex; position: absolute; top: 7px; right: 8px; font: 700 10.5px/1 var(--mono); color: var(--ev); }
+:root[data-coverage='on'] .fbox > .bid { padding-right: 1.9rem; }
 .recorded { margin-top: 1.8rem; border-top: 1px solid var(--line-strong); padding-top: 0.5rem; }
 .recorded h4 { margin: 0 0 0.2rem; font-size: 0.85rem; }
 .recorded .note { margin: 0.2rem 0 0.5rem; }
@@ -274,7 +304,59 @@ export const evidenceScript = String.raw`
     return ul;
   };
 
+  /* The coverage overlay (FR-EXPLORER-RECORDED-RESULTS): one mark per artifact on the Focus and
+     Columns views, counting its entries in the most urgent state present. A count, never a state. */
+  var URGENCY = ['failing', 'outdated', 'no-evidence', 'passing'];
+  var coverageOn = false;
+  var marked = [];
+  var countsFor = function (id) {
+    var list = entries[id];
+    if (list && list.length) {
+      var c = { entries: list.length, states: { passing: 0, failing: 0, outdated: 0, 'no-evidence': 0 } };
+      for (var i = 0; i < list.length; i += 1) c.states[list[i].state] += 1;
+      return c;
+    }
+    return counts[id] && counts[id].entries > 0 ? counts[id] : null;
+  };
+  var describe = function (box) {
+    var said = box.querySelector('.cov-said');
+    if (coverageOn && said) box.setAttribute('aria-describedby', said.id);
+    else box.removeAttribute('aria-describedby');
+  };
   window.ProductExplorerEvidence = {
+    /* Called for every artifact a map places; only the Focus and Columns boxes carry a mark. */
+    mark: function (box, id, mapName) {
+      if (!box.classList.contains('fbox')) return;
+      var c = countsFor(id);
+      if (!c) return;
+      var worst = null;
+      for (var i = 0; i < URGENCY.length && !worst; i += 1) if (c.states[URGENCY[i]] > 0) worst = URGENCY[i];
+      var mark = mk('span', 'cov ev-' + worst);
+      mark.setAttribute('aria-hidden', 'true');
+      mark.appendChild(mk('i'));
+      if (c.states[worst] > 1) mark.appendChild(document.createTextNode(String(c.states[worst])));
+      mark.title = 'Coverage: ' + phrase(c);
+      box.appendChild(mark);
+      var said = mk('span', 'sr-only cov-said', mark.title);
+      said.id = 'cov-' + mapName + '-' + id;
+      box.appendChild(said);
+      marked.push(box);
+      describe(box);
+    },
+    /* Called whenever the page applies the reader's presentation choices. */
+    coverage: function (on) {
+      coverageOn = on;
+      document.documentElement.setAttribute('data-coverage', on ? 'on' : 'off');
+      var toggles = document.querySelectorAll('[data-coverage-toggle]');
+      for (var t = 0; t < toggles.length; t += 1) toggles[t].setAttribute('aria-pressed', String(on));
+      var kept = [];
+      for (var b = 0; b < marked.length; b += 1) {
+        if (!marked[b].isConnected) continue;
+        describe(marked[b]);
+        kept.push(marked[b]);
+      }
+      marked = kept;
+    },
     states: function () {
       return EV.states.slice();
     },

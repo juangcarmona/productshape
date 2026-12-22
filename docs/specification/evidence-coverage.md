@@ -92,9 +92,10 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 - the Overview shows the totals of entries by state, each a link to the Catalog filter;
 - the Reader of a Functional Requirement, Quality Requirement or Structured Behaviour lists each entry with its state, reason and tests;
 - the Reader of a Use Case or bounded context shows counts and a stacked bar, never a state of its own. A bounded context also lists the requirements and behaviours it selects (the same selection as `--scope`), each with its counts;
-- the Catalog offers a "Recorded results" filter by entry state (`r=` in the address), which combines with the other filters.
+- the Catalog offers a "Recorded results" filter by entry state (`r=` in the address), which combines with the other filters;
+- the Focus and Columns maps offer a **Coverage** switch in their bar, off by default (`o=c` in the address). Turned on, each artifact with entries in scope carries one mark: the number of its entries in the most urgent state present (Failing, then Outdated, No evidence, Passing), in that state's colour; pointing at it lists every state's count. A Use Case or bounded context counts the entries of its scope, never a state of its own. Every state uses the same solid square, a legend names them, and nothing on the map moves.
 
-Without an evidence option the page carries no evidence data. The Overview, Focus and Columns maps never change. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` (phase 1 of issue #344).
+Without an evidence option the page carries no evidence data and no Coverage switch. The Overview map never changes. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` and `CHG-EXPLORER-COVERAGE-MAPS` (phases 1 and 2 of issue #344).
 
 ## Warnings and exit codes
 

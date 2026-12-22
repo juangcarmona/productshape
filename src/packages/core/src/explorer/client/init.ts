@@ -226,6 +226,8 @@ export const init = String.raw`
   if (keysOpen) keysOpen.addEventListener('click', openKeys);
   var lensToggle = doc.getElementById('lens-toggle');
   if (lensToggle) lensToggle.addEventListener('click', toggleLens);
+  var coverageToggles = doc.querySelectorAll('[data-coverage-toggle]');
+  for (var ct = 0; ct < coverageToggles.length; ct += 1) coverageToggles[ct].addEventListener('click', toggleCoverage);
   if (keysEl) {
     keysEl.addEventListener('click', function (ev) {
       var target = ev.target instanceof Element ? ev.target : null;
