@@ -80,6 +80,7 @@ describe('graph --format html with evidence: generation', () => {
     expect(html).not.toContain('class="evmark"');
     expect(html).not.toContain('id="h-recorded"');
     expect(html).not.toContain('ProductExplorerEvidence = {');
+    expect(html).not.toContain('class="covctl"');
   });
 
   it('embeds the same entry states the evidence coverage command reports', async () => {
@@ -267,5 +268,144 @@ describe('graph --format html with evidence: the page', () => {
       expect(text.replace(/It is not proof[^.]*\./g, '')).not.toMatch(
         /\bimplemented\b|\bcomplete\b|\bdone\b|\bproof\b|not started/i,
       );
+  });
+});
+
+// FR-EXPLORER-RECORDED-RESULTS and FR-EXPLORER-PROJECTIONS (CHG-EXPLORER-COVERAGE-MAPS, phase 2 of
+// #344): the coverage overlay on the Focus and Columns maps.
+describe('graph --format html with evidence: the coverage overlay', () => {
+  let dom: JSDOM;
+  let doc: Document;
+  let data: Embedded & { inContext: Record<string, [string, Record<string, number>][]> };
+  const URGENCY = ['failing', 'outdated', 'no-evidence', 'passing'];
+
+  const navigate = (hash: string): void => {
+    dom.window.location.hash = hash;
+    dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
+  };
+  const toggle = (view: string) =>
+    doc.querySelector(`#view-${view} [data-coverage-toggle]`) as HTMLButtonElement;
+  /** The counts by state the page holds for an artifact, or null when it has no entries in scope. */
+  const countsOf = (id: string): Record<string, number> | null => {
+    if (data.entries[id]?.length) {
+      const c: Record<string, number> = { passing: 0, failing: 0, outdated: 0, 'no-evidence': 0 };
+      for (const e of data.entries[id]) c[e.state]! += 1;
+      return c;
+    }
+    if (data.counts[id]) return data.counts[id].states;
+    return null;
+  };
+  const boxes = (map: string) => [...doc.querySelectorAll(`#map-${map} .fbox[data-id]`)];
+  const place = (map: string) =>
+    boxes(map).map((b) => [
+      b.getAttribute('data-id'),
+      (b as HTMLElement).style.cssText,
+      b.textContent,
+    ]);
+
+  beforeEach(async () => {
+    const { html } = await explorer('--evidence', 'evidence/run-a.json');
+    data = JSON.parse(
+      new JSDOM(html).window.document.getElementById('explorer-evidence')!.textContent!,
+    );
+    dom = new JSDOM(html, {
+      url: 'https://explorer.invalid/explorer.html',
+      runScripts: 'dangerously',
+    });
+    doc = dom.window.document;
+  });
+
+  it('offers a Coverage control on the Focus and Columns views only, off by default, with a legend', () => {
+    const controls = [...doc.querySelectorAll('[data-coverage-toggle]')];
+    expect(controls.map((c) => c.closest('section')!.id)).toEqual(['view-focus', 'view-columns']);
+    for (const c of controls) {
+      expect(c.textContent).toBe('Coverage');
+      expect(c.getAttribute('aria-pressed')).toBe('false');
+      expect(c.getAttribute('title')).toContain('recorded test results');
+      const legend = c.parentElement!.querySelector('.covlegend')!.textContent;
+      expect(legend).toBe('FailingOutdatedNo evidencePassing');
+    }
+    expect(doc.documentElement.getAttribute('data-coverage')).not.toBe('on');
+  });
+
+  it('marks each artifact with entries in scope with the count of its entries in the most urgent state', () => {
+    navigate('#/focus/UC-SHORTEN');
+    const placed = boxes('focus');
+    expect(placed.length).toBeGreaterThan(1);
+    let marked = 0;
+    for (const box of placed) {
+      const id = box.getAttribute('data-id')!;
+      const marks = box.querySelectorAll('.cov');
+      const counts = countsOf(id);
+      if (!counts) {
+        expect(marks.length, id).toBe(0);
+        continue;
+      }
+      marked += 1;
+      expect(marks.length, id).toBe(1);
+      const worst = URGENCY.find((s) => counts[s]! > 0)!;
+      expect(marks[0]!.classList.contains(`ev-${worst}`), id).toBe(true);
+      expect(marks[0]!.textContent, id).toBe(counts[worst]! > 1 ? String(counts[worst]) : '');
+      // Every state's count, as text for pointing and for assistive technology.
+      const text = marks[0]!.getAttribute('title')!;
+      for (const s of URGENCY) if (counts[s]) expect(text, id).toContain(String(counts[s]));
+    }
+    expect(marked).toBeGreaterThan(1);
+    expect(doc.querySelector('#map-focus .fbox.centre .cov')).not.toBeNull();
+  });
+
+  it('keeps the address as the owner of the choice, and moves nothing when it is turned on or off', () => {
+    navigate('#/columns');
+    const before = place('columns');
+    toggle('columns').click();
+    expect(dom.window.location.hash).toBe('#/columns?o=c');
+    expect(doc.documentElement.getAttribute('data-coverage')).toBe('on');
+    expect(toggle('columns').getAttribute('aria-pressed')).toBe('true');
+    expect(toggle('focus').getAttribute('aria-pressed')).toBe('true');
+    expect(place('columns')).toEqual(before);
+    toggle('columns').click();
+    expect(dom.window.location.hash).toBe('#/columns');
+    expect(doc.documentElement.getAttribute('data-coverage')).toBe('off');
+    expect(place('columns')).toEqual(before);
+  });
+
+  it('opens an address that carries the overlay with it on, described to assistive technology', () => {
+    navigate('#/focus/UC-SHORTEN?o=c');
+    expect(doc.documentElement.getAttribute('data-coverage')).toBe('on');
+    const box = doc.querySelector('#map-focus .fbox[data-id="FR-SHORTEN"]')!;
+    const described = doc.getElementById(box.getAttribute('aria-describedby')!)!;
+    expect(described.textContent).toMatch(/^Coverage: /);
+    navigate('#/focus/UC-SHORTEN');
+    expect(box.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('draws no mark on the Overview map', () => {
+    navigate('#/?o=c');
+    expect(doc.querySelectorAll('#map-overview .mchip').length).toBeGreaterThan(0);
+    expect(doc.querySelector('#map-overview .cov')).toBeNull();
+  });
+
+  it('uses the same solid mark for every state and none of the forbidden labels', () => {
+    navigate('#/focus/UC-SHORTEN?o=c');
+    const css = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+    expect(css).not.toMatch(/\.cov[^{]*\{[^}]*(border-radius:\s*50%|inset)/);
+    const text = [...doc.querySelectorAll('.cov[title], [data-coverage-toggle], .covlegend')]
+      .map((e) => (e.getAttribute('title') ?? '') + e.textContent)
+      .join(' ');
+    expect(text.replace(/Recorded test results are not proof[^.]*\./g, '')).not.toMatch(
+      /\bimplemented\b|\bcomplete\b|\bdone\b|\bproof\b|not started/i,
+    );
+  });
+});
+
+describe('graph --format html without evidence: no coverage overlay', () => {
+  it('ignores an address that asks for the overlay', async () => {
+    const { html } = await explorer();
+    const dom = new JSDOM(html, {
+      url: 'https://explorer.invalid/explorer.html#/columns?o=c',
+      runScripts: 'dangerously',
+    });
+    expect(dom.window.document.documentElement.getAttribute('data-coverage')).toBeNull();
+    expect(dom.window.document.querySelector('.cov')).toBeNull();
   });
 });

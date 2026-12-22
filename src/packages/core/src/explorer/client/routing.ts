@@ -9,13 +9,13 @@ export const routing = String.raw`
    * states produce identical addresses: k = kind, s = status, c = bounded context, f = name/ID filter
    * (inbound from earlier pages), q = search query while the search dialog is open, x = the Focus
    * view groups whose disclosure the reader flipped, a = chosen appearance, m = collapsed master
-   * area, l = the business lens, r = the recorded-results filter (only on a page generated with
-   * evidence).
+   * area, l = the business lens, r = the recorded-results filter and o = the coverage overlay (both
+   * only on a page generated with evidence).
    */
-  var CAT_KEYS = ['k', 's', 'c', 'f', 'r', 'q', 'x', 'a', 'm', 'l'];
-  var PRESENTATION = ['a', 'm', 'l'];
+  var CAT_KEYS = ['k', 's', 'c', 'f', 'r', 'q', 'x', 'a', 'm', 'l', 'o'];
+  var PRESENTATION = ['a', 'm', 'l', 'o'];
   var emptyCat = function () {
-    return { k: null, s: null, c: null, f: null, r: null, q: null, x: null, a: null, m: null, l: null };
+    return { k: null, s: null, c: null, f: null, r: null, q: null, x: null, a: null, m: null, l: null, o: null };
   };
   var catWith = function (base, changes) {
     var cat = emptyCat();
@@ -54,6 +54,7 @@ export const routing = String.raw`
     if (cat.m !== 'rail') cat.m = null;
     if (cat.l !== 'b' && cat.l !== 'm') cat.l = null;
     if (cat.r && !(EV && EV.valid(cat.r))) cat.r = null;
+    if (cat.o !== 'c' || !EV) cat.o = null;
     if (cat.x && !/^[a-z-]+(,[a-z-]+)*$/.test(cat.x)) cat.x = null;
     return cat;
   };
@@ -104,7 +105,7 @@ export const routing = String.raw`
     var path = next.id ? '/' + next.id : '';
     if (next.view === 'artifacts') return '#/artifacts' + path + catQuery(catWith(next.cat, { x: null }));
     if (next.view === 'focus') return '#/focus' + path + catQuery(next.cat);
-    var shared = catQuery(onlyKeys(next.cat, ['q', 'a', 'm', 'l']));
+    var shared = catQuery(onlyKeys(next.cat, ['q', 'a', 'm', 'l', 'o']));
     if (next.view === 'columns') return '#/columns' + path + shared;
     return (next.id ? '#/overview' + path : '#/') + shared;
   };
@@ -114,7 +115,7 @@ export const routing = String.raw`
 
   /** The discovery an artifact link carries: the filters, never the open dialog or disclosure. */
   var linkCat = function () {
-    return catWith(state.cat, { q: null, x: null, a: null, m: null, l: null });
+    return catWith(state.cat, { q: null, x: null, a: null, m: null, l: null, o: null });
   };
   var artifactHref = function (id) {
     return '#/artifacts/' + id + catQuery(linkCat());

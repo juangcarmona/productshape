@@ -19,6 +19,7 @@ export const presentation = String.raw`
       lens.setAttribute('aria-label', state.cat.l ? 'Close panel' : 'Open panel');
       lens.title = (state.cat.l ? 'Close panel' : 'Open panel') + ' (l)';
     }
+    if (EV) EV.coverage(state.cat.o === 'c');
     var toggle = doc.getElementById('master-toggle');
     if (toggle) {
       var rail = state.cat.m === 'rail';
@@ -38,6 +39,9 @@ export const presentation = String.raw`
   var panelMode = 'b';
   var toggleLens = function () {
     setPresentation({ l: state.cat.l ? null : panelMode });
+  };
+  var toggleCoverage = function () {
+    setPresentation({ o: state.cat.o ? null : 'c' });
   };
 
   var toastTimer = null;

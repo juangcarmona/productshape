@@ -16,7 +16,11 @@ verification:
   - scenario: Every recorded-results surface names the evidence revision and says that recorded results are not proof of implementation
   - scenario: No recorded-results surface uses the words implemented, complete, done or proof as a label, nor filled, half-filled or empty markers
   - scenario: Generation refuses evidence when the selected specification version is below 0.5.0
-  - scenario: The Overview, Focus and Columns maps are unchanged by evidence
+  - scenario: The Overview map is unchanged by evidence, and the Focus and Columns views are unchanged while the coverage overlay is off
+  - scenario: The coverage overlay is offered only on a page generated with evidence, is off by default, and its state is reproduced by the page address
+  - scenario: With the coverage overlay on, each artifact on the Focus and Columns views that has verification entries in scope carries one mark showing how many of its entries are in the most urgent state present, in the colour of that entry state
+  - scenario: Every coverage mark states, as text available to assistive technology and on pointing, the count of its artifact's entries in every state
+  - scenario: Coverage marks use the same solid shape for every state, with a legend that names every state shown
 ---
 
 ## Requirement
@@ -29,13 +33,14 @@ On such a page:
 - the Reader detail of a Use Case or bounded context MAY show the counts of the entries in its scope, as counts and a stacked bar, and MUST NOT show a state, score, percentage or verdict of its own;
 - the Catalog MUST offer a recorded-results filter by entry state that combines with the type, status and bounded-context filters and whose state the page address reproduces;
 - the Overview MAY show the totals of entries by state;
+- the Focus and Columns views MUST offer a **coverage overlay**, off by default and turned on and off by a control labelled Coverage that says it shows recorded test results. While it is on, each artifact on those views whose verification entries are in scope — a requirement's or behaviour's own entries, and for a Use Case or bounded context the entries counted for its scope — MUST carry exactly one mark: the number of those entries in the most urgent state present, in the order Failing, Outdated, No evidence, Passing, drawn in the colour of that entry state. The number MAY be omitted when it is one. The mark is a count of entries, never a state of the artifact. Each mark MUST state the counts of its artifact's entries in every state as text, both to assistive technology and on pointing, and a legend beside the control MUST name every state. The overlay's state is a presentation choice the page address reproduces, as FR-EXPLORER-ADDRESSING defines;
 - every recorded-results surface MUST name the evidence revision and MUST say that recorded test results are not proof that behaviour is implemented.
 
-The Overview, Focus and Columns maps MUST NOT change because of evidence. No recorded-results surface may label anything implemented, complete, done or proof, or use filled, half-filled or empty markers. No Evidence MUST NOT be presented as not started.
+The Overview map MUST NOT change because of evidence, and the Focus and Columns views MUST NOT change while the coverage overlay is off; the overlay itself changes no position, size, ordering, line or label, as FR-EXPLORER-PROJECTIONS requires. No recorded-results surface may label anything implemented, complete, done or proof, or use filled, half-filled or empty markers: every state is drawn with the same solid shape and told apart by colour and text. No Evidence MUST NOT be presented as not started.
 
 ## Rationale
 
-People who read the product through the Product Explorer ask which parts have passing tests, failing tests or none, grouped by bounded context and Use Case. Sending them to a second page breaks the reading. Generating both surfaces from one computation keeps them consistent, and an explicit evidence input keeps the page reproducible: the same model and the same evidence give the same page. The maps stay untouched because FR-EXPLORER-PROJECTIONS forbids colour or size that implies maturity the model does not record; any map overlay needs its own change.
+People who read the product through the Product Explorer ask which parts have passing tests, failing tests or none, grouped by bounded context and Use Case. Sending them to a second page breaks the reading. Generating both surfaces from one computation keeps them consistent, and an explicit evidence input keeps the page reproducible: the same model and the same evidence give the same page. The maps were first left untouched because FR-EXPLORER-PROJECTIONS forbids colour that implies maturity the model does not record. Readers then asked to see the results where they already look at the product, on the maps, without opening every artifact. The coverage overlay answers that with one mark per artifact rather than one per entry, because a Use Case with many behaviours drawn entry by entry is unreadable; the most urgent state leads because it is what a reader acts on, and the full counts stay one pointer away. Showing a count rather than a colour alone keeps a Use Case or bounded context from appearing to have a state of its own.
 
 ## Acceptance Scenarios
 
@@ -43,3 +48,4 @@ People who read the product through the Product Explorer ask which parts have pa
 - A page generated with evidence shows, for a requirement with one passing and one unsupported entry, the passing entry with its test and the other as No evidence, matching the JSON of the evidence coverage command for the same inputs.
 - A reader narrows the Catalog to Failing entries in one bounded context, shares the address, and the recipient sees the same list.
 - A reader opens a Use Case and sees counts of its entries by state, with no single verdict.
+- In the Focus view of a Use Case whose requirement has three failing entries, the reader turns Coverage on: the Use Case and the requirement each show a Failing mark with the number 3, the legend names the four states, and pointing at a mark lists every state's count. The address now carries the overlay, and a recipient of the link sees it on.

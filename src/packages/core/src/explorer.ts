@@ -14,6 +14,7 @@ import { clientScript } from './explorer/client/index.js';
 import { kindLabels } from './explorer/theme.js';
 import type { CoverageReport } from './evidence-coverage.js';
 import {
+  coverageControlHtml,
   evidenceHeaderMark,
   evidenceOverviewHtml,
   evidenceScript,
@@ -213,6 +214,7 @@ export function buildExplorerHtml(
     '<div class="mapbar">',
     '<h2 class="view" id="h-focus">Focus</h2>',
     '<nav class="trail" id="focus-trail" aria-label="Recently focused"></nav>',
+    evidence ? coverageControlHtml() : '',
     '</div>',
     mapBox(
       'focus',
@@ -226,6 +228,7 @@ export function buildExplorerHtml(
     '<div class="mapbar">',
     '<h2 class="view" id="h-columns">Columns</h2>',
     '<p class="note">One column per kind; use cases and domain terms grouped by bounded context.</p>',
+    evidence ? coverageControlHtml() : '',
     '</div>',
     mapBox(
       'columns',
