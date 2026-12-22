@@ -3,9 +3,6 @@ id: BR-PAYMENT
 type: business-rule
 title: Paid before confirmed
 status: active
-applies-to:
-  - UC-CHECKOUT
-  - UC-PAY
 uses-terms:
   - TERM-ORDER
   - TERM-PAYMENT

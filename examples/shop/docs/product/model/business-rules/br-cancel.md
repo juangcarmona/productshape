@@ -3,8 +3,6 @@ id: BR-CANCEL
 type: business-rule
 title: Cancel before dispatch
 status: active
-applies-to:
-  - UC-CANCEL-ORDER
 uses-terms:
   - TERM-ORDER
 ---
