@@ -6,14 +6,27 @@ on:
   pull_request:
     branches: [main]
 
+# A new push to a pull request supersedes the run on its previous commit, so that run is cancelled
+# and its queued jobs give their runners back. Runs on main are never cancelled: each commit has its
+# own group.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    # The slowest combination takes about six minutes; a hung run fails long before the default six hours.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [22, 24]
+        # Hosted macOS runners are scarce, so a pull request runs macOS on Node 22 only, the lowest
+        # supported version; Linux and Windows still run both. Every push to main runs the full
+        # matrix, which is the run the release gate and QR-PORTABILITY rely on.
+        exclude: ${{ github.event_name == 'pull_request' && fromJSON('[{"os":"macos-latest","node":24}]') || fromJSON('[]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
