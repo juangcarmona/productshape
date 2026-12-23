@@ -7,7 +7,7 @@ Stakeholders often ask which parts of a product are implemented. PDaC deliberate
 ## What it is
 
 - A **report of recorded test results**. An external provider ran something and recorded an outcome (`passed`, `failed` or `inconclusive`) and a level, citing a requirement or a Structured Behaviour at a digest. The view relates those records to the scenarios they support.
-- **Per verification entry.** One scenario, one state: Passing, Failing, Outdated or No evidence.
+- **Per verification entry.** One scenario, one state: Passing, Failing, Stale or No evidence.
 - **Derived and read-only.** It is computed from the repository and the evidence documents you name, written to nowhere unless you ask for a file, never stored as product state and never a precondition for apply or acceptance.
 - **Honest about disagreement.** A current failure is shown next to a current pass. Evidence carries a revision, not a time order, so no result supersedes another.
 
@@ -25,7 +25,7 @@ Stakeholders often ask which parts of a product are implemented. PDaC deliberate
 | --- | --- |
 | Passing | A current recorded pass, and no current recorded failure. |
 | Failing | A current recorded failure or inconclusive result, whatever else passed. |
-| Outdated | Results exist, but they cite an older version of the artifact, so they say nothing about it today. |
+| Stale | Results exist, but they cite an older version of the artifact, so they say nothing about it today. |
 | No evidence | No result supports this entry. That can mean untested, or that the recorder cannot cite this entry. |
 
 Input quality decides everything. With no evidence document every entry is No evidence. Evidence recorded at another commit than the model is the most frequent cause of a misleading view, so the report says when the revisions differ. A recorder that finds only Structured Behaviour IDs cannot support inline requirement entries, and they will show No evidence.

@@ -10,7 +10,7 @@ verification:
   - id: S1
     scenario: An artifact with a current citation for a code or test file, in the sidecar beside it, is Cited in code or tests, also when a document cites it
   - id: S2
-    scenario: An artifact with only stale citations is Cited, out of date
+    scenario: An artifact with only stale citations is Cited, stale
   - id: S3
     scenario: An artifact whose identifier appears in a named code or test path, without a current citation in code or tests, is Mentioned in code or tests, never cited there
   - id: S4
@@ -34,7 +34,7 @@ verification:
 The product MUST provide a read-only command, `prodshape citations coverage`, that gives each selected artifact exactly one state. The states, in the order they are decided, are:
 
 - **Cited in code or tests**: at least one current citation for a code or test file. A citation in a sidecar speaks for the file beside it. A Markdown file is always a document, and a YAML file is one unless it is under a path the caller named.
-- **Cited, out of date**: at least one citation, and none is current.
+- **Cited, stale**: at least one citation, and none is current.
 - **Mentioned in code or tests**: the artifact's identifier appears, without a digest, in a file under a named path.
 - **Cited in documents only**: current citations, all of them in specifications or other documents.
 - **Not cited**: none of these.

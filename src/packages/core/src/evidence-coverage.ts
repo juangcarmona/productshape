@@ -24,7 +24,7 @@ export const entryStates: readonly EntryState[] = ['passing', 'failing', 'outdat
 export const entryStateLabels: Record<EntryState, string> = {
   passing: 'Passing',
   failing: 'Failing',
-  outdated: 'Outdated',
+  outdated: 'Stale',
   'no-evidence': 'No evidence',
 };
 

@@ -540,7 +540,7 @@ function renderHome(words, locale) {
   const start = `${basePath}${locale}/get-started/`;
   const example = `${basePath}${exampleExplorerRoute}`;
   const terminal = (output) =>
-    `<pre class="terminal" tabindex="0"><code>${text(output).replace(/\(out of date\)|Outdated/gu, '<strong class="stale">$&</strong>')}</code></pre>`;
+    `<pre class="terminal" tabindex="0"><code>${text(output).replace(/\(stale\)|Stale/gu, '<strong class="stale">$&</strong>')}</code></pre>`;
   const reached = (label, file, result) =>
     `<li><span class="reach-kind">${text(label)}</span><code>${file}</code><span class="stale">${text(result)}</span></li>`;
   const heroPicture = `<figure class="rule-picture"><figcaption>${text(picture.label)}</figcaption><div class="rule-card"><code>BR-REFUND-001</code><strong>${text(picture.rule)}</strong><p><del>${text(picture.before)}</del> <span aria-hidden="true">→</span> <ins>${text(picture.after)}</ins></p></div><ul class="reach">${reached(picture.spec, 'refunds/spec.md', picture.outdated)}${reached(picture.code, 'src/refunds.mjs', picture.codeOutdated ?? picture.outdated)}${reached(picture.tests, 'refunds.test.mjs', picture.testsResult)}</ul></figure>`;

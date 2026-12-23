@@ -26,7 +26,7 @@ The command is derived and read-only. It writes nothing to the repository and is
 | State | Rule | What to do |
 | --- | --- | --- |
 | Cited in code or tests | A current citation for a source or test file, usually in the sidecar beside it. | Record its test results, if it has none. |
-| Cited, out of date | It has citations and none is current: the artifact changed after they were written. | Review what cites it. |
+| Cited, stale | It has citations and none is current: the artifact changed after they were written. | Review what cites it. |
 | Mentioned in code or tests | Its bare ID is in a file under a `--code` or `--tests` path, for example a `@behaviour:SB-EXPIRED-LINK` tag on a test. | Turn the mention into a citation. |
 | Cited in documents only | Current citations, all in specifications or other documents. | It is specified. Check whether it is built. |
 | Not cited | None of the above. | Check the product: cite it, or take it to the backlog. |

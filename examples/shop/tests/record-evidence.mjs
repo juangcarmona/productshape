@@ -3,7 +3,7 @@
 //   node tests/record-evidence.mjs [--allow-dirty]
 //
 // A result cites the artifact named at the start of the test title, at the digest pinned in the
-// sidecar next to the test file. When the artifact changes, the result shows as outdated until
+// sidecar next to the test file. When the artifact changes, the result shows as stale until
 // someone reviews the test and updates the pin.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

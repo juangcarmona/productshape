@@ -190,7 +190,7 @@ Every map SHALL be pannable by dragging and zoomable by pinch and by wheel with 
 
 The orientation view SHALL draw the Overview map from the embedded data at open: one tile per artifact kind present, in the Columns order, headed by the kind's token, name and exact count, holding every artifact of that kind as a chip carrying its identifier, with use cases and domain terms grouped under their bounded context's title. Tiles SHALL flow into rows of a width derived from their total area alone. The map SHALL draw no relationship line until the reader attends to an artifact, and then only that artifact's lines.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:2793fa3fb31babd1f87f4571afd2302ad400ac9962147b297878a3eb30902cf4" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:0606ccdba12eee0b1d47b99671b90f5ca2aa25f65f0b8dc22c3cdb483ab42d86" -->
 <!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:c231f606dcbf6a4aefac0bc2c30fc9dd26cd28b782709b1519662ca37369fb3f" -->
 
 #### Scenario: Every artifact is a chip
@@ -435,7 +435,7 @@ The embedded script and data serving navigation, visualization and search SHALL 
 
 ### Requirement: The Product Explorer opens in an orientation view
 
-The page SHALL open in an orientation view whose purpose is to convey the shape of the product, and which SHALL render no artifact's authored content except, in the side panel, that of an artifact the reader selected. The Overview map SHALL come first, with nothing but the view's name between it and the header; the totals and the read-only statement SHALL follow it. It SHALL expose the product's identity and the source revision, the total number of artifacts and of relationships, the number of artifacts of each kind present with an entry point into each kind, a plain-language statement that the page is a generated read-only projection that is never authoritative, the Overview map, and a kind-level aggregate of the relationships by relationship type.
+The page SHALL open in an orientation view whose purpose is to convey the shape of the product, and which SHALL render no artifact's authored content except, in the side panel, that of an artifact the reader selected. The Overview map SHALL come first, with nothing between it and the header but the view's name and, on a page generated with evidence or citations, one line that counts verification entries and covered artifacts by state, each count an entry point into the catalog narrowed to it; the totals and the read-only statement SHALL follow it. It SHALL expose the product's identity and the source revision, the total number of artifacts and of relationships, the number of artifacts of each kind present with an entry point into each kind, a plain-language statement that the page is a generated read-only projection that is never authoritative, the Overview map, and a kind-level aggregate of the relationships by relationship type.
 
 The orientation view SHALL additionally present the kind-level aggregate as a grid of source kind against target kind, each cell stating the number of relationships in that combination and each non-empty cell an entry point into the catalog narrowed to the source kind. It SHALL offer derived entry points, each labelled by the fact it reports: each journey with the use cases its steps reference, in the recorded step order; each bounded context with the number of artifacts that reference it; and the artifacts holding the most relationships, ordered by that count with the count shown beside each, under a label that states the criterion.
 
@@ -443,12 +443,17 @@ The orientation view MAY report the artifacts that hold no relationships, statin
 
 Everything displayed SHALL be derived from the compiled model, except the counts of recorded test results and of citations, which the view shows only when the page was generated with them and names as what they are. A derived ordering SHALL state its criterion where it is shown and SHALL NOT be worded as importance, priority or a recommended reading order. The orientation view SHALL NOT assert importance, centrality, health, completeness, quality, ownership, ranking, ordering or lifecycle progression that the model does not record. It SHALL describe only the artifact kinds the model actually contains.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:2793fa3fb31babd1f87f4571afd2302ad400ac9962147b297878a3eb30902cf4" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:0606ccdba12eee0b1d47b99671b90f5ca2aa25f65f0b8dc22c3cdb483ab42d86" -->
 
 #### Scenario: Oriented before reading anything
 
 - **WHEN** a reader opens the Product Explorer for the first time
 - **THEN** the product identity, source revision, artifact and relationship totals, the generated read-only statement and the Overview map are present, the map comes before the totals, and no artifact body is rendered
+
+#### Scenario: Recorded results and citations are visible on opening
+
+- **WHEN** a page generated with evidence and citations opens
+- **THEN** one line above the Overview map counts entries and covered artifacts by state, each count opens its list, and a page generated with neither has no such line
 
 #### Scenario: Counts match the compiled graph
 
@@ -715,7 +720,7 @@ Every active filter SHALL be shown beside the list as a named chip, each removab
 
 Each artifact kind on the orientation view SHALL be an entry point into the catalog narrowed to that family, and the header search control SHALL be on the orientation view's first screen.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:2793fa3fb31babd1f87f4571afd2302ad400ac9962147b297878a3eb30902cf4" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:0606ccdba12eee0b1d47b99671b90f5ca2aa25f65f0b8dc22c3cdb483ab42d86" -->
 <!-- pdac:cite id="FR-EXPLORER-SEARCH" digest="sha256:fc94ae1f65de7695b7e78ac45647d7e355996c73154ccf31d6a9926d2cb03f9e" -->
 
 #### Scenario: Family entry

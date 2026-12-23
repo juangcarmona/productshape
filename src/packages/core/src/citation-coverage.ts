@@ -36,7 +36,7 @@ export const citationStateLabels: Record<CitationCoverageState, string> = {
   code: 'Cited in code or tests',
   mentioned: 'Mentioned in code or tests',
   documents: 'Cited in documents only',
-  outdated: 'Cited, out of date',
+  outdated: 'Cited, stale',
   uncited: 'Not cited',
 };
 

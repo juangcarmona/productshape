@@ -81,6 +81,7 @@ describe('graph --format html with evidence: generation', () => {
     expect(html).not.toContain('id="h-recorded"');
     expect(html).not.toContain('ProductExplorerEvidence = {');
     expect(html).not.toContain('class="covctl"');
+    expect(html).not.toContain('class="mapbar ovsum"');
   });
 
   it('embeds the same entry states the evidence coverage command reports', async () => {
@@ -187,11 +188,23 @@ describe('graph --format html with evidence: the page', () => {
       'Verification entries8',
       'Passing4',
       'Failing1',
-      'Outdated1',
+      'Stale1',
       'No evidence2',
     ]);
     // Each total opens the Catalog filter for that state.
     expect(doc.querySelector('.evtotals a[href="#/artifacts?r=failing"]')).not.toBeNull();
+  });
+
+  it('leads from the header mark and the summary line to the Overview section, from any view', async () => {
+    navigate('#/artifacts/FR-SHORTEN');
+    for (const selector of ['.evmark', '.ovsum .sumname']) {
+      doc.querySelector<HTMLElement>(selector)!.click();
+      // The page follows the address, and jsdom reports its change in a later task.
+      await new Promise((done) => setTimeout(done, 20));
+      expect(dom.window.location.hash, selector).toBe('#/');
+      expect(doc.getElementById('view-overview')!.hidden, selector).toBe(false);
+      expect(doc.activeElement!.id, selector).toBe('h-recorded');
+    }
   });
 
   it('shows each verification entry of a requirement with its state, counts and tests', () => {
@@ -202,7 +215,7 @@ describe('graph --format html with evidence: the page', () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const li of entries)
       expect(li.querySelector('.estate')!.textContent).toMatch(
-        /^(Passing|Failing|Outdated|No evidence)$/,
+        /^(Passing|Failing|Stale|No evidence)$/,
       );
     expect(sec.querySelector('ul.tests li')).not.toBeNull();
     // Kept apart from the relationships, which follow it.
@@ -322,13 +335,13 @@ describe('graph --format html with evidence: the coverage overlay', () => {
       expect(c.textContent).toBe('Coverage');
       expect(c.getAttribute('aria-pressed')).toBe('false');
       expect(c.getAttribute('title')).toContain('recorded test results');
-      const legend = c.parentElement!.querySelector('.covlegend')!.textContent;
-      expect(legend).toBe('FailingOutdatedNo evidencePassing');
+      const legend = c.closest('.mapbar')!.querySelector('.covlegend')!.textContent;
+      expect(legend).toBe('FailingStaleNo evidencePassing');
     }
     expect(doc.documentElement.getAttribute('data-coverage')).not.toBe('on');
   });
 
-  it('marks each artifact with entries in scope with the count of its entries in the most urgent state', () => {
+  it('marks each artifact with entries in scope with one bar divided between the states of its entries', () => {
     navigate('#/focus/UC-SHORTEN');
     const placed = boxes('focus');
     expect(placed.length).toBeGreaterThan(1);
@@ -343,9 +356,13 @@ describe('graph --format html with evidence: the coverage overlay', () => {
       }
       marked += 1;
       expect(marks.length, id).toBe(1);
-      const worst = URGENCY.find((s) => counts[s]! > 0)!;
-      expect(marks[0]!.classList.contains(`ev-${worst}`), id).toBe(true);
-      expect(marks[0]!.textContent, id).toBe(counts[worst]! > 1 ? String(counts[worst]) : '');
+      // One part per state present, the most urgent first, each as wide as its number of entries.
+      const parts = [...marks[0]!.children] as HTMLElement[];
+      expect(
+        parts.map((p) => [p.className, p.style.flexGrow]),
+        id,
+      ).toEqual(URGENCY.filter((s) => counts[s]! > 0).map((s) => [`ev-${s}`, String(counts[s])]));
+      expect(marks[0]!.textContent, id).toBe('');
       // Every state's count, as text for pointing and for assistive technology.
       const text = marks[0]!.getAttribute('title')!;
       for (const s of URGENCY) if (counts[s]) expect(text, id).toContain(String(counts[s]));
@@ -377,6 +394,35 @@ describe('graph --format html with evidence: the coverage overlay', () => {
     expect(described.textContent).toMatch(/^Coverage: /);
     navigate('#/focus/UC-SHORTEN');
     expect(box.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('gives the legend a line of its own that holds a hint while the overlay is off', () => {
+    for (const view of ['focus', 'columns']) {
+      const row = doc.querySelector(`#view-${view} .covrow`)!;
+      expect(row.querySelector('.covhint')!.textContent).toBe('Turn on Coverage to mark the map.');
+      expect(row.querySelector('.evlegend')).not.toBeNull();
+    }
+    const css = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+    expect(css).toMatch(/\.covrow \{[^}]*flex: 1 0 100%/);
+    expect(css).toMatch(/\.covlegend > span \{ white-space: nowrap; \}/);
+  });
+
+  it('opens the Overview with one line of counts, each a way into its list, and no other', () => {
+    const line = doc.querySelector('#view-overview .ovsum')!;
+    const map = doc.querySelector('#view-overview .mapbox')!;
+    expect(line.nextElementSibling).toBe(map);
+    const counts = [...line.querySelectorAll('a.evkey')];
+    expect(counts.map((a) => a.textContent)).toEqual([
+      '1 failing',
+      '1 stale',
+      '2 no evidence',
+      '4 passing',
+    ]);
+    expect(counts.map((a) => a.getAttribute('href'))).toEqual(
+      URGENCY.map((s) => `#/artifacts?r=${s}`),
+    );
+    expect(line.querySelector('.sumname')!.getAttribute('title')).toContain('It is not proof');
+    expect(line.textContent).not.toMatch(/%/);
   });
 
   it('draws no mark on the Overview map', () => {

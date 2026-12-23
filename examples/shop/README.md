@@ -31,7 +31,7 @@ prodshape --spec-version 0.5.0 graph --format html --evidence-from-config --prod
 
 10 of the 16 verification entries have a passing result. The other six (search, order tracking, delivery, refund approval, the refund audit and search latency) have no code or test here and show as "No evidence". They are left that way on purpose.
 
-To see the other states, change `REFUND_WINDOW_DAYS` in `src/refunds.mjs` to 14 and record again: `SB-REFUND-001` fails. Or change the date in `SB-REFUND-001` and record again: its result becomes outdated, because the test still cites the earlier version. Both need `--allow-dirty`.
+To see the other states, change `REFUND_WINDOW_DAYS` in `src/refunds.mjs` to 14 and record again: `SB-REFUND-001` fails. Or change the date in `SB-REFUND-001` and record again: its result becomes stale, because the test still cites the earlier version. Both need `--allow-dirty`.
 
 ## Identifiers
 

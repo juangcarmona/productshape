@@ -89,6 +89,10 @@ describe('graph --format html --citations', () => {
       new JSDOM(html, { runScripts: 'dangerously', url: `https://example.test/${hash}` }).window
         .document;
     const list = open('#/artifacts?u=uncited');
+    // The line above the Overview map counts every covered status, and leads to this same list.
+    const uncited = doc.artifacts.filter((a: { state: string }) => a.state === 'uncited').length;
+    const count = list.querySelector('.ovsum a[href="#/artifacts?u=uncited"]')!;
+    expect(count.textContent).toBe(`${uncited} not cited`);
     const embedded = JSON.parse(list.getElementById('explorer-citations')!.textContent!);
     expect(
       Object.entries(embedded.artifacts as Record<string, { state: string }>).map(([id, a]) => ({
