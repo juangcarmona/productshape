@@ -1,5 +1,17 @@
 # @prodshape/distribution
 
+## 0.19.0
+
+### Minor Changes
+
+- b4f9e93: `prodshape impact <ID> --consumers` lists the specifications, code and tests that cite the artifact or one its change puts in question, as leads to review. `prodshape cite --id <ID> --to <file>` writes the citation into the sidecar beside a code or test file. The OpenSpec and Spec Kit integrations and the `bind-consumers` skill ask for those sidecars.
+
+### Patch Changes
+
+- Updated dependencies [b4f9e93]
+- Updated dependencies [b4f9e93]
+  - @prodshape/core@0.31.0
+
 ## 0.18.6
 
 ### Patch Changes
