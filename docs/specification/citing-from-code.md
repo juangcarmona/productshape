@@ -1,6 +1,6 @@
 # Citing from code and tests
 
-> **Unreleased.** `cite --to` and `impact --consumers` are not in a published CLI yet.
+> `cite --to` and `impact --consumers` are available since `@prodshape/cli@0.29.0`.
 
 When a product artifact changes, the first question is what to look at. `prodshape impact` answers it inside the product definition. With citations beside the code and tests, it answers it for the repository too:
 

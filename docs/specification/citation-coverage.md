@@ -1,6 +1,6 @@
 # `prodshape citations coverage`
 
-> **Unreleased.** This command is not in a published CLI yet.
+> Available since `@prodshape/cli@0.29.0`.
 
 ```bash
 prodshape citations coverage --code src --tests tests

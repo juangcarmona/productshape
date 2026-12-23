@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
+import { evidenceOutput, impactOutput } from '../src/public-site/example-output.mjs';
+import { applyRuleChange, copyExample } from '../src/scripts/example-explorer.mjs';
 
 const repoRoot = process.cwd();
 const validator = join(repoRoot, 'src/scripts/validate-public-site.mjs');
@@ -29,10 +31,76 @@ const publicBuildInputs = [
   'src/scripts/example-explorer.mjs',
   'src/public-site',
   'docs/adoption',
-  'docs/assets/explorer/01-overview-desktop.png',
   'src/packages/cli/package.json',
   'examples/shop',
 ];
+
+describe('what the home page says about the example shop', () => {
+  const squeeze = (text: string) => text.replace(/[\s,]+/gu, ' ').trim();
+  const prodshape = (example: string, ...args: string[]) => {
+    const result = spawnSync(process.execPath, [cli, '--spec-version', '0.5.0', ...args], {
+      cwd: example,
+      encoding: 'utf8',
+    });
+    expect(result.status, result.stderr).toBe(0);
+    return result.stdout;
+  };
+
+  it('quotes figures and CLI output that a real run produces', async () => {
+    const shop = await copyExample(repoRoot);
+    const changed = await copyExample(repoRoot);
+    try {
+      await applyRuleChange(changed);
+      for (const example of [shop, changed]) {
+        const recorded = spawnSync(process.execPath, ['tests/record-evidence.mjs'], {
+          cwd: example,
+          encoding: 'utf8',
+        });
+        expect(recorded.stdout, recorded.stderr).toContain('Recorded 10 results, 0 failed');
+      }
+
+      const states = prodshape(shop, 'evidence', 'coverage');
+      const passing = states.match(/^ {2}\S+\tPassing\t/gmu) ?? [];
+      const missing = states.match(/^ {2}\S+\tNo evidence\t/gmu) ?? [];
+      const coverage = prodshape(
+        shop,
+        ...['citations', 'coverage', '--code', 'src', '--tests', 'tests'],
+      );
+      const count = (pattern: RegExp) =>
+        [...coverage.matchAll(pattern)].reduce((total, match) => total + Number(match[1]), 0);
+      const cited = count(/(\d+) cited in code or tests/gu);
+      const notCited = count(/(\d+) not cited/gu);
+      for (const [locale, of] of [
+        ['en', 'of'],
+        ['es', 'de'],
+      ]) {
+        const { home } = JSON.parse(
+          await readFile(join(repoRoot, `src/public-site/content/${locale}.json`), 'utf8'),
+        );
+        expect(home.resultsText).toContain(
+          `${passing.length} ${of} ${passing.length + missing.length} `,
+        );
+        expect(home.citationsText).toContain(`${cited} ${of} ${cited + notCited} `);
+        expect(home.citationsText).toContain(`${notCited} `);
+      }
+
+      const real = {
+        [impactOutput]: prodshape(changed, 'impact', 'BR-REFUND-001', '--consumers'),
+        [evidenceOutput]: prodshape(changed, 'evidence', 'coverage'),
+      };
+      for (const [quoted, output] of Object.entries(real)) {
+        const lines = output.split('\n').filter((line) => !line.includes('Leads to review'));
+        // Coverage groups are not adjacent in the real output, so compare one artifact at a time.
+        for (const part of quoted.split('…')[1].split(/\n(?=SB-)/u)) {
+          if (part.trim()) expect(squeeze(lines.join('\n'))).toContain(squeeze(part));
+        }
+      }
+    } finally {
+      await rm(shop, { recursive: true, force: true });
+      await rm(changed, { recursive: true, force: true });
+    }
+  });
+});
 
 describe('static site publication profiles', () => {
   it('keeps representative page HTML byte-identical through the Astro shell', async () => {
@@ -106,7 +174,7 @@ describe('static site publication profiles', () => {
       expect(metadata.locales).toEqual(['en', 'es', 'fr']);
       expect(frenchHome).toContain('<html lang="fr">');
       expect(frenchHome).toContain('Produit');
-      expect(frenchHome).toContain('Keep product decisions close to the work that changes them.');
+      expect(frenchHome).toContain('Change a product rule. See what is out of date.');
       expect(frenchHome).toContain('href="/fr/product/"');
       expect(frenchHome).toContain('>FR</a>');
     } finally {
@@ -173,7 +241,18 @@ describe('static site publication profiles', () => {
       expect(example).toContain('<title>Example shop’s Product Explorer</title>');
       expect(example).toContain('BR-REFUND-001');
       expect(example).toContain('href="https://productshape.dev/"');
-      expect(example).not.toContain('ProductShape model, not a sales demo');
+      expect(example).toContain('id="explorer-evidence"');
+      expect(example).toContain('id="explorer-citations"');
+      const changed = await readFile(join(output, 'en/explore/after-change/index.html'), 'utf8');
+      expect(changed).toContain('<title>Changed example shop’s Product Explorer</title>');
+      expect(changed).toContain('within 14 days');
+      expect(example).toContain('within 30 days');
+      expect(sitemap).toContain('https://productshape.dev/en/explore/after-change/');
+      expect(index).toContain('href="/en/explore/after-change/#/focus/BR-REFUND-001?o=c"');
+      const start = await readFile(join(output, 'en/get-started/index.html'), 'utf8');
+      // Cloudflare rewrites `@prodshape/cli@<version>` as an email address outside these comments.
+      expect(start.indexOf('<!--email_off-->')).toBeLessThan(start.indexOf('@prodshape/cli@'));
+      expect(start.lastIndexOf('@prodshape/cli@')).toBeLessThan(start.indexOf('<!--/email_off-->'));
       expect(sitemap).not.toContain('/engineering/');
       expect(sitemap).not.toContain('/model/');
       expect(robots).toContain('Sitemap: https://productshape.dev/sitemap.xml');

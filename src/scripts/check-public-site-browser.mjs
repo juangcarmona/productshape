@@ -26,7 +26,15 @@ if (!basePath.startsWith('/') || !basePath.endsWith('/')) throw new Error('Inval
 
 const routes =
   profile === 'public'
-    ? ['/', '/en/', '/es/', '/en/explore/', '/diagrams/mermaid/', '/diagrams/archify/']
+    ? [
+        '/',
+        '/en/',
+        '/es/',
+        '/en/explore/',
+        '/en/explore/after-change/',
+        '/diagrams/mermaid/',
+        '/diagrams/archify/',
+      ]
     : [
         '/productshape/',
         '/productshape/en/',
@@ -158,7 +166,7 @@ try {
     if (route.endsWith('/archify/') && details.renderer !== 'archify') {
       throw new Error(`${route}: Archify renderer marker is missing.`);
     }
-    if (route.endsWith('/explore/')) {
+    if (route.includes('/explore/')) {
       const explorer = await page.evaluate(() => ({
         title: document.title,
         mentionsRule: document.documentElement.outerHTML.includes('BR-REFUND-001'),

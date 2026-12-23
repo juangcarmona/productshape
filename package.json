@@ -29,6 +29,7 @@
     "release": "changeset publish",
     "measure:explorer": "tsx src/scripts/measure-explorer.mts",
     "shots:explorer": "tsx src/scripts/screenshot-explorer.mts",
+    "shots:home": "node src/scripts/screenshot-home.mjs",
     "release-drift:check": "node src/scripts/check-release-drift.mjs",
     "templates:history": "tsx src/scripts/sync-template-history.mts"
   },

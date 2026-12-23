@@ -1,6 +1,6 @@
 # `prodshape evidence coverage`
 
-> **Unreleased.** This command is on `main` and is not in the published baseline [`@prodshape/cli@0.27.0`](https://www.npmjs.com/package/@prodshape/cli/v/0.27.0). It implements the optional _Coverage views_ section of the PDaC 0.5.0 [Verification Evidence](https://github.com/product-definition-as-code/spec/blob/main/spec/verification-evidence.md#coverage-views) chapter ([RFC 0183](https://github.com/product-definition-as-code/spec/blob/main/rfcs/0183-evidence-coverage-by-verification-entry.md)). Read [what this view is and is not](../methodology/evidence-coverage.md) first.
+> Available since `@prodshape/cli@0.28.0`. It implements the optional _Coverage views_ section of the PDaC 0.5.0 [Verification Evidence](https://github.com/product-definition-as-code/spec/blob/main/spec/verification-evidence.md#coverage-views) chapter ([RFC 0183](https://github.com/product-definition-as-code/spec/blob/main/rfcs/0183-evidence-coverage-by-verification-entry.md)). Read [what this view is and is not](../methodology/evidence-coverage.md) first.
 
 ```bash
 prodshape --spec-version 0.5.0 evidence coverage [options]

@@ -2,7 +2,7 @@
 
 A small online shop described as a product model: 45 artifacts covering catalogue, cart, checkout, payment, order tracking, cancellation, refunds and the lifecycle of an order. It is the model behind the refund-window demo on [pdac.dev](https://pdac.dev/) (`BR-REFUND-001`, a 30-day refund window).
 
-The public site generates its example Product Explorer from this directory on every build and serves it at `/en/explore/`.
+The public site generates its example Product Explorer from this directory on every build, with recorded test results and citations, and serves it at `/en/explore/`. A second page, `/en/explore/after-change/`, shows the same shop after the refund window goes from 30 to 14 days while the code and tests stay as they are. The home page tells that story, so `src/scripts/example-explorer.mjs` holds the edit and fails if this model stops matching it.
 
 Layout mirrors a consumer repository: the model is under `docs/product/model/`, and `openspec/`, `.agents/`, `src/` and `tests/` hold consumer documents that cite it. `src/` is a few functions for the cart, orders and refunds, enough to run the tests. It is not a shop you can deploy.
 

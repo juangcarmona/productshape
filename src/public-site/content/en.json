@@ -5,133 +5,180 @@
     "product": "Product",
     "workflow": "How it works",
     "start": "Get started",
-    "engineering": "Engineering portal",
     "model": "Explore the model",
-    "github": "GitHub"
+    "github": "GitHub",
+    "example": "Example shop"
   },
   "home": {
-    "eyebrow": "Product Definition as Code · reference implementation",
-    "title": "Keep product decisions close to the work that changes them.",
-    "intro": "ProductShape helps teams define product knowledge in versioned Markdown, connect delivery work to the accepted definition, and see when that definition changes.",
-    "primaryAction": "Start with your repository",
-    "secondaryAction": "Explore the live model",
-    "proofLabel": "Used in real projects",
-    "proof": "Raccord · DomusMind · several private projects. Also used for reverse-engineering product documentation in projects whose details are confidential.",
-    "flowTitle": "One definition. Clear links to delivery.",
-    "flowIntro": "A small, inspectable workflow keeps people in control at every decision point.",
-    "flow": [
+    "eyebrow": "The command-line tool for Product Definition as Code",
+    "title": "Change a product rule. See what is out of date.",
+    "intro": "Keep your product rules as Markdown files in git. When one changes, ProductShape lists the specs, code and tests that still cite the old version.",
+    "primaryAction": "Try it in your repository",
+    "secondaryAction": "Open the example shop",
+    "picture": {
+      "label": "What ProductShape reports when the refund window goes from 30 to 14 days",
+      "rule": "Refund window",
+      "before": "30 days",
+      "after": "14 days",
+      "spec": "Spec",
+      "code": "Code",
+      "tests": "Tests",
+      "outdated": "out of date",
+      "testsResult": "3 pass, 2 of them against the old rule"
+    },
+    "storyTitle": "The rule changes and every test still passes",
+    "storyIntro": "The example shop accepts refunds for 30 days. The team decides on 14. Nobody has touched the code yet, so nothing fails.",
+    "story": [
       {
-        "number": "01",
-        "title": "Define",
-        "text": "Describe product knowledge in Markdown files in your repository."
+        "title": "Someone changes the rule",
+        "text": "The rule is one file with an ID. A person reviews the change as a diff, together with the two examples of the rule."
       },
       {
-        "number": "02",
-        "title": "Validate",
-        "text": "Check schemas, identifiers and relationships with deterministic rules."
+        "title": "ProductShape lists what to review",
+        "text": "A spec, a code file and a test file cite the rule or something that depends on it. The list is a place to start: a file may turn out to need no change."
       },
       {
-        "number": "03",
-        "title": "Cite",
-        "text": "Connect delivery documents to the exact accepted artifacts they use."
-      },
-      {
-        "number": "04",
-        "title": "Change",
-        "text": "Propose an update, review it, and detect stale citations after it changes."
+        "title": "Two passing tests check the old rule",
+        "text": "All 10 of the shop’s tests pass, but two of them passed against the earlier text, so their results show as outdated. The code still allows 30 days, and now somebody knows."
       }
     ],
-    "principleTitle": "Tools check structure. People decide meaning.",
-    "principleText": "ProductShape can find broken references and changed definitions. It cannot decide whether an idea is true, whether a change is right, or whether implementation is complete.",
-    "explorerTitle": "See the ProductShape model, not a sales demo.",
-    "explorerText": "This repository defines itself with the same product model it asks teams to create. Browse real artifacts and their relationships in a generated, read-only Product Explorer.",
-    "exampleText": "Prefer a smaller model? This example shop is generated from its own Markdown on every build.",
-    "exampleAction": "Explore an example product",
-    "architectureTitle": "Built to stay understandable.",
-    "architectureText": "Explore the twelve arc42 views of the implementation, from package boundaries to publishing and quality evidence.",
-    "closingTitle": "Start with one product decision.",
-    "closingText": "You do not need a complete model to begin. Start from the knowledge your next change depends on."
+    "storyAction": "Open the changed shop",
+    "explorerTitle": "See it on the map",
+    "explorerText": "The Product Explorer is one HTML file made from your Markdown. It is read-only and works offline.",
+    "views": {
+      "label": "Choose what the map shows",
+      "results": "Test results",
+      "citations": "Citations"
+    },
+    "resultsText": "In the shop as we keep it, 10 of 16 checks have a passing test. The other six have none, and the map marks them. This picture is the shop after the rule changed.",
+    "citationsText": "In the shop as we keep it, code or tests cite 11 of 31 artifacts. The other 20 are a place to start looking. This picture is the shop after the rule changed.",
+    "resultsAlt": "Product Explorer map around the refund rule. Its two examples are marked as outdated; the refund requirement is marked as passing.",
+    "citationsAlt": "The same map with citations. The refund rule and its two examples are cited out of date; two use cases are not cited.",
+    "exampleAction": "Explore the example shop",
+    "questionsTitle": "Questions it answers",
+    "questions": [
+      {
+        "question": "Is the definition well formed?",
+        "command": "prodshape validate"
+      },
+      {
+        "question": "What does this rule affect?",
+        "command": "prodshape impact BR-REFUND-001 --consumers"
+      },
+      {
+        "question": "Which citations are out of date?",
+        "command": "prodshape citations verify"
+      },
+      {
+        "question": "What does nothing cite yet?",
+        "command": "prodshape citations coverage"
+      },
+      {
+        "question": "Which checks have a test result?",
+        "command": "prodshape --spec-version 0.5.0 evidence coverage"
+      },
+      {
+        "question": "Can I see all of it?",
+        "command": "prodshape graph --format html"
+      }
+    ],
+    "limitsTitle": "What it cannot tell you",
+    "limits": [
+      "Whether a passing test checks the right thing.",
+      "Whether something is built. Code can exist without anybody having written the citation.",
+      "Whether the rule is a good one. A definition can pass every check and describe the wrong product."
+    ],
+    "closingTitle": "Start with one rule",
+    "closingText": "Pick one your team keeps repeating. Write it down once, cite it from one file, and see whether it helps.",
+    "selfText": "ProductShape is defined with ProductShape. Its own model is published on every merge.",
+    "selfAction": "Open ProductShape’s model"
   },
   "product": {
     "eyebrow": "The product",
     "title": "A product definition you can review like code.",
-    "intro": "ProductShape is a command-line reference implementation for Product Definition as Code. Keep accepted product knowledge in your repository, then connect the work that implements it through stable citations.",
+    "intro": "ProductShape is a command-line tool. It keeps what you have agreed about the product in Markdown files, checks how they fit together, and tells you which work cites a rule that has changed.",
     "sections": [
       {
-        "title": "A shared source for product decisions",
-        "text": "Model actors, journeys, use cases, rules, terms and requirements as Markdown artifacts. Stable identifiers keep references intact when files move."
+        "title": "One place for each decision",
+        "text": "Actors, journeys, use cases, rules, terms and requirements are Markdown files, each with an ID. The ID stays the same when a file moves."
       },
       {
-        "title": "A useful change has a visible path",
-        "text": "Product Changes propose a future definition. Validate the proposal, review it with people, apply it on a branch, and let a merge accept the new baseline."
+        "title": "Changes are proposed first",
+        "text": "A Product Change says what should be different and why. People review it, and merging the pull request accepts it."
       },
       {
-        "title": "Drift becomes inspectable",
-        "text": "Citations bind consumer documents to artifact content. When an artifact changes, verification reports current, stale, tampered or unresolved references."
+        "title": "You can see what a change reaches",
+        "text": "Specs, code and tests cite a rule by its ID and the version they relied on. When the rule changes, ProductShape lists the ones that cite the old text."
       },
       {
-        "title": "Works with your delivery method",
-        "text": "Product Definition as Code is SDD-agnostic. ProductShape provides integrations for OpenSpec and Spec Kit while keeping the core product model independent."
+        "title": "Test results sit next to the requirement",
+        "text": "Record your test results and the Product Explorer shows which checks pass, fail, are outdated or have no result. A result says that a test ran, not that the product is right."
+      },
+      {
+        "title": "It works with your process",
+        "text": "There are integrations for OpenSpec and Spec Kit. You can also use it with neither."
       }
     ],
-    "boundaryTitle": "What ProductShape leaves to people",
-    "boundaryText": "Validation is structural. It does not judge product truth. AI can help recover or draft knowledge, but people review the meaning and approve every accepted change. Product truth remains in files under version control.",
-    "liveModel": "Explore the live self-model",
-    "modelSource": "Browse the canonical product model",
-    "brandSource": "Read ProductShape and PDaC naming rules",
-    "adoptionSource": "Read the governed adoption journey",
-    "initSource": "Read the canonical CLI initialization instructions"
+    "boundaryTitle": "What it leaves to people",
+    "boundaryText": "ProductShape checks structure and text. It does not know whether a rule is true. AI can help you draft or recover a definition, and a person decides what is accepted.",
+    "liveModel": "Explore ProductShape’s own model",
+    "modelSource": "Read the files behind it",
+    "brandSource": "What is ProductShape and what is PDaC",
+    "adoptionSource": "How a team adopts it",
+    "initSource": "What the init command does"
   },
   "workflow": {
     "eyebrow": "The workflow",
-    "title": "From product knowledge to delivery, step by step.",
-    "intro": "ProductShape gives product knowledge stable structure and links it to the documents that implement it. Your existing repository and review process stay in control.",
+    "title": "From a product rule to the code that follows it.",
+    "intro": "The same five steps work for a new product and for one that has been running for years. Your repository and your reviews stay as they are.",
     "steps": [
       {
         "title": "Start where you are",
-        "text": "Initialize a new product or add ProductShape to an existing repository. For a brownfield system, recover candidate knowledge from evidence; the tool structures the work but does not scan code and invent a model."
+        "text": "Add ProductShape to a new repository or an existing one. If the product already exists, recover what you know from documents, tests and people. The tool helps you organise it; it does not read your code and make up a model."
       },
       {
-        "title": "Write a proposed definition",
-        "text": "Describe an actor, rule, journey, requirement or term in the change's proposed state. The initial baseline follows the same governed Product Change process as later updates."
+        "title": "Propose a definition",
+        "text": "Write a rule, a requirement or a term inside a Product Change. The first definition goes through the same review as every later one."
       },
       {
-        "title": "Check structure",
-        "text": "Run validation to check schema, IDs, relationships and lifecycle rules. Structural validity is a useful signal, not proof that the definition is semantically complete."
+        "title": "Check it",
+        "text": "Validation finds missing fields, repeated IDs and links that go nowhere. It cannot tell you whether something is missing from the product."
       },
       {
         "title": "Review and accept",
-        "text": "People decide whether a change is accurate. Apply materializes it on a working branch; a reviewed merge accepts the new baseline."
+        "text": "People decide whether the change is right. You apply it on a branch, and merging the pull request accepts it."
       },
       {
-        "title": "Cite and verify",
-        "text": "Consumer documents cite accepted artifacts by stable ID and content digest. Verification makes changed or broken references visible for review."
+        "title": "Cite it, then keep an eye on it",
+        "text": "Specs, code and tests cite the rule by ID and version. When it changes, ProductShape lists the citations and the test results that are now out of date."
       }
     ],
-    "noteTitle": "Keep product and implementation changes connected, not conflated.",
-    "noteText": "A Product Change records product intent. The implementation may ship in the same or a later pull request. A merge does not claim the change was implemented, tested, or released."
+    "noteTitle": "A product change is not a release.",
+    "noteText": "Accepting a change records what the product should do. The code can change in the same pull request or in a later one, and merging the definition does not mean that anything has been built or tested."
   },
   "start": {
     "eyebrow": "Get started",
-    "title": "A small, governed first step.",
-    "intro": "The quickest useful path is one accepted artifact, one consumer citation, and one visible stale dependency after a change. The commands below use the current supported CLI version, read from the package release metadata at build time.",
-    "installTitle": "1 · Install in your repository",
-    "initCode": "npm install --save-dev --save-exact @prodshape/cli@{{version}}\nnpx --no-install prodshape init\nnpx --no-install prodshape validate\nnpx --no-install prodshape change create CHG-INITIAL",
-    "initText": "The CLI starts with a small kernel. Templates and schemas are available on demand; expand the layout only when it helps your team.",
-    "authorTitle": "2 · Propose the initial definition",
-    "authorText": "Add your first artifacts under the active CHG-INITIAL change, list them in its operations, and validate the proposal. Review its meaning with the people who know the product.",
-    "acceptTitle": "3 · Apply and accept through review",
-    "acceptText": "After a human marks the change approved, apply it on a working branch and open a pull request. The merge accepts the baseline; applying is not acceptance.",
-    "citeTitle": "4 · Cite the definition in delivery work",
-    "citeCode": "prodshape inspect ACT-USER\nprodshape cite --id ACT-USER --digest <digest>\nprodshape citations verify",
-    "citeText": "Store the citation next to the consumer text it grounds. Change the accepted artifact in a later Product Change and verification will report the recorded citation as stale.",
-    "walkthrough": "Full governed walkthrough",
-    "releaseNote": "Commands and capabilities present only on the repository's main branch may be newer than this published package."
+    "title": "One rule, one citation.",
+    "intro": "Write down one rule, cite it from a file, and see what ProductShape reports. The example is a refund window; use a rule of your own if you have one in mind.",
+    "installTitle": "1 · Install it",
+    "initCode": "npm install --save-dev --save-exact @prodshape/cli@{{version}}\nnpx --no-install prodshape init\nnpx --no-install prodshape change create CHG-INITIAL",
+    "initText": "This adds four small files to your repository and opens the first Product Change.",
+    "authorTitle": "2 · Write the rule",
+    "authorText": "Start from the template. Give the rule the ID BR-REFUND, set its status to active and write what it says. Then open change.md in the folder above and set operations.add to [BR-REFUND].",
+    "acceptTitle": "3 · Review and accept it",
+    "acceptText": "Ask whoever owns the product to read it. Once they agree, set status: approved in change.md, apply the change on a branch and open a pull request. Merging it accepts the rule.",
+    "citeTitle": "4 · Cite it from your code",
+    "citeCode": "npx --no-install prodshape cite --id BR-REFUND --to src/refunds.js\nnpx --no-install prodshape citations verify src\nnpx --no-install prodshape impact BR-REFUND --consumers",
+    "citeText": "The first command writes a small file next to the code, with the rule’s ID and its current version. When a later Product Change edits the rule, the second command reports the citation as stale.",
+    "walkthrough": "Longer walkthrough, including a second change",
+    "releaseNote": "Commands and capabilities present only on the repository's main branch may be newer than this published package.",
+    "authorCode": "npx --no-install prodshape template business-rule > \\\n  docs/product/changes/active/chg-initial/proposed/br-refund.md\nnpx --no-install prodshape change validate CHG-INITIAL",
+    "acceptCode": "npx --no-install prodshape change apply CHG-INITIAL"
   },
   "guides": {
     "eyebrow": "Adoption guides",
-    "title": "Choose the path that fits your product.",
-    "intro": "Start with a new product, recover what an existing one has taught you, or add ProductShape safely to a repository that already has its own tools and conventions.",
+    "title": "Choose the guide that fits.",
+    "intro": "Start a new product, recover the definition of one you already have, or add ProductShape to a repository with its own tools.",
     "source": "Read the source guide in the repository",
     "openSpec": "OpenSpec integration guide",
     "specKit": "Spec Kit integration guide",
@@ -169,6 +216,8 @@
     "methodology": "Methodology and normative specification",
     "spec": "Normative specification",
     "repo": "Source repository",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "engineering": "How ProductShape is built",
+    "model": "ProductShape’s own model"
   }
 }
