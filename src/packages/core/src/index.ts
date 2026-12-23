@@ -43,6 +43,10 @@ export {
   buildArtifactIndex,
   buildCitationIndex,
   computeAffectedCitations,
+  consumersOfSidecar,
+  isCitationSidecar as isSidecarPath,
+  recordInSidecar,
+  sidecarPathFor,
   discoverConsumerDocs,
   emitCitation,
   parseCitations,
@@ -304,6 +308,24 @@ export { productArtifactTypesV2 } from './artifact.js';
 export { mergeDiagnosticReports } from './diagnostics.js';
 export { scanLiveCitations } from './live-citations.js';
 export { isEntryCitation } from './citations.js';
+export {
+  citationStateLabels,
+  citationStates,
+  computeCitationCoverage,
+  defaultCitationKinds,
+  parseCitationKinds,
+  renderCitationCoverageMarkdown,
+  renderCitationCoverageText,
+  scanMentions,
+} from './citation-coverage.js';
+export type {
+  ArtifactMention,
+  CitationCoverageArtifact,
+  CitationCoverageInput,
+  CitationCoverageReport,
+  CitationCoverageState,
+  CitationStateCounts,
+} from './citation-coverage.js';
 export { verifyEvidence, loadEvidence } from './verification-evidence.js';
 export type { EvidenceEvaluation } from './verification-evidence.js';
 export { accountImpact, unresolvedImpactDiagnostics } from './impact-accounting.js';
@@ -325,3 +347,9 @@ export type {
   IdMigrationResult,
   IdRename,
 } from './id-migration.js';
+export {
+  computeConsumerImpact,
+  renderConsumerImpactText,
+  type ConsumerImpactReport,
+  type ConsumerLead,
+} from './consumer-impact.js';

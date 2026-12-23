@@ -17,6 +17,7 @@ import {
 } from '../evidence-coverage.js';
 import { entryLabel } from '../evidence-coverage-render.js';
 import type { LoadedArtifact } from '../model.js';
+import type { OverlayControl } from './overlay.js';
 
 const emptyStates = (): StateCounts => ({ passing: 0, failing: 0, outdated: 0, 'no-evidence': 0 });
 
@@ -153,17 +154,17 @@ function stackedBar(rollUp: RollUp): string {
 /** The order in which the coverage overlay picks the state an artifact's mark counts. */
 const coverageUrgency = ['failing', 'outdated', 'no-evidence', 'passing'] as const;
 
-/**
- * The coverage control of the Focus and Columns map bars, with its legend. The client script turns it
- * on and off through the address; it is emitted only on a page generated with evidence.
- */
-export function coverageControlHtml(): string {
-  const keys = coverageUrgency
-    .map((s) => `<span class="evkey ev-${s}"><i></i>${escapeHtml(entryStateLabels[s])}</span>`)
-    .join('');
-  const title =
-    'Show on each artifact how many of its verification entries are in the most urgent state its recorded test results report. Recorded test results are not proof that behaviour is implemented.';
-  return `<div class="covctl"><span class="covlegend" aria-hidden="true">${keys}</span><button type="button" class="covbtn" data-coverage-toggle aria-pressed="false" title="${escapeHtml(title)}"><span class="sw" aria-hidden="true"></span>Coverage</button></div>`;
+/** The coverage switch of the Focus and Columns map bars, with its legend; only with evidence. */
+export function coverageControl(): OverlayControl {
+  return {
+    legend: `<span class="covlegend evlegend" aria-hidden="true">${coverageUrgency
+      .map((s) => `<span class="evkey ev-${s}"><i></i>${escapeHtml(entryStateLabels[s])}</span>`)
+      .join('')}</span>`,
+    attribute: 'data-coverage-toggle',
+    label: 'Coverage',
+    title:
+      'Show on each artifact how many of its verification entries are in the most urgent state its recorded test results report. Recorded test results are not proof that behaviour is implemented.',
+  };
 }
 
 /** The Overview block: totals of entries by state, each a way into the Catalog filter. */
@@ -208,17 +209,9 @@ export const evidenceStyle = `
 .evbar i { display: block; min-width: 3px; background: var(--ev); }
 .evwarn { color: var(--ink); border-left: 3px solid var(--ev-outdated); padding-left: 0.5rem; }
 .evtotals dd a { color: inherit; text-decoration-color: var(--line-strong); }
-.covctl { margin-left: auto; display: flex; align-items: center; gap: 0.9rem; }
-.covlegend { display: none; gap: 0.75rem; font-size: 0.74rem; color: var(--muted); }
-:root[data-coverage='on'] .covlegend { display: inline-flex; }
+:root[data-coverage='on'] .evlegend { display: inline-flex; }
 .evkey, .cov { display: inline-flex; align-items: center; gap: 0.25rem; }
 .evkey i, .cov i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--ev); }
-.covbtn { display: inline-flex; align-items: center; gap: 0.45rem; font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.22rem 0.6rem 0.22rem 0.45rem; cursor: pointer; }
-.covbtn:hover { border-color: var(--line-strong); }
-.covbtn .sw { position: relative; width: 22px; height: 12px; border-radius: 6px; background: var(--line-strong); }
-.covbtn .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 2px; background: var(--bg); }
-.covbtn[aria-pressed='true'] .sw { background: var(--accent); }
-.covbtn[aria-pressed='true'] .sw::after { left: 12px; }
 .fbox > .cov { display: none; }
 :root[data-coverage='on'] .fbox > .cov { display: inline-flex; position: absolute; top: 7px; right: 8px; font: 700 10.5px/1 var(--mono); color: var(--ev); }
 :root[data-coverage='on'] .fbox > .bid { padding-right: 1.9rem; }
@@ -238,19 +231,6 @@ export const evidenceStyle = `
 .recorded ul.inctx .aid { font-family: var(--mono); font-size: 0.8rem; }
 .recorded ul.tests li { font-family: var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 .recorded ul.tests .oc { font-family: var(--sans, inherit); color: var(--ink); }
-/* Narrow screens: the switch stays at the end of the bar, the legend takes a line of its own and
-   the breadcrumb wraps instead of running under them. */
-@media (max-width: 62rem) {
-  .mapbar { flex-wrap: wrap; }
-  .mapbar .trail, .mapbar .note { flex: 1 1 0; min-width: 0; }
-  .mapbar .trail ol { flex-wrap: wrap; }
-  .covctl { display: contents; }
-  .covbtn { flex: none; margin-left: auto; }
-  .covlegend { order: 1; flex: 1 0 100%; flex-wrap: wrap; gap: 0.3rem 0.75rem; }
-}
-@media (max-width: 40rem) {
-  .covbtn { min-height: 2.5rem; }
-}
 `;
 
 /**

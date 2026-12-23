@@ -153,7 +153,7 @@ export interface CoverageInput {
   scope?: readonly string[];
   modelRevision?: string;
   /**
-   * Citations found in consumer documents (not evidence). Only used to say "cited by code" on an
+   * Citations found in consumer documents (not evidence). Only used to say so on an
    * entry that has no evidence; it never supports an entry.
    */
   codeCitations?: readonly { id: string; anchor?: string }[];
@@ -240,7 +240,7 @@ function classify(
   } else {
     state = 'no-evidence';
     reason = citedByCode
-      ? 'Cited by code, no test evidence'
+      ? 'Cited in a consumer document, no test evidence'
       : 'No recorded result cites this entry';
   }
   return { state, reason, current, byLevel, stale, results };

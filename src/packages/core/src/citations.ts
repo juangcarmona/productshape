@@ -20,7 +20,8 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import fg from 'fast-glob';
-import { parseAllDocuments } from 'yaml';
+import { isMap, isSeq, parseAllDocuments, parseDocument } from 'yaml';
+import { mapInOrder } from './map-in-order.js';
 import { productArtifactIdPattern } from './artifact.js';
 import { collectForbiddenYamlFeatures } from './yaml-strict.js';
 import type { YamlFeatureViolation } from './yaml-strict.js';
@@ -219,6 +220,70 @@ async function consumerCandidatesFor(sidecarAbsolute: string): Promise<string[]>
         !isCitationSidecar(sibling),
     )
     .map((sibling) => join(dir, sibling));
+}
+
+/** The path of the sidecar a file's citations belong in: `<stem>.citations.yml` beside it. */
+export function sidecarPathFor(file: string): string {
+  const name = basename(file);
+  const dot = name.lastIndexOf('.');
+  return join(dirname(file), `${dot > 0 ? name.slice(0, dot) : name}.citations.yml`);
+}
+
+/**
+ * The files a sidecar speaks for. `orders.citations.yml` belongs to `orders.mjs`, not to its
+ * neighbour `orders.test.mjs`, so files whose name without the last extension is the stem win.
+ */
+export async function consumersOfSidecar(sidecarAbsolute: string): Promise<string[]> {
+  const candidates = await consumerCandidatesFor(sidecarAbsolute);
+  const own = candidates.filter(
+    (file) =>
+      SIDECAR_SUFFIXES.some((suffix) => sidecarAbsolute.endsWith(suffix)) &&
+      sidecarPathFor(file).replace(/\.yml$/, '') === sidecarAbsolute.replace(/\.ya?ml$/, ''),
+  );
+  return (own.length > 0 ? own : candidates).sort(compareCodePoints);
+}
+
+/**
+ * The text of a sidecar after recording one citation: the entry with the same ID and anchor gets
+ * the digest, or a new entry is added at the end. Other entries and comments stay as they are; a
+ * legacy bare sequence is migrated to the mapping form. A sidecar that does not parse is an
+ * error, never replaced.
+ */
+export function recordInSidecar(
+  existing: string | undefined,
+  source: string,
+  citation: { id: string; digest: string; anchor?: string },
+): string {
+  const entry = emitCitation({ ...citation, form: 'sidecar-ledger' });
+  if (existing === undefined) return `${entry.trimEnd()}\n`;
+  const parsed = parseSidecarLedger(existing, source);
+  if (parsed.diagnostics.length > 0) throw new Error(parsed.diagnostics[0]!.message);
+  const document = parseDocument(existing);
+  if (isSeq(document.contents)) {
+    const items = document.contents;
+    document.contents = document.createNode({ citations: [] }) as never;
+    document.set('citations', items);
+  }
+  const entries = document.get('citations');
+  if (!isSeq(entries)) throw new Error('Sidecar has no citations sequence');
+  const same = entries.items.find(
+    (item) =>
+      isMap(item) &&
+      item.get('id') === citation.id &&
+      (item.get('anchor') ?? undefined) === citation.anchor,
+  );
+  // Already recorded: hand back the authored bytes, not a reformatted copy of them.
+  if (isMap(same) && same.get('digest') === citation.digest) return existing;
+  if (isMap(same)) same.set('digest', citation.digest);
+  else
+    entries.add(
+      document.createNode({
+        id: citation.id,
+        digest: citation.digest,
+        ...(citation.anchor !== undefined ? { anchor: citation.anchor } : {}),
+      }),
+    );
+  return document.toString({ lineWidth: 0 });
 }
 
 /**
@@ -435,16 +500,15 @@ export async function scanCitations(rootDir: string, repoRoot: string): Promise<
   const records: CitationRecord[] = [];
   const diagnostics: Diagnostic[] = [];
 
-  for (const doc of docs) {
+  const parsedDocs = await mapInOrder(docs, async (doc) => {
     if (isCitationSidecar(doc)) {
       const consumers = await consumerCandidatesFor(doc);
-      if (consumers.some((consumer) => docSet.has(consumer))) continue;
-      const parsed = await parseCitations(doc, repoRoot);
-      records.push(...parsed.records);
-      diagnostics.push(...parsed.diagnostics);
-      continue;
+      if (consumers.some((consumer) => docSet.has(consumer))) return undefined;
     }
-    const parsed = await parseCitations(doc, repoRoot);
+    return parseCitations(doc, repoRoot);
+  });
+  for (const parsed of parsedDocs) {
+    if (!parsed) continue;
     diagnostics.push(...parsed.diagnostics);
     if (!parsed.suppressed) records.push(...parsed.records);
   }

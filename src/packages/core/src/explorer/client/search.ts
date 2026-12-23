@@ -207,6 +207,7 @@ export const search = String.raw`
     }
     row('Context', 'c', distinctValues('context'), contextName);
     if (EV) row('Recorded results', 'r', EV.states(), EV.label);
+    if (CI) row('Citations', 'u', CI.states(), CI.label);
   };
 
   var focusables = function (container) {

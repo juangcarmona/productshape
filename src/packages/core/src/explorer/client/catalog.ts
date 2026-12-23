@@ -3,13 +3,14 @@ export const catalog = String.raw`
   /* ------------------------------------------------------------ master list */
 
   var filtersActive = function () {
-    return Boolean(state.cat.k || state.cat.s || state.cat.c || state.cat.f || state.cat.r);
+    return Boolean(state.cat.k || state.cat.s || state.cat.c || state.cat.f || state.cat.r || state.cat.u);
   };
   var matchesFilters = function (a) {
     if (state.cat.k && a.kind !== state.cat.k) return false;
     if (state.cat.s && a.status !== state.cat.s) return false;
     if (state.cat.c && a.context !== state.cat.c) return false;
     if (state.cat.r && !(EV && EV.has(a.id, state.cat.r))) return false;
+    if (state.cat.u && !(CI && CI.has(a.id, state.cat.u))) return false;
     if (state.cat.f) {
       var needle = state.cat.f.toLowerCase();
       if (a.id.toLowerCase().indexOf(needle) < 0 && (a.title || '').toLowerCase().indexOf(needle) < 0) return false;
@@ -149,6 +150,7 @@ export const catalog = String.raw`
     if (state.cat.c) chips.push(['c', 'Context: ' + contextName(state.cat.c)]);
     if (state.cat.f) chips.push(['f', 'Name or ID: “' + state.cat.f + '”']);
     if (state.cat.r && EV) chips.push(['r', 'Recorded results: ' + EV.label(state.cat.r) + ' entries']);
+    if (state.cat.u && CI) chips.push(['u', 'Citations: ' + CI.label(state.cat.u)]);
     host.hidden = chips.length === 0;
     for (var i = 0; i < chips.length; i += 1) {
       var chip = el('button', 'chip');

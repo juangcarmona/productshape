@@ -38,7 +38,10 @@ Brownfield: if the product has no definition yet, recover one from the existing 
 1. Identify the product artifacts the feature implements (compare intent with the model, widen with `prodshape impact <ID>`).
 2. `prodshape context BR-REFUND FR-CHECKOUT` and feed the projection into your specify run. The canonical text arrives with ready citations; keep them next to the text derived from them.
 3. Specify, plan and task natively with Spec Kit.
-4. Verify: `npx prodshape citations verify --provider speckit`.
+4. While implementing, record what each test of product behaviour checks, and which file decides a rule: `npx prodshape cite --id BR-REFUND --to tests/refunds.spec.ts` writes `tests/refunds.spec.citations.yml` beside it. It is not a code comment.
+5. Verify: `npx prodshape citations verify --provider speckit` for the Spec Kit documents, and `npx prodshape citations verify .` for those plus the sidecars.
+
+When an artifact changes later, `npx prodshape impact BR-REFUND --consumers` lists the specifications, code and tests to review. They are leads, and uncited code is not among them. See [citing from code and tests](../specification/citing-from-code.md).
 
 Verification enumerates the `spec.md`, `plan.md` and `tasks.md` of every feature directory under `specs/` and requires each to carry exactly one explicit declaration: `pdac-scope: cited` with at least one citation (bound), or `pdac-scope: none` with a non-empty reason (exempt). Citations alone never bind. Zero discovered citations over enumerated documents is a set of failures, never a pass. Spec Kit has no archive lifecycle, so the whole population is current.
 

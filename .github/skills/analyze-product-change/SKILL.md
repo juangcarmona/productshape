@@ -44,6 +44,7 @@ prodshape validate                  # Validate the baseline before drafting agai
 prodshape change validate <chg-id>  # Compile and validate the overlay
 prodshape change list               # List live changes
 prodshape impact <ID>               # Check structural reach of an affected artifact
+prodshape impact <ID> --consumers   # Also list the specifications, code and tests that cite it
 prodshape inspect <ID>              # Inspect an artifact that will be modified
 prodshape schema product-change     # The frontmatter contract for a change
 ```
@@ -56,8 +57,9 @@ prodshape schema product-change     # The frontmatter contract for a change
 4. **Create the change**: `docs/product/changes/active/<chg-id>/change.md` from `.product/templates/product-change.md`, filling every frontmatter field and every ordered body section per `references/change-template-guide.md`. The frontmatter is closed (PRODUCT002) and the body sections are ordered (PRODUCT009).
 5. **Draft the proposed artifacts**: the complete future-state artifact for every ID under `add` and `modify`, into the change's `proposed/` directory, per the guide. A modification keeps the same ID. Name each ID after the thing it identifies: `PREFIX-NAME`, uppercase words joined by hyphens (`UC-IMPACT`, `FR-CITE`, `BR-IDENTITY`). Do not add a sequence number (`-001`). Append a number only to break a tie between two IDs that would otherwise be equal, as a plain integer without padding (`FR-CHANGE-2`), and prefer a more distinguishing name to a number. IDs stay immutable once assigned. The `CHG-` identifier follows the same convention.
 6. **Validate the overlay**: run `prodshape change validate <chg-id>`. It compiles the baseline with the operations applied virtually and validates the result. Fix the diagnostics it reports.
-7. **Surface open questions**: any unresolved product decision goes in `## Open Questions`, unanswered. Write `None.` only when there genuinely are none.
-8. **Report**: summarize what the change adds, modifies and removes, what diagnostics were found and fixed, and what open questions remain for the engineer.
+7. **Name the likely delivery impact**: run `prodshape impact <ID> --consumers` on each modified or removed artifact, and give the engineer the specifications, code and tests it lists. They are leads to review, not a verdict, and uncited code is not in the list. Keep them in your report, out of the change itself.
+8. **Surface open questions**: any unresolved product decision goes in `## Open Questions`, unanswered. Write `None.` only when there genuinely are none.
+9. **Report**: summarize what the change adds, modifies and removes, what diagnostics were found and fixed, and what open questions remain for the engineer.
 
 ## Allowed modifications
 

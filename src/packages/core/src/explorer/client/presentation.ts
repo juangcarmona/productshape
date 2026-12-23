@@ -20,6 +20,7 @@ export const presentation = String.raw`
       lens.title = (state.cat.l ? 'Close panel' : 'Open panel') + ' (l)';
     }
     if (EV) EV.coverage(state.cat.o === 'c');
+    if (CI) CI.overlay(state.cat.o === 'u');
     var toggle = doc.getElementById('master-toggle');
     if (toggle) {
       var rail = state.cat.m === 'rail';
@@ -40,8 +41,11 @@ export const presentation = String.raw`
   var toggleLens = function () {
     setPresentation({ l: state.cat.l ? null : panelMode });
   };
-  var toggleCoverage = function () {
-    setPresentation({ o: state.cat.o ? null : 'c' });
+  /* At most one overlay is on: turning one on turns the other off. */
+  var toggleOverlay = function (which) {
+    return function () {
+      setPresentation({ o: state.cat.o === which ? null : which });
+    };
   };
 
   var toastTimer = null;

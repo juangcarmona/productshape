@@ -28,9 +28,10 @@ The methodology belongs to the [specification repository](https://github.com/pro
 
 - `prodshape init`: scaffold a product definition (and optional AI, OpenSpec and Spec Kit integrations) in any repository.
 - `prodshape validate`: validate the product definition deterministically: schemas, IDs, relationships and lifecycles, with stable diagnostic codes.
-- `prodshape graph` and `prodshape impact <ID>`: compile the product graph from the Markdown and answer "what is connected to this?" structurally.
+- `prodshape graph` and `prodshape impact <ID>`: compile the product graph from the Markdown and answer "what is connected to this?" structurally. `impact --consumers` adds the specifications, code and tests that cite it.
 - `prodshape change validate` and `prodshape change apply`: evolve the definition through a Product Change. It is validated as an overlay, approved by a human and applied explicitly on a working branch. A human merge accepts the resulting baseline; apply is not acceptance.
 - `prodshape cite` and `prodshape citations verify`: cite product artifacts from SDD specs and agent prompts by ID and content digest, then verify citations: `current`, `stale`, `tampered` or `unresolved`. Provider-aware verification enumerates the expected population of an OpenSpec or Spec Kit workspace, so zero discovered citations is a failure, never a vacuous pass.
+- `prodshape citations coverage` _(unreleased)_: a derived, read-only list of the product artifacts that nothing cites, to check what is left to build or to cite. See [its reference](docs/specification/citation-coverage.md).
 - `prodshape evidence coverage` _(unreleased)_: a derived, read-only report of the recorded test results per verification entry (PDaC 0.5.0 coverage view), as text, JSON, Markdown or a static HTML page. It reports recorded results, never a verdict and never proof; see [the command reference](docs/specification/evidence-coverage.md).
 - `prodshape context <ID> [<ID>...]`: render a cited context projection of the artifacts a piece of delivery work implements, ready to feed into a Spec Kit specify run or an OpenSpec proposal, so delivery starts from cited canonical text instead of paraphrase.
 

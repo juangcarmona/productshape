@@ -7,9 +7,11 @@ import {
   buildExplorerHtml,
   blockingDiagnostics,
   gitHead,
+  parseCoverageStatuses,
   stableJson,
   validateBaseline,
   writeGeneratedOutputs,
+  type CitationCoverageReport,
   type CoverageReport,
 } from '@prodshape/core';
 import {
@@ -19,6 +21,7 @@ import {
   resolveRepository,
   type CliIo,
 } from '../context.js';
+import { computeCitationCoverageFor } from './citations-coverage.js';
 import { computeCoverageFor, requireCoverageContract } from './coverage-input.js';
 
 /** The Product Explorer page, written to the generated-output area by `graph --format html`. */
@@ -35,12 +38,36 @@ export interface GraphOptions {
   evidence?: string[];
   /** Read extensions.prodshape.evidence.paths instead of naming documents. */
   evidenceFromConfig?: boolean;
+  /** Artifact statuses whose recorded results are shown; default active. */
+  evidenceStatus?: string;
+  /** Show which artifacts are cited (FR-EXPLORER-CITATIONS). */
+  citations?: boolean;
+  /** With `citations`: paths searched for artifact IDs. */
+  code?: string[];
+  tests?: string[];
 }
 
 export async function runGraph(io: CliIo, options: GraphOptions): Promise<number> {
   const repo = await resolveRepository(io);
   const evidencePaths = options.evidence ?? [];
   const withEvidence = evidencePaths.length > 0 || options.evidenceFromConfig === true;
+  const codePaths = options.code ?? [];
+  const testPaths = options.tests ?? [];
+  if (!options.citations && (codePaths.length > 0 || testPaths.length > 0))
+    throw new CliError('--code and --tests need --citations', exitCodes.invalidInvocation);
+  if (options.citations && options.format !== 'html')
+    throw new CliError(
+      '--citations applies only to --format html (the Product Explorer)',
+      exitCodes.invalidInvocation,
+    );
+  if (options.evidenceStatus !== undefined && !withEvidence)
+    throw new CliError(
+      '--evidence-status needs --evidence or --evidence-from-config',
+      exitCodes.invalidInvocation,
+    );
+  const evidenceStatuses = parseCoverageStatuses(options.evidenceStatus ?? 'active');
+  if (evidenceStatuses.error)
+    throw new CliError(evidenceStatuses.error, exitCodes.invalidInvocation);
   if (withEvidence) {
     if ((options.format ?? 'summary') !== 'html')
       throw new CliError(
@@ -84,17 +111,25 @@ export async function runGraph(io: CliIo, options: GraphOptions): Promise<number
         evidence = await computeCoverageFor(io, repo, artifacts, {
           evidence: evidencePaths,
           fromConfig: options.evidenceFromConfig === true,
-          statuses: ['active'],
+          statuses: evidenceStatuses.statuses,
           modelRevision: revision,
         });
         for (const diagnostic of evidence.diagnostics) io.err(formatDiagnosticLine(diagnostic));
         for (const warning of evidence.warnings) io.err(`Warning: ${warning}`);
       }
+      const citations: CitationCoverageReport | undefined = options.citations
+        ? await computeCitationCoverageFor(repo, artifacts, {
+            code: codePaths,
+            tests: testPaths,
+            modelRevision: revision,
+          })
+        : undefined;
       const html = buildExplorerHtml(graph, artifacts, revision, {
         productName: options.productName,
         productUrl: options.productUrl,
         productVersion: options.productVersion,
         ...(evidence ? { evidence } : {}),
+        ...(citations ? { citations } : {}),
       });
       await writeFile(join(repo.generatedDir, explorerFile), html, 'utf8');
       // Releases before the Product Explorer name wrote the same page as snapshot.html. The
@@ -102,7 +137,7 @@ export async function runGraph(io: CliIo, options: GraphOptions): Promise<number
       // beside the current one.
       await rm(join(repo.generatedDir, legacyExplorerFile), { force: true });
       io.out(
-        `Product Explorer written to ${repo.config.prodshape.generated.root}/${explorerFile}${evidence ? ` with recorded test results from ${evidence.documents.length} evidence document${evidence.documents.length === 1 ? '' : 's'}` : ''}`,
+        `Product Explorer written to ${repo.config.prodshape.generated.root}/${explorerFile}${evidence ? ` with recorded test results from ${evidence.documents.length} evidence document${evidence.documents.length === 1 ? '' : 's'}` : ''}${citations ? ' with citation coverage' : ''}`,
       );
       if (evidence?.diagnostics.length) return exitCodes.validationErrors;
       break;

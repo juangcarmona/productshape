@@ -71,7 +71,7 @@ Each entry gets one state:
 | Passing | At least one current `passed` result, and no current `failed` or `inconclusive` one. |
 | Failing | At least one current `failed` or `inconclusive` result. A current pass next to it is reported and cancels nothing. |
 | Outdated | No current result, and at least one `stale` result (its citation names an older digest of the artifact). |
-| No evidence | No supporting result. When a consumer document cites the artifact, the reason says "Cited by code, no test evidence". |
+| No evidence | No supporting result. When a consumer document cites the artifact, the reason says "Cited in a consumer document, no test evidence". |
 
 Only results whose citation is `current` count as support. Stale results are counted separately. Results whose citation is `tampered` or `unresolved` support nothing and are counted as unusable in the document summary. Verification **level** (`domain`, `manual`, `exploratory`, and so on) is reported beside each result and by level in the JSON; it is never merged into the outcome.
 
@@ -86,7 +86,7 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 
 ## In the Product Explorer
 
-`prodshape --spec-version 0.5.0 graph --format html --evidence <path>` (repeatable), or `--evidence-from-config` to read `extensions.prodshape.evidence.paths`, generates the Product Explorer with the same coverage this command computes for active artifacts. The two surfaces share one computation, so they never disagree about an entry. On that page:
+`prodshape --spec-version 0.5.0 graph --format html --evidence <path>` (repeatable), or `--evidence-from-config` to read `extensions.prodshape.evidence.paths`, generates the Product Explorer with the same coverage this command computes for active artifacts. Add `--evidence-status active,draft` for other statuses. The two surfaces share one computation, so they never disagree about an entry. On that page:
 
 - the header names the evidence run revision;
 - the Overview shows the totals of entries by state, each a link to the Catalog filter;

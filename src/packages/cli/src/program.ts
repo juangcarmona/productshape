@@ -12,6 +12,10 @@ import { runCite } from './commands/cite.js';
 import { runEvidenceVerify } from './commands/evidence.js';
 import { runEvidenceCoverage, type CoverageOptions } from './commands/evidence-coverage.js';
 import { runCitationsVerify } from './commands/citations.js';
+import {
+  runCitationsCoverage,
+  type CitationCoverageOptions,
+} from './commands/citations-coverage.js';
 import { runContext } from './commands/context.js';
 import { runDrift } from './commands/drift.js';
 import { runDoctorCommand } from './commands/doctor.js';
@@ -60,6 +64,8 @@ import { runValidate } from './commands/validate.js';
 import { CliError, exitCodes, type CliIo } from './context.js';
 
 const cliPackage = createRequire(import.meta.url)('../package.json') as { version: string };
+
+const collect = (value: string, previous: string[]) => [...previous, value];
 
 export function buildProgram(io: CliIo, capture: { code: number }): Command {
   const program = new Command('prodshape');
@@ -360,6 +366,26 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
       '--evidence-from-config',
       'with --format html: show recorded test results from extensions.prodshape.evidence.paths',
     )
+    .option(
+      '--evidence-status <statuses>',
+      'with --evidence: artifact statuses to show results for, comma-separated (default: active)',
+    )
+    .option(
+      '--citations',
+      'with --format html: show which artifacts are cited, as citations coverage reports',
+    )
+    .option(
+      '--code <path>',
+      'with --citations: also look for artifact IDs in the source files under this path (repeatable)',
+      collect,
+      [],
+    )
+    .option(
+      '--tests <path>',
+      'with --citations: also look for artifact IDs in the test files under this path (repeatable)',
+      collect,
+      [],
+    )
     .action(
       async (options: {
         format: 'summary' | 'json' | 'mermaid' | 'html';
@@ -367,6 +393,10 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
         productUrl?: string;
         evidence: string[];
         evidenceFromConfig?: boolean;
+        evidenceStatus?: string;
+        citations?: boolean;
+        code: string[];
+        tests: string[];
       }) => {
         capture.code = await runGraph(io, { ...options, productVersion: cliPackage.version });
       },
@@ -380,6 +410,11 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
     .option('--file <path>', 'compute the digest from this file')
     .option('--anchor <anchor>', 'verification scenario id within the target artifact')
     .option('--form <form>', 'citation form: payload or sidecar-ledger', 'payload')
+    .option(
+      '--to <file>',
+      'record the citation in the sidecar of this code or test file (<name>.citations.yml beside it)',
+    )
+    .option('--dry-run', 'with --to: show the sidecar without writing it')
     .action(
       async (options: {
         id: string;
@@ -387,6 +422,8 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
         file?: string;
         anchor?: string;
         form: 'payload' | 'inline' | 'marker-block' | 'sidecar-ledger';
+        to?: string;
+        dryRun?: boolean;
       }) => {
         capture.code = await runCite(io, options);
       },
@@ -437,6 +474,37 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
         capture.code = await runCitationsVerify(io, target, options);
       },
     );
+  citations
+    .command('coverage')
+    .description(
+      'Report which product artifacts are cited and which are not (derived, read-only; not a statement about implementation)',
+    )
+    .option('--format <format>', 'output format: text, json or markdown', 'text')
+    .option(
+      '--status <statuses>',
+      'artifact statuses to include, comma-separated: active, draft, deprecated, retired',
+      'active,draft',
+    )
+    .option(
+      '--kind <kinds>',
+      'artifact kinds to include, comma-separated (default: use cases, requirements, rules, constraints and structured behaviours)',
+    )
+    .option(
+      '--code <path>',
+      'also look for artifact IDs in the source files under this path (repeatable)',
+      collect,
+      [],
+    )
+    .option(
+      '--tests <path>',
+      'also look for artifact IDs in the test files under this path (repeatable)',
+      collect,
+      [],
+    )
+    .option('--root <dir>', 'product repository root (default: discovered upward from cwd)')
+    .action(async (options: CitationCoverageOptions) => {
+      capture.code = await runCitationsCoverage(io, options);
+    });
 
   program
     .command('drift')
@@ -753,10 +821,33 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
     .option('--depth <depth>', 'maximum traversal depth')
     .option('--direction <direction>', 'incoming, outgoing or both', 'both')
     .option('--format <format>', 'output format: text or json', 'text')
+    .option(
+      '--consumers',
+      'also list the specifications, code and tests that cite the artifact or what its change puts in question',
+    )
+    .option(
+      '--code <path>',
+      'with --consumers: also look for artifact IDs in the source files under this path (repeatable)',
+      collect,
+      [] as string[],
+    )
+    .option(
+      '--tests <path>',
+      'with --consumers: also look for artifact IDs in the test files under this path (repeatable)',
+      collect,
+      [] as string[],
+    )
     .action(
       async (
         id: string,
-        options: { depth?: string; direction: string; format: 'text' | 'json' },
+        options: {
+          depth?: string;
+          direction: string;
+          format: 'text' | 'json';
+          consumers?: boolean;
+          code: string[];
+          tests: string[];
+        },
       ) => {
         capture.code = await runImpact(io, id, options);
       },

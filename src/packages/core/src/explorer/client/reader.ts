@@ -199,6 +199,7 @@ export const reader = String.raw`
     if (state.cat.c) crumbs.push(state.cat.c);
     if (state.cat.f) crumbs.push('filter “' + state.cat.f + '”');
     if (state.cat.r && EV) crumbs.push(EV.label(state.cat.r) + ' entries');
+    if (state.cat.u && CI) crumbs.push(CI.label(state.cat.u));
     back.textContent = crumbs.length > 0 ? '← Results · ' + crumbs.join(' · ') : '← All artifacts';
     p.appendChild(back);
     return p;
@@ -350,6 +351,7 @@ export const reader = String.raw`
     linkIdentifiers(body);
     host.appendChild(body);
     if (EV) EV.section(host, a);
+    if (CI) CI.section(host, a);
 
     var rels = el('div', 'rels');
     rels.appendChild(el('h4', 'relhead', 'Relationships'));

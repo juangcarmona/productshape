@@ -103,11 +103,24 @@ prodshape cite --id BR-REFUND --file docs/product/model/business-rules/br-refund
 
 Never write a citation record by hand: only `prodshape cite` and `prodshape context` emit them. `prodshape context <ID> [<ID>...]` renders the canonical text with citations attached, ready to feed an OpenSpec change from cited material instead of paraphrase. The merged rules in `openspec/config.yaml` direct the agent working a change through an impact pass first: compare the item's intent with the whole definition, widen with `prodshape impact <ID>`, cite every impacted artifact. If the item contradicts or goes beyond the definition, the rules require an explicit drift marker on its own line, `<!-- pdac-drift ids="BR-REFUND" summary="PBI wants 14 days; the rule says 30" -->`, so the developer and the product owner decide together. `prodshape drift --provider openspec` lists all recorded drift; it is a report, never a gate, because a failing check would teach people not to record drift.
 
+### Tests and code
+
+Tests and source files cite too, from a file beside them and not from a comment:
+
+```bash
+prodshape cite --id BR-REFUND --to tests/refunds.spec.ts   # writes tests/refunds.spec.citations.yml
+prodshape impact BR-REFUND --consumers                     # specifications, code and tests to review
+```
+
+The merged rules ask the agent for this on every test of product behaviour and every source file where a rule is decided. Start an existing repository with its end-to-end tests: ask `/product-bind` for them. The list is a set of leads for a reviewer, and uncited code is not in it. See [citing from code and tests](../specification/citing-from-code.md).
+
 ## Step 4: verify, and gate it in CI
 
 ```bash
 prodshape citations verify --provider openspec
 ```
+
+`prodshape citations verify .` checks the sidecars beside tests and code as well; the provider form covers only the OpenSpec documents.
 
 Provider-aware verification enumerates the expected OpenSpec consumer documents (each change's `proposal.md`, `design.md`, `tasks.md` and spec deltas, plus `openspec/specs/`) and gives each current document exactly one scope state: `bound` (declares `pdac-scope: cited` and carries at least one citation), `exempt` (a human declared `pdac-scope: none` with a non-empty reason), or `unclassified`, which fails (`PRODUCT064`). Citations alone never bind, exemption is never inferred from missing citations, and because the population is enumerated, zero citations over current documents is a set of failures, never a vacuous pass. Archived changes are excluded by default; `--include-archived` checks the citations history carries, reported as warnings, since archived history cannot be fixed in place.
 

@@ -39,6 +39,8 @@ prodshape graph --format html --product-name Lyceum # name and generate a brande
 prodshape schema <kind>                     # the allowed frontmatter for a document kind
 prodshape inspect <ID>                      # metadata + relationships of one artifact
 prodshape impact <ID> --direction incoming  # structural impact analysis
+prodshape impact <ID> --consumers           # plus the specifications, code and tests to review
+prodshape cite --id <ID> --to <file>        # cite from a code or test file, in a sidecar beside it
 prodshape change validate [CHG-ID]          # validate live changes as overlays on the baseline
 prodshape change list [--all]               # live changes, or the whole change history
 prodshape change apply CHG-ID [--dry-run]   # materialize an approved change; never commits
@@ -48,6 +50,7 @@ prodshape recover next | mark | check       # bounded batches (tier-ordered), pe
 prodshape recover unmark --source <id>      # retract a wrong finding; session state is never edited by hand
 prodshape recover report                    # final recovery report; candidates stay proposed under CHG-INITIAL
 prodshape citations verify                  # check citations in consumer documents
+prodshape citations coverage                # which artifacts are cited and which are not (derived, read-only)
 prodshape --spec-version 0.5.0 evidence coverage   # recorded test results per verification entry (derived, read-only)
 prodshape --spec-version 0.5.0 evidence coverage --scope BC-SHORTENING   # the same view, limited to one bounded context
 prodshape --spec-version 0.5.0 graph --format html --evidence-from-config # the Product Explorer with recorded test results

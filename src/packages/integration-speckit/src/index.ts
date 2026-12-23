@@ -113,6 +113,23 @@ To cite: run \`npx prodshape inspect <ID>\` to read the current digest, then
 document's native comment (\`<!-- ... -->\` in Markdown) on its own line directly under the text
 it grounds. Never write a citation record by hand, and never invent artifact ids or digests.
 
+## Code and tests cite from a sidecar
+
+A code or test file cites from \`<name>.citations.yml\` beside it (\`orders.ts\` has
+\`orders.citations.yml\`). It is a separate file and not a code comment, so rules against comments
+do not apply to it. Write it with the command, which reads the digest from the model and leaves
+the source file untouched:
+
+\`npx prodshape cite --id <ID> [--anchor <scenario id>] --to <file>\`
+
+Cite from every test of product behaviour, end-to-end tests included, and from the source files
+where a business rule or requirement is decided. Cite only what the file really checks or
+decides, and leave plumbing out.
+
+These citations let \`npx prodshape impact <ID> --consumers\` list the specifications, code and
+tests to review when an artifact changes. The list is a set of leads: a listed file may need no
+change, and a file without citations is not listed.
+
 ## Before specifying a feature
 
 Start from cited product context, not from paraphrase. Run
@@ -120,7 +137,8 @@ Start from cited product context, not from paraphrase. Run
 projection carries the relevant canonical excerpts with their citation records attached. Feed it
 to the Spec Kit specify command and keep the citations in the generated spec.md. To find which
 artifacts a feature depends on, compare its intent with the whole product definition first, then
-widen the result with \`npx prodshape impact <ID>\`.
+widen the result with \`npx prodshape impact <ID>\`. When the feature changes what an artifact
+means, add \`--consumers\` and review the code and tests it lists.
 
 ## While writing spec.md, plan.md and tasks.md
 
@@ -131,6 +149,8 @@ widen the result with \`npx prodshape impact <ID>\`.
   a task that depends on a business rule's parameter cites the rule itself, not only the
   requirement derived from it.
 - A task that changes cited behaviour includes a follow-up task to refresh the affected citations.
+- A task that writes or changes a test of product behaviour, or the source file where a rule is
+  decided, includes recording the citation in that file's sidecar.
 - Every gated document (spec.md, plan.md, tasks.md) of a feature must end up bound or exempt,
   each with an explicit declaration. A declaration is only read from one of two carriers: an HTML
   comment on a line of its own, or a key in the document's YAML frontmatter. A bare
@@ -170,6 +190,10 @@ Run \`${SPECKIT_VERIFY_COMMAND}\` and fix every stale, tampered or unresolved ci
 unclassified document and every bound document without citations. Refresh a stale digest by
 re-running \`npx prodshape inspect <ID>\`; never delete a citation or declare \`pdac-scope: none\`
 to silence a diagnostic.
+
+That command covers only the Spec Kit documents. Run \`npx prodshape citations verify .\` as well to
+check the sidecars beside code and tests. For a stale sidecar, read the file against the changed
+artifact first, and run the cite command again only when they agree.
 `;
 
 /** Metadata recorded under .product/integrations/speckit.json. */

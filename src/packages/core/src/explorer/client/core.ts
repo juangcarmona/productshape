@@ -11,6 +11,8 @@ export const core = String.raw`
   var ARTIFACTS = DATA.artifacts || [];
   /* Recorded test results (FR-EXPLORER-RECORDED-RESULTS): present only on a page generated with evidence. */
   var EV = window.ProductExplorerEvidence || null;
+  /* Citation coverage (FR-EXPLORER-CITATIONS): present only on a page generated with citations. */
+  var CI = window.ProductExplorerCitations || null;
   var EDGES = DATA.edges || [];
   var LABELS = DATA.kindLabels || {};
   var TOKENS = DATA.kindTokens || {};

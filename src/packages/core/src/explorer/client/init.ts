@@ -98,7 +98,7 @@ export const init = String.raw`
   );
 
   var clearChanges = function (which) {
-    if (which === 'all') return { k: null, s: null, c: null, f: null, r: null };
+    if (which === 'all') return { k: null, s: null, c: null, f: null, r: null, u: null };
     var changes = {};
     changes[which] = null;
     return changes;
@@ -227,7 +227,9 @@ export const init = String.raw`
   var lensToggle = doc.getElementById('lens-toggle');
   if (lensToggle) lensToggle.addEventListener('click', toggleLens);
   var coverageToggles = doc.querySelectorAll('[data-coverage-toggle]');
-  for (var ct = 0; ct < coverageToggles.length; ct += 1) coverageToggles[ct].addEventListener('click', toggleCoverage);
+  for (var ct = 0; ct < coverageToggles.length; ct += 1) coverageToggles[ct].addEventListener('click', toggleOverlay('c'));
+  var citationToggles = doc.querySelectorAll('[data-citations-toggle]');
+  for (var cg = 0; cg < citationToggles.length; cg += 1) citationToggles[cg].addEventListener('click', toggleOverlay('u'));
   if (keysEl) {
     keysEl.addEventListener('click', function (ev) {
       var target = ev.target instanceof Element ? ev.target : null;
