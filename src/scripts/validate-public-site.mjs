@@ -16,7 +16,7 @@ const siteOrigin = option('--site-origin');
 if (!['public', 'engineering'].includes(profile)) throw new Error('Invalid profile.');
 if (!basePath.startsWith('/') || !basePath.endsWith('/')) throw new Error('Invalid base path.');
 if (new URL(siteOrigin).origin !== siteOrigin) throw new Error('Expected an HTTP(S) site origin.');
-const exampleExplorerFile = 'en/explore/index.html';
+const exampleExplorerFiles = ['en/explore/index.html', 'en/explore/after-change/index.html'];
 const files = new Set();
 async function inventory(path = '') {
   for (const entry of await readdir(join(directory, path), { withFileTypes: true })) {
@@ -86,15 +86,25 @@ if (profile === 'public') {
   }
   // The example Product Explorer is a standalone generated document, not a shell page: it owns
   // its interface and must load without any resource from outside the published file.
-  requireFile(exampleExplorerFile);
-  const example = await readFile(join(directory, exampleExplorerFile), 'utf8');
-  if (!/<title>[^<]*Product Explorer<\/title>/u.test(example)) {
-    throw new Error(`${exampleExplorerFile}: not a generated Product Explorer.`);
-  }
-  for (const match of example.matchAll(
-    /<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)\s*=\s*(["'])(.*?)\1/giu,
-  )) {
-    throw new Error(`${exampleExplorerFile}: loads an external resource: ${match[2]}`);
+  for (const explorerFile of exampleExplorerFiles) {
+    requireFile(explorerFile);
+    const example = await readFile(join(directory, explorerFile), 'utf8');
+    if (!/<title>[^<]*Product Explorer<\/title>/u.test(example)) {
+      throw new Error(`${explorerFile}: not a generated Product Explorer.`);
+    }
+    for (const match of example.matchAll(
+      /<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)\s*=\s*(["'])(.*?)\1/giu,
+    )) {
+      throw new Error(`${explorerFile}: loads an external resource: ${match[2]}`);
+    }
+    // Recorded results name the revision they ran on, so only a build that knows its own has them.
+    const required = ['explorer-citations'];
+    if (metadata.sourceRevision !== null) required.push('explorer-evidence');
+    for (const id of required) {
+      if (!example.includes(`<script id="${id}"`)) {
+        throw new Error(`${explorerFile}: the example Product Explorer has no ${id} data.`);
+      }
+    }
   }
   for (const file of files) {
     if (
@@ -134,7 +144,7 @@ const shellPages = [...files].filter(
     file === 'index.html' ||
     file === '404.html' ||
     (profile === 'public'
-      ? localizedRoutePattern.test(file) && file !== exampleExplorerFile
+      ? localizedRoutePattern.test(file) && !exampleExplorerFiles.includes(file)
       : file === 'en/index.html' || /^en\/engineering\/(?:[^/]+\/)?index\.html$/u.test(file)),
 );
 for (const file of shellPages) {

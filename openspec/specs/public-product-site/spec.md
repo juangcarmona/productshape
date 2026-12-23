@@ -21,7 +21,7 @@ The site MUST explain ProductShape's purpose, process and artifacts, distinguish
 
 The site MUST include Archify diagrams of process and artifact relationships. Diagrams MUST label conceptual explanations and derived facts, link source-backed facts, and convey meaning without color alone.
 
-<!-- pdac:cite id="FR-PUBLIC-SITE" digest="sha256:d12a1c76c3e9da7e9805014c6b60432a8d6fbcc33e544f2e5703bd28578cab54" -->
+<!-- pdac:cite id="FR-PUBLIC-SITE" digest="sha256:67f7a2669d2f21cb3e0dfb0c4b4e4672f2ff2849f82e44260b0ecb50014cf373" -->
 
 #### Scenario: Source-backed diagram links to its source
 
@@ -42,7 +42,7 @@ The site MUST include Archify diagrams of process and artifact relationships. Di
 
 The public site MUST serve a Product Explorer generated from the authored example model in `examples/shop/` during the public-site build. The page MUST work without network access, name the source revision it was generated from, and MUST NOT present the example as ProductShape's own model. The public build MUST NOT need ProductShape's own product model to produce it.
 
-<!-- pdac:cite id="FR-PUBLIC-SITE" digest="sha256:d12a1c76c3e9da7e9805014c6b60432a8d6fbcc33e544f2e5703bd28578cab54" -->
+<!-- pdac:cite id="FR-PUBLIC-SITE" digest="sha256:67f7a2669d2f21cb3e0dfb0c4b4e4672f2ff2849f82e44260b0ecb50014cf373" -->
 
 #### Scenario: Reader opens the example from the home page
 
@@ -53,6 +53,22 @@ The public site MUST serve a Product Explorer generated from the authored exampl
 
 - **WHEN** the public site is built from a clean checkout without a generated engineering Product Explorer
 - **THEN** the build generates the example Product Explorer from `examples/shop/` and the output names the source revision it came from
+
+#### Scenario: Example shows recorded results and citations
+
+- **WHEN** a reader opens the example Product Explorer on the public site
+- **THEN** it shows the example's recorded test results and which artifacts its code and tests cite
+
+### Requirement: Public site serves the example after a rule change
+
+The public site MUST serve a second Product Explorer of the same example after one business rule changes while its code, tests and specification do not. The page MUST be generated in the same build from the same authored model and MUST identify itself as the changed example.
+
+<!-- pdac:cite id="FR-PUBLIC-SITE" digest="sha256:67f7a2669d2f21cb3e0dfb0c4b4e4672f2ff2849f82e44260b0ecb50014cf373" -->
+
+#### Scenario: Reader sees what the change leaves out of date
+
+- **WHEN** a reader follows the link to the changed example from the public home page
+- **THEN** the page identifies itself as the changed example and marks the affected test results and citations as out of date
 
 ### Requirement: Public site links only to available engineering outputs
 

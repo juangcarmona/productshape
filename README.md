@@ -21,8 +21,8 @@ Product Definition as Code keeps the agreed product definition in versioned Mark
 
 <p align="center"><em>Three specs restate one rule; a change flags every recorded citation. Real output. The end card names the recorded CLI version. <a href="https://pdac.dev/">Watch on pdac.dev</a>.</em></p>
 
-<p align="center"><strong><a href="https://juangcarmona.github.io/productshape/en/model/">See a real product definition, live</a></strong>. This repository's own model is republished on every merge to <code>main</code>.</p>
-<p align="center"><strong><a href="https://juangcarmona.github.io/productshape/en/">Explore the public ProductShape site</a></strong> — product guide, onboarding path, arc42 engineering views and the generated self-model.</p>
+<p align="center"><strong><a href="https://juangcarmona.github.io/productshape/en/model/explorer.html">See a real product definition, live</a></strong>. This repository's own model is republished on every merge to <code>main</code>.</p>
+<p align="center"><strong><a href="https://productshape.dev/">Visit productshape.dev</a></strong>: what the tool does, how to start, and an example shop with recorded test results and citations.</p>
 
 The methodology belongs to the [specification repository](https://github.com/product-definition-as-code/spec): the normative contracts, the conformance tests and [the manifesto](https://github.com/product-definition-as-code/spec/blob/main/MANIFESTO.md), which states the founding position. ProductShape is the Product Definition as Code CLI: `prodshape` lets you author actors, journeys, use cases, business rules, domain terms, product requirements and structured behaviours in Markdown, then keeps that definition validated, evolvable and citable:
 
@@ -31,8 +31,8 @@ The methodology belongs to the [specification repository](https://github.com/pro
 - `prodshape graph` and `prodshape impact <ID>`: compile the product graph from the Markdown and answer "what is connected to this?" structurally. `impact --consumers` adds the specifications, code and tests that cite it.
 - `prodshape change validate` and `prodshape change apply`: evolve the definition through a Product Change. It is validated as an overlay, approved by a human and applied explicitly on a working branch. A human merge accepts the resulting baseline; apply is not acceptance.
 - `prodshape cite` and `prodshape citations verify`: cite product artifacts from SDD specs and agent prompts by ID and content digest, then verify citations: `current`, `stale`, `tampered` or `unresolved`. Provider-aware verification enumerates the expected population of an OpenSpec or Spec Kit workspace, so zero discovered citations is a failure, never a vacuous pass.
-- `prodshape citations coverage` _(unreleased)_: a derived, read-only list of the product artifacts that nothing cites, to check what is left to build or to cite. See [its reference](docs/specification/citation-coverage.md).
-- `prodshape evidence coverage` _(unreleased)_: a derived, read-only report of the recorded test results per verification entry (PDaC 0.5.0 coverage view), as text, JSON, Markdown or a static HTML page. It reports recorded results, never a verdict and never proof; see [the command reference](docs/specification/evidence-coverage.md).
+- `prodshape citations coverage`: a derived, read-only list of the product artifacts that nothing cites, to check what is left to build or to cite. See [its reference](docs/specification/citation-coverage.md).
+- `prodshape evidence coverage`: a derived, read-only report of the recorded test results per verification entry (PDaC 0.5.0 coverage view), as text, JSON, Markdown or a static HTML page. It reports recorded results, never a verdict and never proof; see [the command reference](docs/specification/evidence-coverage.md).
 - `prodshape context <ID> [<ID>...]`: render a cited context projection of the artifacts a piece of delivery work implements, ready to feed into a Spec Kit specify run or an OpenSpec proposal, so delivery starts from cited canonical text instead of paraphrase.
 
 Deterministic tools check structure and references, never truth; people decide what is true and what should change.

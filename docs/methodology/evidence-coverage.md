@@ -1,6 +1,6 @@
 # What the evidence coverage view is and is not
 
-> **Unreleased.** See the [command reference](../specification/evidence-coverage.md).
+> Available since `@prodshape/cli@0.28.0`. See the [command reference](../specification/evidence-coverage.md).
 
 Stakeholders often ask which parts of a product are implemented. PDaC deliberately records no authored implementation status ([RFC 0004](https://github.com/product-definition-as-code/spec/blob/main/rfcs/0004-delivery-model-reset.md)), so the model cannot answer. The evidence coverage view answers a narrower question from data the product already reads: **which verification entries have recorded test results, and what do those results say?**
 

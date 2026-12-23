@@ -5,133 +5,181 @@
     "product": "Producto",
     "workflow": "Cómo funciona",
     "start": "Empezar",
-    "engineering": "Portal de ingeniería",
     "model": "Explorar el modelo",
-    "github": "GitHub"
+    "github": "GitHub",
+    "example": "Tienda de ejemplo"
   },
   "home": {
-    "eyebrow": "Product Definition as Code · implementación de referencia",
-    "title": "Mantén las decisiones de producto cerca del trabajo que las cambia.",
-    "intro": "ProductShape ayuda a los equipos a definir el conocimiento del producto en Markdown versionado, vincular el trabajo de entrega con la definición aceptada y detectar cuándo cambia.",
-    "primaryAction": "Empezar en tu repositorio",
-    "secondaryAction": "Explorar el modelo público",
-    "proofLabel": "En uso en proyectos reales",
-    "proof": "Raccord · DomusMind · varios proyectos privados. También se ha utilizado para ingeniería inversa de documentación de producto en proyectos cuyos detalles son confidenciales.",
-    "flowTitle": "Una definición. Vínculos claros con la entrega.",
-    "flowIntro": "Un flujo pequeño y visible mantiene a las personas al mando en cada decisión.",
-    "flow": [
+    "eyebrow": "La herramienta de línea de comandos de Product Definition as Code",
+    "title": "Cambia una regla del producto y mira qué queda desactualizado.",
+    "intro": "Guarda las reglas de tu producto en Markdown, dentro de git. Cuando una cambia, ProductShape te dice qué specs, qué código y qué tests siguen citando la versión anterior.",
+    "primaryAction": "Pruébalo en tu repositorio",
+    "secondaryAction": "Abrir la tienda de ejemplo",
+    "picture": {
+      "label": "Lo que indica ProductShape cuando el plazo de devolución pasa de 30 a 14 días",
+      "rule": "Plazo de devolución",
+      "before": "30 días",
+      "after": "14 días",
+      "spec": "Spec",
+      "code": "Código",
+      "tests": "Tests",
+      "outdated": "desactualizada",
+      "testsResult": "3 pasan, 2 con la regla antigua",
+      "codeOutdated": "desactualizado"
+    },
+    "storyTitle": "Cambia la regla y todos los tests siguen pasando",
+    "storyIntro": "La tienda de ejemplo acepta devoluciones durante 30 días. El equipo decide bajarlo a 14. Nadie ha tocado todavía el código, así que no falla nada.",
+    "story": [
       {
-        "number": "01",
-        "title": "Definir",
-        "text": "Describe el conocimiento del producto en archivos Markdown del repositorio."
+        "title": "Alguien cambia la regla",
+        "text": "La regla es un archivo con un ID. Una persona revisa el cambio como un diff, junto con los dos ejemplos de la regla."
       },
       {
-        "number": "02",
-        "title": "Validar",
-        "text": "Comprueba esquemas, identificadores y relaciones con reglas deterministas."
+        "title": "ProductShape dice qué hay que revisar",
+        "text": "Una spec, un archivo de código y uno de tests citan la regla o algo que depende de ella. La lista es un punto de partida: puede que algún archivo no necesite cambios."
       },
       {
-        "number": "03",
-        "title": "Citar",
-        "text": "Vincula los documentos de entrega con los artefactos aceptados que utilizan."
-      },
-      {
-        "number": "04",
-        "title": "Cambiar",
-        "text": "Propón una actualización, revísala y detecta las citas obsoletas cuando cambie."
+        "title": "Dos tests que pasan comprueban la regla antigua",
+        "text": "Los 10 tests de la tienda pasan, pero dos lo hicieron con el texto anterior, así que sus resultados aparecen como desactualizados. El código sigue permitiendo 30 días, y ahora alguien lo sabe."
       }
     ],
-    "principleTitle": "Las herramientas comprueban la estructura. Las personas deciden el significado.",
-    "principleText": "ProductShape puede detectar referencias rotas y definiciones modificadas. No puede decidir si una idea es cierta, si un cambio es adecuado o si la implementación ha terminado.",
-    "explorerTitle": "Explora el modelo de ProductShape, no una demostración comercial.",
-    "explorerText": "Este repositorio se define con el mismo modelo de producto que propone a los equipos. Explora artefactos y relaciones reales en un Product Explorer generado y de solo lectura.",
-    "exampleText": "¿Prefieres un modelo más pequeño? Esta tienda de ejemplo se genera desde su propio Markdown en cada publicación.",
-    "exampleAction": "Explorar un producto de ejemplo (en inglés)",
-    "architectureTitle": "Diseñado para seguir siendo comprensible.",
-    "architectureText": "Consulta las doce vistas arc42 de la implementación, desde los límites entre paquetes hasta la publicación y la evidencia de calidad.",
-    "closingTitle": "Empieza con una decisión de producto.",
-    "closingText": "No hace falta modelar todo para empezar. Elige el conocimiento del que depende tu próximo cambio."
+    "storyAction": "Abrir la tienda con el cambio (en inglés)",
+    "explorerTitle": "Míralo en el mapa",
+    "explorerText": "El Product Explorer es un único archivo HTML creado a partir de tu Markdown. Es de solo lectura y funciona sin conexión.",
+    "views": {
+      "label": "Elige qué enseña el mapa",
+      "results": "Resultados de tests",
+      "citations": "Citas"
+    },
+    "resultsText": "En la tienda original, 10 de 16 comprobaciones tienen un test que pasa. Las otras seis no tienen ninguno, y el mapa las marca. Esta imagen es de la tienda después de cambiar la regla.",
+    "citationsText": "En la tienda original, el código o los tests citan 11 de 31 artefactos. Los otros 20 son un buen sitio por donde empezar a mirar. Esta imagen es de la tienda después de cambiar la regla.",
+    "resultsAlt": "Mapa del Product Explorer alrededor de la regla de devoluciones. Sus dos ejemplos aparecen como desactualizados; el requisito de devolución, como superado.",
+    "citationsAlt": "El mismo mapa con las citas. La regla y sus dos ejemplos tienen citas desactualizadas; nadie cita dos de los casos de uso.",
+    "exampleAction": "Explorar la tienda de ejemplo (en inglés)",
+    "questionsTitle": "Preguntas que responde",
+    "questions": [
+      {
+        "question": "¿Está bien formada la definición?",
+        "command": "prodshape validate"
+      },
+      {
+        "question": "¿A qué afecta esta regla?",
+        "command": "prodshape impact BR-REFUND-001 --consumers"
+      },
+      {
+        "question": "¿Qué citas están desactualizadas?",
+        "command": "prodshape citations verify"
+      },
+      {
+        "question": "¿Qué no cita nadie todavía?",
+        "command": "prodshape citations coverage"
+      },
+      {
+        "question": "¿Qué comprobaciones tienen un test?",
+        "command": "prodshape --spec-version 0.5.0 evidence coverage"
+      },
+      {
+        "question": "¿Puedo verlo todo junto?",
+        "command": "prodshape graph --format html"
+      }
+    ],
+    "limitsTitle": "Lo que no puede decirte",
+    "limits": [
+      "Si un test que pasa comprueba lo que debería.",
+      "Si algo está hecho. Puede haber código sin que nadie haya escrito la cita.",
+      "Si la regla es buena. Una definición puede pasar todas las comprobaciones y describir el producto equivocado."
+    ],
+    "closingTitle": "Empieza por una regla",
+    "closingText": "Elige una que tu equipo repita a menudo. Escríbela una vez, cítala desde un archivo y mira si os ayuda.",
+    "selfText": "ProductShape está definido con ProductShape. Su modelo se publica en cada merge.",
+    "selfAction": "Abrir el modelo de ProductShape (en inglés)"
   },
   "product": {
     "eyebrow": "El producto",
-    "title": "Una definición de producto que puedes revisar como código.",
-    "intro": "ProductShape es una implementación de referencia por línea de comandos para Product Definition as Code. Mantén el conocimiento aceptado en tu repositorio y conecta el trabajo que lo implementa mediante citas estables.",
+    "title": "Una definición de producto que se revisa como el código.",
+    "intro": "ProductShape es una herramienta de línea de comandos. Guarda en archivos Markdown lo que habéis acordado sobre el producto, comprueba que encaja y te dice qué trabajo cita una regla que ha cambiado.",
     "sections": [
       {
-        "title": "Una fuente compartida para las decisiones de producto",
-        "text": "Modela actores, recorridos, casos de uso, reglas, términos y requisitos como artefactos Markdown. Los identificadores estables mantienen las referencias aunque cambien las rutas."
+        "title": "Cada decisión, en un solo sitio",
+        "text": "Actores, recorridos, casos de uso, reglas, términos y requisitos son archivos Markdown, cada uno con su ID. El ID se mantiene aunque muevas el archivo."
       },
       {
-        "title": "Cada cambio tiene un recorrido visible",
-        "text": "Los Product Changes proponen una definición futura. Valídala, revísala con las personas responsables, aplícala en una rama y acepta la nueva versión mediante una integración revisada."
+        "title": "Los cambios se proponen antes",
+        "text": "Un Product Change dice qué debería ser distinto y por qué. El equipo lo revisa y, al hacer merge de la pull request, queda aceptado."
       },
       {
-        "title": "La deriva queda a la vista",
-        "text": "Las citas vinculan documentos consumidores con el contenido de los artefactos. Si un artefacto cambia, la verificación informa de referencias vigentes, obsoletas, manipuladas o sin resolver."
+        "title": "Ves hasta dónde llega un cambio",
+        "text": "Las specs, el código y los tests citan una regla con su ID y la versión en la que se basaron. Si la regla cambia, ProductShape lista los que citan el texto anterior."
       },
       {
-        "title": "Convive con tu método de entrega",
-        "text": "Product Definition as Code no depende de un proceso SDD concreto. ProductShape ofrece integraciones para OpenSpec y Spec Kit sin acoplar el modelo central."
+        "title": "Los resultados de los tests, junto al requisito",
+        "text": "Registra los resultados y el Product Explorer enseña qué comprobaciones pasan, fallan, están desactualizadas o no tienen resultado. Un resultado dice que se ejecutó un test, no que el producto esté bien."
+      },
+      {
+        "title": "Se adapta a tu forma de trabajar",
+        "text": "Hay integraciones para OpenSpec y Spec Kit. También puedes usarlo sin ninguna de las dos."
       }
     ],
-    "boundaryTitle": "Lo que ProductShape deja en manos de las personas",
-    "boundaryText": "La validación es estructural; no juzga si el contenido del producto es verdadero. La IA puede ayudar a recuperar o redactar conocimiento, pero las personas revisan el significado y aprueban cada cambio. La verdad del producto permanece en archivos bajo control de versiones.",
-    "liveModel": "Explorar el modelo del producto",
-    "modelSource": "Consultar el modelo canónico del producto",
-    "brandSource": "Leer las reglas de marca de ProductShape y PDaC",
-    "adoptionSource": "Leer el recorrido de adopción gobernado",
-    "initSource": "Leer las instrucciones canónicas de inicialización de la CLI"
+    "boundaryTitle": "Lo que queda en manos de las personas",
+    "boundaryText": "ProductShape comprueba la estructura y el texto. No sabe si una regla es cierta. La IA puede ayudarte a redactar o recuperar una definición, y una persona decide qué se acepta.",
+    "liveModel": "Explorar el modelo de ProductShape (en inglés)",
+    "modelSource": "Leer los archivos de ese modelo (en inglés)",
+    "brandSource": "Qué es ProductShape y qué es PDaC (en inglés)",
+    "adoptionSource": "Cómo lo adopta un equipo (en inglés)",
+    "initSource": "Qué hace el comando init (en inglés)"
   },
   "workflow": {
     "eyebrow": "El flujo de trabajo",
-    "title": "Del conocimiento del producto a la entrega, paso a paso.",
-    "intro": "ProductShape da estructura estable al conocimiento del producto y lo vincula con los documentos que lo implementan. Tu repositorio y tu proceso de revisión siguen al mando.",
+    "title": "De una regla del producto al código que la cumple.",
+    "intro": "Los mismos cinco pasos sirven para un producto nuevo y para uno que lleva años en marcha. Tu repositorio y tus revisiones siguen como están.",
     "steps": [
       {
         "title": "Empieza donde estás",
-        "text": "Inicializa un producto nuevo o añade ProductShape a un repositorio existente. En sistemas existentes, recupera conocimiento candidato a partir de evidencias; la herramienta estructura el trabajo, no analiza el código para inventar un modelo."
+        "text": "Añade ProductShape a un repositorio nuevo o a uno que ya tengas. Si el producto ya existe, recupera lo que sabéis a partir de documentos, tests y personas. La herramienta te ayuda a ordenarlo; no lee tu código para inventarse un modelo."
       },
       {
         "title": "Propón una definición",
-        "text": "Describe un actor, regla, recorrido, requisito o término en el estado propuesto de un Product Change. La definición inicial sigue el mismo proceso gobernado que las actualizaciones posteriores."
+        "text": "Escribe una regla, un requisito o un término dentro de un Product Change. La primera definición pasa la misma revisión que todas las siguientes."
       },
       {
-        "title": "Comprueba la estructura",
-        "text": "Valida esquemas, identificadores, relaciones y reglas del ciclo de vida. La validez estructural es una señal útil, no prueba que la definición sea semánticamente completa."
+        "title": "Compruébala",
+        "text": "La validación encuentra campos que faltan, ID repetidos y enlaces que no llevan a ninguna parte. No puede decirte si al producto le falta algo."
       },
       {
         "title": "Revisa y acepta",
-        "text": "Las personas deciden si el cambio es correcto. La aplicación materializa la propuesta en una rama; la integración revisada acepta la nueva versión."
+        "text": "Las personas deciden si el cambio es correcto. Lo aplicas en una rama y, al hacer merge de la pull request, queda aceptado."
       },
       {
-        "title": "Cita y verifica",
-        "text": "Los documentos consumidores citan artefactos aceptados mediante su identificador y huella de contenido. La verificación hace visibles para su revisión las referencias modificadas o rotas."
+        "title": "Cítala y no la pierdas de vista",
+        "text": "Las specs, el código y los tests citan la regla con su ID y su versión. Cuando cambia, ProductShape lista las citas y los resultados de tests que se han quedado desactualizados."
       }
     ],
-    "noteTitle": "Conecta los cambios de producto e implementación sin confundirlos.",
-    "noteText": "Un Product Change registra la intención del producto. La implementación puede publicarse en la misma solicitud de cambios o en otra posterior. La integración no afirma que el cambio se haya implementado, probado o publicado."
+    "noteTitle": "Cambiar la definición no es publicar una versión.",
+    "noteText": "Aceptar un cambio deja escrito qué debe hacer el producto. El código puede cambiar en la misma pull request o en otra posterior, y el merge de la definición no significa que algo esté hecho o probado."
   },
   "start": {
     "eyebrow": "Empezar",
-    "title": "Un primer paso pequeño y gobernado.",
-    "intro": "El recorrido útil más corto contiene un artefacto aceptado, una cita desde un documento consumidor y una dependencia obsoleta visible tras un cambio. Los comandos usan la versión publicada compatible actual, leída de los metadatos del paquete al generar el sitio.",
-    "installTitle": "1 · Instala en tu repositorio",
-    "initCode": "npm install --save-dev --save-exact @prodshape/cli@{{version}}\nnpx --no-install prodshape init\nnpx --no-install prodshape validate\nnpx --no-install prodshape change create CHG-INITIAL",
-    "initText": "La CLI comienza con un núcleo pequeño. Las plantillas y los esquemas están disponibles cuando los necesites; amplía la estructura solo si ayuda a tu equipo.",
-    "authorTitle": "2 · Propón la definición inicial",
-    "authorText": "Añade los primeros artefactos al cambio CHG-INITIAL activo, decláralos en sus operaciones y valida la propuesta. Revísala con las personas que conocen el producto.",
-    "acceptTitle": "3 · Aplica y acepta mediante revisión",
-    "acceptText": "Cuando una persona haya aprobado el cambio, aplícalo en una rama y abre una solicitud de cambios. La integración acepta la definición; aplicarla no equivale a aceptarla.",
-    "citeTitle": "4 · Cita la definición en el trabajo de entrega",
-    "citeCode": "prodshape inspect ACT-USER\nprodshape cite --id ACT-USER --digest <digest>\nprodshape citations verify",
-    "citeText": "Guarda la cita junto al texto consumidor que respalda. Si cambias el artefacto aceptado en otro Product Change, la verificación informará de que la cita está obsoleta.",
-    "walkthrough": "Recorrido gobernado completo",
-    "releaseNote": "Las funciones que solo existen en la rama main del repositorio pueden ser más recientes que este paquete publicado."
+    "title": "Una regla y una cita.",
+    "intro": "Escribe una regla, cítala desde un archivo y mira qué dice ProductShape. El ejemplo es un plazo de devolución; si tienes otra regla en mente, usa la tuya.",
+    "installTitle": "1 · Instálalo",
+    "initCode": "npm install --save-dev --save-exact @prodshape/cli@{{version}}\nnpx --no-install prodshape init\nnpx --no-install prodshape change create CHG-INITIAL",
+    "initText": "Añade cuatro archivos pequeños a tu repositorio y abre el primer Product Change.",
+    "authorTitle": "2 · Escribe la regla",
+    "authorText": "Parte de la plantilla. Ponle a la regla el ID BR-REFUND, cambia su estado a active y escribe lo que dice. Después abre change.md, en la carpeta de arriba, y deja operations.add como [BR-REFUND].",
+    "acceptTitle": "3 · Revísala y acéptala",
+    "acceptText": "Pide a quien decide sobre el producto que la lea. Cuando esté de acuerdo, pon status: approved en change.md, aplica el cambio en una rama y abre una pull request. Con el merge, la regla queda aceptada.",
+    "citeTitle": "4 · Cítala desde tu código",
+    "citeCode": "npx --no-install prodshape cite --id BR-REFUND --to src/refunds.js\nnpx --no-install prodshape citations verify src\nnpx --no-install prodshape impact BR-REFUND --consumers",
+    "citeText": "El primer comando escribe un archivo pequeño junto al código, con el ID de la regla y su versión actual. Cuando otro Product Change modifique la regla, el segundo comando dirá que la cita está desactualizada (stale).",
+    "walkthrough": "Recorrido más largo, con un segundo cambio (en inglés)",
+    "releaseNote": "Lo que solo está en la rama main del repositorio puede ser más reciente que este paquete publicado.",
+    "authorCode": "npx --no-install prodshape template business-rule > \\\n  docs/product/changes/active/chg-initial/proposed/br-refund.md\nnpx --no-install prodshape change validate CHG-INITIAL",
+    "acceptCode": "npx --no-install prodshape change apply CHG-INITIAL"
   },
   "guides": {
     "eyebrow": "Guías de adopción",
-    "title": "Elige el recorrido que encaja con tu producto.",
-    "intro": "Empieza un producto nuevo, recupera lo que has aprendido de uno existente o añade ProductShape con cuidado a un repositorio que ya tiene sus herramientas y convenciones.",
+    "title": "Elige la guía que te encaja.",
+    "intro": "Empieza un producto nuevo, recupera la definición de uno que ya tienes o añade ProductShape a un repositorio con sus propias herramientas.",
     "source": "Leer la guía fuente en el repositorio",
     "openSpec": "Guía de integración con OpenSpec",
     "specKit": "Guía de integración con Spec Kit",
@@ -169,6 +217,8 @@
     "methodology": "Metodología y especificación normativa",
     "spec": "Especificación normativa",
     "repo": "Repositorio del código",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "engineering": "Cómo está hecho ProductShape (en inglés)",
+    "model": "El modelo de ProductShape (en inglés)"
   }
 }
