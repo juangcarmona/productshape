@@ -151,7 +151,7 @@ function stackedBar(rollUp: RollUp): string {
   return `<span class="evbar" aria-hidden="true">${parts.join('')}</span>`;
 }
 
-/** The order in which the coverage overlay picks the state an artifact's mark counts. */
+/** The order of the states in the bar, the legend and the summary line: the most urgent first. */
 const coverageUrgency = ['failing', 'outdated', 'no-evidence', 'passing'] as const;
 
 /** The coverage switch of the Focus and Columns map bars, with its legend; only with evidence. */
@@ -163,8 +163,20 @@ export function coverageControl(): OverlayControl {
     attribute: 'data-coverage-toggle',
     label: 'Coverage',
     title:
-      'Show on each artifact how many of its verification entries are in the most urgent state its recorded test results report. Recorded test results are not proof that behaviour is implemented.',
+      'Show on each artifact how its verification entries divide between the states its recorded test results report. Recorded test results are not proof that behaviour is implemented.',
   };
+}
+
+/** The entry counts of the Overview summary line. */
+export function evidenceSummaryHtml(report: CoverageReport): string {
+  const total = totals(report);
+  const counts = coverageUrgency
+    .filter((state) => total.states[state] > 0)
+    .map(
+      (state) =>
+        `<a href="#/artifacts?r=${state}" class="evkey ev-${state}"><i aria-hidden="true"></i><b>${total.states[state]}</b> ${escapeHtml(entryStateLabels[state].toLowerCase())}</a>`,
+    );
+  return `<span class="sumgroup"><a class="sumname" href="#h-recorded" title="${escapeHtml(report.statement)}">Test results</a>${counts.join('')}</span>`;
 }
 
 /** The Overview block: totals of entries by state, each a way into the Catalog filter. */
@@ -210,11 +222,12 @@ export const evidenceStyle = `
 .evwarn { color: var(--ink); border-left: 3px solid var(--ev-outdated); padding-left: 0.5rem; }
 .evtotals dd a { color: inherit; text-decoration-color: var(--line-strong); }
 :root[data-coverage='on'] .evlegend { display: inline-flex; }
-.evkey, .cov { display: inline-flex; align-items: center; gap: 0.25rem; }
-.evkey i, .cov i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--ev); }
+.evkey { display: inline-flex; align-items: center; gap: 0.25rem; }
+.evkey i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--ev); }
 .fbox > .cov { display: none; }
-:root[data-coverage='on'] .fbox > .cov { display: inline-flex; position: absolute; top: 7px; right: 8px; font: 700 10.5px/1 var(--mono); color: var(--ev); }
-:root[data-coverage='on'] .fbox > .bid { padding-right: 1.9rem; }
+/* Always as wide as the box: a bar with an empty end would read as progress. */
+:root[data-coverage='on'] .fbox > .cov { display: flex; gap: 1px; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; }
+.cov i { display: block; min-width: 4px; background: var(--ev); }
 .recorded { margin-top: 1.8rem; border-top: 1px solid var(--line-strong); padding-top: 0.5rem; }
 .recorded h4 { margin: 0 0 0.2rem; font-size: 0.85rem; }
 .recorded .note { margin: 0.2rem 0 0.5rem; }
@@ -297,8 +310,9 @@ export const evidenceScript = String.raw`
     return ul;
   };
 
-  /* The coverage overlay (FR-EXPLORER-RECORDED-RESULTS): one mark per artifact on the Focus and
-     Columns views, counting its entries in the most urgent state present. A count, never a state. */
+  /* The coverage overlay (FR-EXPLORER-RECORDED-RESULTS): one bar per artifact on the Focus and
+     Columns views, divided by the states of its entries, the most urgent first. Counts, never a
+     state, a score or a percentage. */
   var URGENCY = ['failing', 'outdated', 'no-evidence', 'passing'];
   var coverageOn = false;
   var marked = [];
@@ -322,12 +336,14 @@ export const evidenceScript = String.raw`
       if (!box.classList.contains('fbox')) return;
       var c = countsFor(id);
       if (!c) return;
-      var worst = null;
-      for (var i = 0; i < URGENCY.length && !worst; i += 1) if (c.states[URGENCY[i]] > 0) worst = URGENCY[i];
-      var mark = mk('span', 'cov ev-' + worst);
+      var mark = mk('span', 'cov');
       mark.setAttribute('aria-hidden', 'true');
-      mark.appendChild(mk('i'));
-      if (c.states[worst] > 1) mark.appendChild(document.createTextNode(String(c.states[worst])));
+      for (var i = 0; i < URGENCY.length; i += 1) {
+        if (!c.states[URGENCY[i]]) continue;
+        var part = mk('i', 'ev-' + URGENCY[i]);
+        part.style.flexGrow = String(c.states[URGENCY[i]]);
+        mark.appendChild(part);
+      }
       mark.title = 'Coverage: ' + phrase(c);
       box.appendChild(mark);
       var said = mk('span', 'sr-only cov-said', mark.title);

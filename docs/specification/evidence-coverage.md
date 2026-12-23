@@ -70,7 +70,7 @@ Each entry gets one state:
 | --- | --- |
 | Passing | At least one current `passed` result, and no current `failed` or `inconclusive` one. |
 | Failing | At least one current `failed` or `inconclusive` result. A current pass next to it is reported and cancels nothing. |
-| Outdated | No current result, and at least one `stale` result (its citation names an older digest of the artifact). |
+| Stale | No current result, and at least one `stale` result (its citation names an older digest of the artifact). |
 | No evidence | No supporting result. When a consumer document cites the artifact, the reason says "Cited in a consumer document, no test evidence". |
 
 Only results whose citation is `current` count as support. Stale results are counted separately. Results whose citation is `tampered` or `unresolved` support nothing and are counted as unusable in the document summary. Verification **level** (`domain`, `manual`, `exploratory`, and so on) is reported beside each result and by level in the JSON; it is never merged into the outcome.
@@ -80,7 +80,7 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 ## Output
 
 - `text`: header, notices and warnings, then each status group with its Use Case roll-ups, requirements and entries with their reasons.
-- `markdown`: a compact table per status group, one square per entry (🟩 passing, 🟥 failing, 🟨 outdated, ⬜ no evidence) and the counts in text, then the failing and outdated entries. Use it for a GitHub job summary or a PR comment, which cannot embed the page.
+- `markdown`: a compact table per status group, one square per entry (🟩 passing, 🟥 failing, 🟨 stale, ⬜ no evidence) and the counts in text, then the failing and stale entries. Use it for a GitHub job summary or a PR comment, which cannot embed the page.
 - `json`: deterministic. Top-level keys are `schema` (`prodshape/evidence-coverage/v1alpha1`), `contract` (`{ specification, serialization }`, the pair applied), `statement`, `statuses`, `modelRevision`, `documents`, `notices`, `warnings`, `entries`, `requirementLevelResults`, `requirements`, `useCases`, `summary` and `diagnostics`. Entries are ordered by artifact ID in Unicode code-point order, then by position. Identical repository content, configuration and evidence documents give byte-identical output.
 - `html`: one self-contained page with the data embedded as JSON, a legend, filter buttons (all, needs attention, all entries passing, some without evidence), stacked bars per requirement and Use Case, and Explorer links. It reuses the Product Explorer's design tokens and kind icons, follows the system light or dark appearance and is laid out for a phone. It is a separate page; the Product Explorer can show the same data, as the next section describes.
 
@@ -93,7 +93,8 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 - the Reader of a Functional Requirement, Quality Requirement or Structured Behaviour lists each entry with its state, reason and tests;
 - the Reader of a Use Case or bounded context shows counts and a stacked bar, never a state of its own. A bounded context also lists the requirements and behaviours it selects (the same selection as `--scope`), each with its counts;
 - the Catalog offers a "Recorded results" filter by entry state (`r=` in the address), which combines with the other filters;
-- the Focus and Columns maps offer a **Coverage** switch in their bar, off by default (`o=c` in the address). Turned on, each artifact with entries in scope carries one mark: the number of its entries in the most urgent state present (Failing, then Outdated, No evidence, Passing), in that state's colour; pointing at it lists every state's count. A Use Case or bounded context counts the entries of its scope, never a state of its own. Every state uses the same solid square, a legend names them, and nothing on the map moves.
+- the Focus and Columns maps offer a **Coverage** switch in their bar, off by default (`o=c` in the address). Turned on, each artifact with entries in scope carries one bar across the foot of its box, divided between the states of its entries in proportion to their number (Failing, Stale, No evidence, Passing). The bar is always as wide as the box: it is not a progress bar and has no percentage. Pointing at it lists every state's count. The legend has a line of its own under the switches. The Overview map has no marks;
+- the Overview opens with one line above its map: the count of entries in each state present, each a link to the Catalog filter. With `--citations` the same line counts the covered artifacts by citation state.
 
 Without an evidence option the page carries no evidence data and no Coverage switch. The Overview map never changes. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` and `CHG-EXPLORER-COVERAGE-MAPS` (phases 1 and 2 of issue #344).
 

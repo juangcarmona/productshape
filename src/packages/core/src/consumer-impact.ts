@@ -122,7 +122,7 @@ export function renderConsumerImpactText(report: ConsumerImpactReport): string[]
     for (const { file, because } of files) {
       const why = because.map(
         ({ id, relation, reference }) =>
-          `${reference === 'mention' ? 'mentions' : 'cites'} ${id}${relation === 'questioned' ? ' (put in question)' : ''}${reference === 'stale' ? ' (out of date)' : ''}`,
+          `${reference === 'mention' ? 'mentions' : 'cites'} ${id}${relation === 'questioned' ? ' (put in question)' : ''}${reference === 'stale' ? ' (stale)' : ''}`,
       );
       lines.push(`      ${file}  ${why.join(', ')}`);
     }

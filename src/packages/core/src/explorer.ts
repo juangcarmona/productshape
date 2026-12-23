@@ -17,15 +17,17 @@ import type { CoverageReport } from './evidence-coverage.js';
 import {
   citationsControl,
   citationsOverviewHtml,
+  citationsSummaryHtml,
   citationsScript,
   citationsStyle,
   explorerCitationsJson,
 } from './explorer/citations.js';
-import { overlayControlsHtml, overlayStyle } from './explorer/overlay.js';
+import { overlayControlsHtml, overlayStyle, summaryLineHtml } from './explorer/overlay.js';
 import {
   coverageControl,
   evidenceHeaderMark,
   evidenceOverviewHtml,
+  evidenceSummaryHtml,
   evidenceScript,
   evidenceStyle,
   explorerEvidenceJson,
@@ -176,6 +178,10 @@ export function buildExplorerHtml(
     // data (every artifact as a chip, no authored content), then the aggregate below it.
     '<section id="view-overview" aria-labelledby="h-overview">',
     '<h2 class="view" id="h-overview">Overview</h2>',
+    summaryLineHtml([
+      ...(evidence ? [evidenceSummaryHtml(evidence)] : []),
+      ...(citations ? [citationsSummaryHtml(citations)] : []),
+    ]),
     mapBox(
       'overview',
       'Overview map: every artifact, by kind',

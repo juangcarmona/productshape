@@ -230,6 +230,28 @@ export const init = String.raw`
   for (var ct = 0; ct < coverageToggles.length; ct += 1) coverageToggles[ct].addEventListener('click', toggleOverlay('c'));
   var citationToggles = doc.querySelectorAll('[data-citations-toggle]');
   for (var cg = 0; cg < citationToggles.length; cg += 1) citationToggles[cg].addEventListener('click', toggleOverlay('u'));
+  /* The header mark and the summary line lead to a section of the Overview. An address names a view
+     or an artifact, so the section is reached by opening the Overview and scrolling to it. */
+  var sectionLinks = doc.querySelectorAll('a[href="#h-recorded"], a[href="#h-citations"]');
+  for (var sl = 0; sl < sectionLinks.length; sl += 1) {
+    sectionLinks[sl].addEventListener('click', function (ev) {
+      var heading = doc.getElementById(ev.currentTarget.getAttribute('href').slice(1));
+      if (!heading) return;
+      ev.preventDefault();
+      var reach = function () {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+        if (heading.scrollIntoView) heading.scrollIntoView({ block: 'start' });
+      };
+      if (state.view === 'overview') {
+        reach();
+        return;
+      }
+      /* The Overview is drawn when the address changes; this listener runs after the one that does it. */
+      window.addEventListener('hashchange', reach, { once: true });
+      go({ view: 'overview', id: null, cat: emptyCat() });
+    });
+  }
   if (keysEl) {
     keysEl.addEventListener('click', function (ev) {
       var target = ev.target instanceof Element ? ev.target : null;

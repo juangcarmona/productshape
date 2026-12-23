@@ -6,23 +6,23 @@ export const impactOutput = `$ prodshape impact BR-REFUND-001 --consumers
 files to review (3):
   specifications and documents (1):
     openspec/specs/refunds/spec.md
-      cites BR-REFUND-001 (out of date)
+      cites BR-REFUND-001 (stale)
   code (1):
     src/refunds.mjs
-      cites BR-REFUND-001 (out of date)
+      cites BR-REFUND-001 (stale)
   tests (1):
     tests/refunds.test.mjs
       cites FR-REFUND-REQUEST (put in question)
-      cites SB-REFUND-001 (put in question) (out of date)
-      cites SB-REFUND-002 (put in question) (out of date)`;
+      cites SB-REFUND-001 (put in question) (stale)
+      cites SB-REFUND-002 (put in question) (stale)`;
 
 export const evidenceOutput = `$ prodshape --spec-version 0.5.0 evidence coverage
 …
 SB-REFUND-001  Refund on the last day
-  behaviour  Outdated
+  behaviour  Stale
     No current result; 1 stale result (passed) recorded
     against an earlier version of the cited artifact
 SB-REFUND-002  Refund one day late
-  behaviour  Outdated
+  behaviour  Stale
     No current result; 1 stale result (passed) recorded
     against an earlier version of the cited artifact`;

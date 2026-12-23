@@ -18,7 +18,7 @@ verification:
   - id: S5
     scenario: A current passed and a current failed result on one entry are both reported and the entry is Failing
   - id: S6
-    scenario: A stale passed result is counted as stale, never as current, and the entry is Outdated
+    scenario: A stale passed result is counted as stale, never as current, and the entry is Stale
   - id: S7
     scenario: Identical model, configuration and evidence produce byte-identical JSON
   - id: S8
@@ -33,7 +33,7 @@ verification:
 
 The product MUST provide a read-only command, `prodshape evidence coverage`, that implements the Coverage views section of the PDaC 0.5.0 Verification Evidence chapter. It MUST accept evidence documents only when they are passed explicitly or configured under its own `extensions.prodshape` namespace, MUST NOT scan arbitrary JSON as evidence, and MUST refuse specification versions below 0.5.0.
 
-Each verification entry of a Functional Requirement or Quality Requirement, and the implicit entry of each Structured Behaviour, MUST receive exactly one state. Passing means at least one current passed result and no current failed or inconclusive result. Failing means at least one current failed or inconclusive result, and current passed results are still reported beside it. Outdated means no current result and at least one stale result. Otherwise the state is No evidence. Only results whose citation is current support an entry as current; stale results are counted separately. Verification level MUST stay visible and MUST NOT be merged into outcome.
+Each verification entry of a Functional Requirement or Quality Requirement, and the implicit entry of each Structured Behaviour, MUST receive exactly one state. Passing means at least one current passed result and no current failed or inconclusive result. Failing means at least one current failed or inconclusive result, and current passed results are still reported beside it. Stale means no current result and at least one stale result. Otherwise the state is No evidence. Only results whose citation is current support an entry as current; stale results are counted separately. Verification level MUST stay visible and MUST NOT be merged into outcome.
 
 Support MUST follow the specification exactly and MUST NOT be inferred through relationships. An unanchored citation of a requirement that has no inline entry without an `id` MUST be reported as a requirement-level result.
 

@@ -39,7 +39,7 @@
       },
       {
         "title": "Two passing tests check the old rule",
-        "text": "All 10 of the shop’s tests pass, but two of them passed against the earlier text, so their results show as outdated. The code still allows 30 days, and now somebody knows."
+        "text": "All 10 of the shop’s tests pass, but two of them passed against the earlier text, so their results show as stale. The code still allows 30 days, and now somebody knows."
       }
     ],
     "storyAction": "Open the changed shop",
@@ -52,8 +52,8 @@
     },
     "resultsText": "In the shop as we keep it, 10 of 16 checks have a passing test. The other six have none, and the map marks them. This picture is the shop after the rule changed.",
     "citationsText": "In the shop as we keep it, code or tests cite 11 of 31 artifacts. The other 20 are a place to start looking. This picture is the shop after the rule changed.",
-    "resultsAlt": "Product Explorer map around the refund rule. Its two examples are marked as outdated; the refund requirement is marked as passing.",
-    "citationsAlt": "The same map with citations. The refund rule and its two examples are cited out of date; two use cases are not cited.",
+    "resultsAlt": "Product Explorer map around the refund rule. Its two examples are marked as stale; the refund requirement is marked as passing.",
+    "citationsAlt": "The same map with citations. The refund rule and its two examples have stale citations; two use cases are not cited.",
     "exampleAction": "Explore the example shop",
     "questionsTitle": "Questions it answers",
     "questions": [
@@ -112,7 +112,7 @@
       },
       {
         "title": "Test results sit next to the requirement",
-        "text": "Record your test results and the Product Explorer shows which checks pass, fail, are outdated or have no result. A result says that a test ran, not that the product is right."
+        "text": "Record your test results and the Product Explorer shows which checks pass, fail, are stale or have no result. A result says that a test ran, not that the product is right."
       },
       {
         "title": "It works with your process",

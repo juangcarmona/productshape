@@ -8,6 +8,17 @@ The supported published CLI baseline is `@prodshape/cli@0.29.0`. Every stable pu
 
 ## [Unreleased]
 
+### Changed
+
+- A Product Explorer generated with evidence or citations opens with their counts by state in one line above the Overview map. Each count links to its list.
+- With **Coverage** on, each artifact on the Focus and Columns maps carries a bar divided between the states of its entries, instead of the count of the most urgent state only.
+- "Outdated" and "out of date" are now "Stale" in the evidence and citation coverage views, `impact --consumers` and the Product Explorer. It is the name `citations verify` and the PDaC specification use. JSON output keeps the `outdated` key.
+
+### Fixed
+
+- With the side panel open, the legend of a Product Explorer map no longer breaks into several lines or covers the breadcrumb. It has a line of its own.
+- The evidence mark in the header of a Product Explorer opens the recorded test results on the Overview. It opened "No such artifact".
+
 ## [0.29.0]
 
 ### Added

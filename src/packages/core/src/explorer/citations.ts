@@ -19,7 +19,7 @@ import type { OverlayControl } from './overlay.js';
 /** Short names for the map legend, where the full labels do not fit. */
 const legendLabels: Record<CitationCoverageState, string> = {
   uncited: 'Not cited',
-  outdated: 'Out of date',
+  outdated: 'Stale',
   documents: 'Documents only',
   mentioned: 'Mentioned in code or tests',
   code: 'Cited in code or tests',
@@ -37,6 +37,22 @@ export function citationsControl(): OverlayControl {
     title:
       'Show on each artifact where it is cited. A missing citation does not show that behaviour is not implemented.',
   };
+}
+
+/** The citation counts of the Overview summary line, over every status the report covers. */
+export function citationsSummaryHtml(report: CitationCoverageReport): string {
+  const counts = [...citationStates]
+    .reverse()
+    .map((state) => ({
+      state,
+      count: report.statuses.reduce((sum, s) => sum + report.summary[s]!.total[state], 0),
+    }))
+    .filter(({ count }) => count > 0)
+    .map(
+      ({ state, count }) =>
+        `<a href="#/artifacts?u=${state}" class="cikey ci-${state}"><i aria-hidden="true"></i><b>${count}</b> ${escapeHtml(legendLabels[state].toLowerCase())}</a>`,
+    );
+  return `<span class="sumgroup"><a class="sumname" href="#h-citations" title="${escapeHtml(report.statement)}">Citations</a>${counts.join('')}</span>`;
 }
 
 /** The data the page embeds. Artifacts are already in code-point order, so the bytes are stable. */
@@ -180,7 +196,7 @@ export const citationsScript = String.raw`
       sec.appendChild(mk('h4', null, 'Citations'));
       sec.appendChild(mk('p', null, CD.labels[a.state] + '.'));
       if (a.citations.length) {
-        sec.appendChild(list(a.citations, function (c) { return ORIGIN[c.group] + (c.sidecar ? ' · in ' + c.sidecar.split('/').pop() : '') + (c.status === 'stale' ? ' · out of date' : ''); }));
+        sec.appendChild(list(a.citations, function (c) { return ORIGIN[c.group] + (c.sidecar ? ' · in ' + c.sidecar.split('/').pop() : '') + (c.status === 'stale' ? ' · stale' : ''); }));
       }
       if (a.mentions.length) {
         sec.appendChild(mk('p', null, 'Files that mention its identifier:'));

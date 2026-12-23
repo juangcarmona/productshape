@@ -40,7 +40,7 @@
       },
       {
         "title": "Dos tests que pasan comprueban la regla antigua",
-        "text": "Los 10 tests de la tienda pasan, pero dos lo hicieron con el texto anterior, así que sus resultados aparecen como desactualizados. El código sigue permitiendo 30 días, y ahora alguien lo sabe."
+        "text": "Los 10 tests de la tienda pasan, pero dos lo hicieron con el texto anterior, así que sus resultados aparecen como desactualizados («Stale»). El código sigue permitiendo 30 días, y ahora alguien lo sabe."
       }
     ],
     "storyAction": "Abrir la tienda con el cambio (en inglés)",

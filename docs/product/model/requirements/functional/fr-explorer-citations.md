@@ -21,10 +21,11 @@ verification:
 
 Generation of the Product Explorer MAY include the report FR-CITATION-COVERAGE defines. When it does, the page MUST embed the states that command gives for the same model, documents and paths. On such a page:
 
+- the Overview summary line, which FR-EXPLORER-ORIENTATION defines, MUST show the count of covered artifacts in each state present;
 - the Overview MUST show the counts by artifact status and state, each count above zero an entry point into the Catalog narrowed to it;
 - the Catalog MUST offer a citation filter by state that combines with the other filters and whose state the page address reproduces;
 - the Reader detail of a covered artifact MUST show a Citations section with its state, the files that cite it, with the origin of each, and the files that mention it;
-- the Focus and Columns views MUST offer a **citations overlay**, off by default and turned on and off by a control labelled Citations. While it is on, each covered artifact on those views MUST carry exactly one mark in the colour of its state. Each mark MUST state its state as text, both to assistive technology and on pointing, and a legend beside the control MUST name every state. The mark's shape MUST differ from the coverage overlay's. At most one overlay is on at a time. Its state is a presentation choice the page address reproduces;
+- the Focus and Columns views MUST offer a **citations overlay**, off by default and turned on and off by a control labelled Citations. While it is on, each covered artifact on those views MUST carry exactly one mark in the colour of its state. Each mark MUST state its state as text, both to assistive technology and on pointing, and a legend on a line of its own MUST name every state. The mark's shape MUST differ from the coverage overlay's. At most one overlay is on at a time. Its state is a presentation choice the page address reproduces;
 - the Overview and every Citations section MUST say that a citation does not show that behaviour is implemented, and that a missing one does not show that it is not.
 
 No citation surface may label anything implemented, complete or proof. The Overview map MUST NOT change because of citations, and the overlay MUST NOT change any position, size, ordering, line or label, as FR-EXPLORER-PROJECTIONS requires.

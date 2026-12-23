@@ -12,7 +12,7 @@ Structural impact traversal over the product graph in both directions.
 
 `product-definition impact <ID>` SHALL traverse the compiled graph distinguishing direct from transitive reachability and incoming from outgoing edges, honour `--depth` and `--direction`, and present results as structural impact with no semantic claim. With `--consumers` it SHALL also list the specifications, code and tests that cite the artifact or one its change puts in question, as leads to review and never as the full extent of the change.
 
-{pdac:cite id="FR-IMPACT" digest="sha256:1a2e504c2fc5aa41d7cfed0fb577ad25cbfc9292cb2c0ba98c993dc984dd80c3"}
+{pdac:cite id="FR-IMPACT" digest="sha256:c912d49bdc20fd0b1a4d5fd279e612c77980915ccfacce00e451df517e9a7c88"}
 
 {pdac:cite id="UC-IMPACT" digest="sha256:fd86e4533f78af00c580ed3e7f440a594874a576851fa389246b7376e57ac58d"}
 
