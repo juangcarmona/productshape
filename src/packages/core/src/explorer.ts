@@ -12,9 +12,18 @@ import {
 import { style } from './explorer/style.js';
 import { clientScript } from './explorer/client/index.js';
 import { kindLabels } from './explorer/theme.js';
+import type { CitationCoverageReport } from './citation-coverage.js';
 import type { CoverageReport } from './evidence-coverage.js';
 import {
-  coverageControlHtml,
+  citationsControl,
+  citationsOverviewHtml,
+  citationsScript,
+  citationsStyle,
+  explorerCitationsJson,
+} from './explorer/citations.js';
+import { overlayControlsHtml, overlayStyle } from './explorer/overlay.js';
+import {
+  coverageControl,
   evidenceHeaderMark,
   evidenceOverviewHtml,
   evidenceScript,
@@ -52,6 +61,11 @@ export interface ExplorerOptions {
    * evidence data and no recorded-results surface.
    */
   evidence?: CoverageReport;
+  /**
+   * Citation coverage to show (FR-EXPLORER-CITATIONS). Absent: the page carries no citation data
+   * and no citation surface.
+   */
+  citations?: CitationCoverageReport;
 }
 
 export function buildExplorerHtml(
@@ -69,6 +83,11 @@ export function buildExplorerHtml(
   }
   const groups = sortedByKind(artifacts);
   const evidence = options.evidence;
+  const citations = options.citations;
+  const overlayControls = overlayControlsHtml([
+    ...(options.evidence ? [coverageControl()] : []),
+    ...(citations ? [citationsControl()] : []),
+  ]);
   const revisionText = revision
     ? `revision <span class="rev">${escapeHtml(revision)}</span>`
     : 'revision unavailable (not generated from a Git checkout)';
@@ -125,6 +144,8 @@ export function buildExplorerHtml(
     `<title>${escapeHtml(explorerTitle)}</title>`,
     `<style>\n${style}\n</style>`,
     evidence ? `<style>\n${evidenceStyle}\n</style>` : '',
+    citations ? `<style>\n${citationsStyle}\n</style>` : '',
+    overlayControls ? `<style>\n${overlayStyle}\n</style>` : '',
     '</head>',
     '<body data-pane="master" data-master="open">',
     '<a class="skip" href="#main">Skip to content</a>',
@@ -170,6 +191,7 @@ export function buildExplorerHtml(
     `<div><dt>Artifact kinds</dt><dd>${groups.size}</dd></div>`,
     '</dl>',
     evidence ? evidenceOverviewHtml(evidence) : '',
+    citations ? citationsOverviewHtml(citations) : '',
     '<h3 class="block" id="h-composition">Composition</h3>',
     '<ul class="kinds" aria-labelledby="h-composition">',
     ...kindRows,
@@ -214,7 +236,7 @@ export function buildExplorerHtml(
     '<div class="mapbar">',
     '<h2 class="view" id="h-focus">Focus</h2>',
     '<nav class="trail" id="focus-trail" aria-label="Recently focused"></nav>',
-    evidence ? coverageControlHtml() : '',
+    overlayControls,
     '</div>',
     mapBox(
       'focus',
@@ -228,7 +250,7 @@ export function buildExplorerHtml(
     '<div class="mapbar">',
     '<h2 class="view" id="h-columns">Columns</h2>',
     '<p class="note">One column per kind; use cases and domain terms grouped by bounded context.</p>',
-    evidence ? coverageControlHtml() : '',
+    overlayControls,
     '</div>',
     mapBox(
       'columns',
@@ -288,6 +310,10 @@ export function buildExplorerHtml(
       ? `<script id="explorer-evidence" type="application/json">${explorerEvidenceJson(evidence, artifacts)}</script>`
       : '',
     evidence ? `<script>\n${evidenceScript}\n</script>` : '',
+    citations
+      ? `<script id="explorer-citations" type="application/json">${explorerCitationsJson(citations)}</script>`
+      : '',
+    citations ? `<script>\n${citationsScript}\n</script>` : '',
     `<script>\n${clientScript}\n</script>`,
     '</body>',
     '</html>',

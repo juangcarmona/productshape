@@ -47,7 +47,7 @@ The specification SHALL define the canonical relationship fields per source arti
 
 The specification SHALL distinguish accepted current semantics (`docs/product/model/**/*.md` on the canonical branch) from a Product Change overlay and from generated non-canonical outputs (graph files, indexes, diagrams, traceability reports). `docs/product/model/index.md` SHALL be defined as a human navigation document that never duplicates relationships. Apply MAY write the approved proposal into `docs/product/model` on a working branch, but only a human merge of the reviewed result changes the accepted baseline.
 
-{pdac:cite id="BR-CANONICAL" digest="sha256:25fe5062689c51ce9ad46f95f779dc054b75bb8660bcbcb308464ca559f952bf"}
+{pdac:cite id="BR-CANONICAL" digest="sha256:8eb2616b7b7ec7f9224187daa45bb9d6de4dda8f6de51938eb06cfd2ca5a395c"}
 
 {pdac:cite id="TERM-CURRENT-PRODUCT-MODEL" digest="sha256:0699a1113e526f3a566b52b3f409e68933cfc23a5ac64387bc4b4a72c6211175"}
 

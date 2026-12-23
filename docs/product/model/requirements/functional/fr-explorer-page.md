@@ -24,6 +24,8 @@ The file is `explorer.html` in the generated-output area. Releases before the Pr
 
 Generation MAY be given explicitly selected Verification Evidence documents, as FR-EXPLORER-RECORDED-RESULTS defines. Without them, the page MUST carry no evidence data and no recorded-results surface. With them, determinism covers the model content and the bytes of the selected evidence documents together, and the page MUST record which evidence revision it reports alongside the model revision.
 
+Generation MAY include citation coverage, as FR-EXPLORER-CITATIONS defines. Without it, the page MUST carry no citation data and no citation surface. With it, determinism covers the model content, the consumer documents and the named paths together.
+
 ## Rationale
 
 Self-containment is what makes the Product Explorer shareable to its actual audience: one file that can be attached, messaged or hosted anywhere, opened by someone who will never install anything. The recorded source revision gives "which state of the model am I looking at?" a deterministic answer instead of a guess. Byte-identical regeneration keeps the Product Explorer firmly in the family of derived outputs: a changed Product Explorer always signals a changed model, never a nondeterministic generator. Refusing to silently omit unparseable artifacts protects the Product Explorer's claim to be an honest projection — a page that quietly dropped part of the model would mislead exactly the reader least equipped to notice.

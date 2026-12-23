@@ -10,6 +10,7 @@
       "proposal": [
         "State which PDaC artifacts this change touches, each with a citation payload emitted by `npx prodshape cite --id <ID> --digest <digest>` and wrapped in the document native comment (`<!-- ... -->` in Markdown). Never write a citation record by hand.",
         "Find the impacted artifacts as a separate step, before writing any proposal content. Read the whole product definition (docs/product/model by default), compare it with what this change wants — the backlog item behind it, if there is one — and list every artifact the change depends on, alters or contradicts. Then widen the list: run `npx prodshape impact <ID>` on each artifact you found and check its direct and indirect neighbours. Put the resulting list in the proposal, cite every impacted artifact from each document that uses it (proposal, specs, design, tasks), and name any neighbour you checked and left out.",
+        "Run `npx prodshape impact <ID> --consumers` on each artifact whose meaning changes, and use the code and tests it lists as the starting set to review. Read each one and say in the proposal whether it needs a change. Treat the list as leads, not as the full extent: search for uncited code too.",
         "If this change's goals contradict the product definition, or need behaviour it does not describe, that is product-definition drift. Record it in the proposal under a 'Product definition drift' note naming the artifacts involved, with the marker `<!-- pdac-drift ids=\"<ID>[, <ID>...]\" summary=\"<one line>\" -->` on its own line so `npx prodshape drift` can list it. The decision is human: the developer and the product owner agree whether to propose a Product Change or adjust this change. Never fix drift quietly, drop or weaken a citation to hide it, or write around the conflict.",
         "If the change implements altered product behaviour, name the Product Change (CHG id) whose applied or accepted artifacts it implements. If no overlay-validated, apply-authorised Product Change exists yet, stop and ask for one instead of proceeding. A spec-driven OpenSpec change is not the Product Change; product intent travels through a Product Change, under docs/product/changes or hosted by a product-change OpenSpec change.",
         "Every document of this change must end up bound or exempt, each with an explicit declaration: declare `pdac-scope: cited` on a line of its own and cite the canonical text the document depends on, or declare `pdac-scope: none` with a non-empty reason (`pdac-scope-reason: <why>` in frontmatter, or `<!-- pdac-scope: none reason=\"<why>\" -->`) when a human judges the document has no product-semantic dependency. Citations alone never bind, and never declare an exemption just because citations are missing."
@@ -26,11 +27,13 @@
       "tasks": [
         "A task that depends on a business rule's parameter cites the rule itself, not only the requirement derived from it: staleness follows the cited artifact's own digest, never its relationships.",
         "A task that changes cited behaviour must include a follow-up task to refresh the affected citations.",
+        "A task that adds or changes a test of product behaviour, end-to-end tests included, also records what the test checks in its sidecar: `npx prodshape cite --id <ID> --to <test file>`, with `--anchor <scenario id>` when it checks one scenario. Do the same for a source file where a business rule or requirement is decided. Do not cite from plumbing, and do not add code comments for this.",
         "Never infer implementation, verification, release or deployment from Product Change status; record that evidence in the delivery workflow."
       ]
     },
     "operations": {
       "apply": [
+        "For every test of product behaviour you wrote or changed, and every source file where a business rule or requirement is decided, record the artifact in its sidecar with `npx prodshape cite --id <ID> --to <file>`. Cite only what the file really checks or decides. Then run `npx prodshape citations verify .`, which also covers the sidecars; `--provider openspec` covers only the OpenSpec documents. For a stale sidecar, read the file against the changed artifact first, and run the cite command again only when they agree.",
         "Before finishing, run `npx prodshape citations verify --provider openspec` and fix every stale, tampered or unresolved citation, every unclassified document, every bound document without citations and every exemption without a reason. Refresh a stale digest by re-running `npx prodshape inspect <ID>`; never delete a citation or declare `pdac-scope: none` to silence a diagnostic."
       ],
       "archive": [
@@ -58,5 +61,5 @@
       "openspec/schemas/product-recovery/templates/report.md": "sha256:b38d3a49f51f9b1a18b4ba7ddb3998ba46b625cdbec521a811f4c758f432fa14"
     }
   },
-  "updatedAt": "2026-09-26T04:50:55.030Z"
+  "updatedAt": "2026-12-23T10:36:26.883Z"
 }

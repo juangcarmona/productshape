@@ -67,13 +67,14 @@ export async function computeCoverageFor(
     });
   }
 
-  // Only to say "cited by code" on an entry without evidence; it never supports an entry.
+  // Only to say that a consumer document cites an entry without evidence; it never supports it.
+  // The product definition citing itself is not a consumer.
   let codeCitations: { id: string; anchor?: string }[] = [];
   try {
-    codeCitations = (await scanLiveCitations(repo, artifacts)).records.map((r) => ({
-      id: r.id,
-      ...(r.anchor !== undefined ? { anchor: r.anchor } : {}),
-    }));
+    const inside = `${repo.config.product.root}/`;
+    codeCitations = (await scanLiveCitations(repo, artifacts)).records
+      .filter((r) => !r.source.startsWith(inside))
+      .map((r) => ({ id: r.id, ...(r.anchor !== undefined ? { anchor: r.anchor } : {}) }));
   } catch {
     // The note is informational; a consumer scan failure must not hide the coverage.
   }

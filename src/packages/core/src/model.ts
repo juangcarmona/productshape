@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { mapInOrder } from './map-in-order.js';
 import { relative, sep } from 'node:path';
 import fg from 'fast-glob';
 import { isMarkdownDocumentType } from './artifact.js';
@@ -108,8 +109,8 @@ export async function loadModel(
   const files = await discoverModelFiles(modelDir);
   const artifacts: LoadedArtifact[] = [];
   const diagnostics: Diagnostic[] = [];
-  for (const file of files) {
-    const result = await loadArtifactFile(file, repoRoot, registry);
+  const results = await mapInOrder(files, (file) => loadArtifactFile(file, repoRoot, registry));
+  for (const result of results) {
     diagnostics.push(...result.diagnostics);
     if (result.artifact) artifacts.push(result.artifact);
   }

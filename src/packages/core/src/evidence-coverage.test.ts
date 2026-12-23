@@ -248,7 +248,7 @@ describe('entry states', () => {
     expect(entry(cited, 'FR-A', 1)).toMatchObject({
       state: 'no-evidence',
       citedByCode: true,
-      reason: 'Cited by code, no test evidence',
+      reason: 'Cited in a consumer document, no test evidence',
     });
     expect(entry(cited, 'SB-TWO', 1).citedByCode).toBe(false);
   });

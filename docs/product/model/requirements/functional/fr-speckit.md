@@ -41,6 +41,8 @@ verification:
     scenario: Apply of a hosted product change revalidates at apply time, refuses outside the apply-authorised status or on any blocking diagnostic with the model and the container untouched, writes the delta preserving stable IDs, flips the hosted change status to applied in place, reports the fresh validation of the resulting model and never commits or moves its container
   - id: S15
     scenario: Archiving a hosted product change moves only its container and never applies, authorises or edits the model
+  - id: S16
+    scenario: The managed guidance and template blocks direct the consumer to cite from the sidecar beside tests of product behaviour and source files where a rule is decided, and to review the code and tests that cite an artifact whose meaning changes
 ---
 
 ## Requirement
@@ -56,6 +58,8 @@ Managed configuration informs, on Spec Kit's own customization surfaces. The int
 The managed template blocks and guidance are steering; the gate is verification. The template blocks MUST NOT themselves contain a parseable citation, scope declaration or drift marker, so a generated document is never classified or cited by an unfilled placeholder: a generated gated document remains unclassified until a human or agent declares it bound and cites, or a human exempts it with a reason.
 
 The managed guidance MUST direct the consumer to start feature specification from a cited context projection rather than paraphrase, to find the impacted product artifacts by comparing the feature's intent with the whole product definition and then widening the result through the product graph, and to record product-definition drift as an explicit warning carrying the machine-readable drift marker, so the drift listing reports it. Drift resolution belongs to humans through the change process; delivery work in Spec Kit MUST NOT edit the canonical model.
+
+A code or test file cites from the sidecar beside it. The managed guidance and template blocks MUST direct the consumer to record a citation there for every test of product behaviour it writes or changes and for a source file where a business rule or requirement is decided, MUST say that a sidecar is not a code comment, and MUST direct the consumer to review the code and tests that cite an artifact whose meaning changes, as leads and not as the full extent of the change. This is guidance: no verification fails because a sidecar is missing.
 
 Every product artifact ID MUST be preserved verbatim across all mechanisms, so that citations, guidance and hosted changes refer to the same IDs the product model uses.
 

@@ -8,6 +8,22 @@ The supported published CLI baseline is `@prodshape/cli@0.28.1`. Every stable pu
 
 ## [Unreleased]
 
+### Added
+
+- `prodshape citations coverage` reports where each use case, requirement, business rule, constraint and structured behaviour is cited: in code or tests, in documents only, out of date, or not at all, as `text`, `json` or `markdown`. An ID in code or tests without a citation is reported as a mention. Active and draft artifacts are counted apart. It reports references, not implementation. See [the reference](docs/specification/citation-coverage.md).
+- `prodshape graph --format html --citations` shows the same report in the Product Explorer: counts on the Overview, a Catalog filter, a Citations section in the Reader and a **Citations** switch on the Focus and Columns maps (`o=u` in the address).
+- `prodshape graph --evidence-status <statuses>` shows recorded test results in the Product Explorer for other statuses than active, for example `active,draft`.
+- `prodshape impact <ID> --consumers` lists the specifications, code and tests that cite the artifact or one its change puts in question. They are leads to review, not a verdict. `--code` and `--tests` also find files that only mention an ID. See [citing from code and tests](docs/specification/citing-from-code.md).
+- `prodshape cite --id <ID> --to <file>` records a citation in `<name>.citations.yml` beside a code or test file, with the digest read from the model. The source file is not touched. `--dry-run` shows the result.
+
+### Changed
+
+- The OpenSpec and Spec Kit integrations ask for these sidecars on tests of product behaviour and on source files where a rule is decided, and for a review of the files `impact --consumers` lists. The `bind-consumers` skill can add them to an existing repository. Run `prodshape integration update` to get the new text.
+
+### Fixed
+
+- `prodshape evidence coverage` and the Product Explorer say "Cited in a consumer document, no test evidence" instead of "Cited by code, no test evidence". The citation is often in a specification. Citations inside the product definition no longer count for that text.
+
 ## [0.28.1]
 
 ### Fixed

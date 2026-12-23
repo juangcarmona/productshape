@@ -18,7 +18,7 @@ uses-terms:
 
 ## Goal
 
-Produce a machine-verifiable reference from a consumer document (an SDD spec, a task, an agent prompt file, a design doc) to canonical product text, carrying the target artifact ID, a content digest, and an optional scenario anchor.
+Produce a machine-verifiable reference from a consumer document (an SDD spec, a task, an agent prompt file, a design doc, a source file or a test) to canonical product text, carrying the target artifact ID, a content digest, and an optional scenario anchor.
 
 ## Trigger
 
@@ -38,6 +38,7 @@ The Product Engineer or AI Assistant needs to reference a product artifact from 
 
 ## Alternative Flows
 
+- The consumer is a source file or a test: the actor names the file, and the product records the citation in the sidecar beside it with the digest the artifact has now. The file itself is not touched.
 - The AI Assistant drafts consumer documents and emits citations automatically, preserving the recorded digest so drift is detectable later.
 
 ## Failure Conditions

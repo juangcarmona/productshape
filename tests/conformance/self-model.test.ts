@@ -28,6 +28,7 @@ const expectedIds: Record<string, string[]> = {
     'UC-IMPACT',
     // Added by RFC #4 (citation contract).
     'UC-CITE',
+    'UC-CITATION-COVERAGE',
     'UC-CITATIONS-VERIFY',
     // Recovered: Product Change elaboration.
     'UC-CHANGE',
@@ -98,6 +99,7 @@ const expectedIds: Record<string, string[]> = {
     'FR-IMPACT',
     // Added by RFC #4 (citation contract).
     'FR-CITE',
+    'FR-CITATION-COVERAGE',
     'FR-CITATIONS-VERIFY',
     // Recovered: Product Change elaboration.
     'FR-CHANGE-VALIDATE',
@@ -126,6 +128,7 @@ const expectedIds: Record<string, string[]> = {
     'FR-EXPLORER-PROJECTIONS',
     'FR-EXPLORER-ADDRESSING',
     'FR-EXPLORER-CATALOG',
+    'FR-EXPLORER-CITATIONS',
     'FR-EXPLORER-TOPOLOGY',
     'FR-EXPLORER-BUSINESS-LENS',
     // Added by CHG-EXPLORER-RECORDED-RESULTS (recorded test results in the Product Explorer).
