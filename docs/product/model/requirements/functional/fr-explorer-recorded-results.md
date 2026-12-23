@@ -11,6 +11,7 @@ verification:
   - scenario: Generation without evidence embeds no evidence data and shows no recorded-results surface
   - scenario: Generation with evidence embeds the same coverage data the evidence coverage command reports for the same model, configuration and evidence
   - scenario: The Reader section of a requirement or behaviour lists each verification entry with its state, its current and stale result counts, and the tests that reported them
+  - scenario: Entries of draft artifacts are shown only when the caller selects that status, and the page names the statuses it covers
   - scenario: Use Cases and bounded contexts show counts of the entries in their scope and no state, score or percentage of their own
   - scenario: The Catalog recorded-results filter combines with the bounded-context filter and its state is reproduced by the page address
   - scenario: Every recorded-results surface names the evidence revision and says that recorded results are not proof of implementation
@@ -25,7 +26,7 @@ verification:
 
 ## Requirement
 
-Generation of the Product Explorer MAY be given explicitly selected Verification Evidence documents, by path or from the evidence configuration the evidence coverage command reads. When it is, the page MUST embed the coverage that FR-EVIDENCE-COVERAGE defines for the same model, configuration and evidence, computed by the same rules, so that the Product Explorer and the evidence coverage command never disagree about an entry. Evidence MUST be refused when the selected specification version is below 0.5.0.
+Generation of the Product Explorer MAY be given explicitly selected Verification Evidence documents, by path or from the evidence configuration the evidence coverage command reads. When it is, the page MUST embed the coverage that FR-EVIDENCE-COVERAGE defines for the same model, configuration and evidence, computed by the same rules, so that the Product Explorer and the evidence coverage command never disagree about an entry. The page shows the entries of active artifacts unless the caller selects other statuses, and it MUST name the statuses it covers. Evidence MUST be refused when the selected specification version is below 0.5.0.
 
 On such a page:
 

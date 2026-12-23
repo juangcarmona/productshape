@@ -9,7 +9,7 @@ applies-to:
 
 ## Rule
 
-The authored Markdown product artifacts in the accepted model are the single source of current product knowledge. Product Changes are the separate canonical record of proposed and completed semantic evolution. Every product graph, reverse index, diagram, Product Explorer and citation-status report is derived from canonical files and MUST be reproducible from them at any time. A Product Explorer generated with explicitly selected Verification Evidence, as FR-EXPLORER-RECORDED-RESULTS defines, is derived from the canonical files together with those evidence documents and MUST be reproducible from both; the recorded test results it shows are reported, never product knowledge, and nothing in the authored model changes because of them.
+The authored Markdown product artifacts in the accepted model are the single source of current product knowledge. Product Changes are the separate canonical record of proposed and completed semantic evolution. Every product graph, reverse index, diagram, Product Explorer and citation-status report is derived from canonical files and MUST be reproducible from them at any time. A Product Explorer generated with explicitly selected Verification Evidence, as FR-EXPLORER-RECORDED-RESULTS defines, is derived from the canonical files together with those evidence documents and MUST be reproducible from both; the recorded test results it shows are reported, never product knowledge, and nothing in the authored model changes because of them. A Product Explorer generated with citation coverage, as FR-EXPLORER-CITATIONS defines, is likewise derived from the canonical files together with the consumer documents and named paths it read, and MUST be reproducible from them.
 
 ## Rationale
 

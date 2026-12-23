@@ -46,7 +46,7 @@ On viewports too narrow for a side-by-side arrangement, the master and detail MU
 
 Authored content MUST NOT be able to become executable or structural: content that reaches the page as rendered markup and content that reaches it as embedded data the page renders at open time MUST both be escaped or otherwise neutralized so that authored HTML, script or attribute sequences are displayed as the text the author wrote. The page MUST offer no capability to create, edit, annotate or approve anything, and MUST NOT persist anything a reader does outside the address of the current view.
 
-On a page generated with evidence, the detail MAY add a Recorded test results section as FR-EXPLORER-RECORDED-RESULTS defines. The section MUST be kept apart from the artifact's authored content and its relationships, and MUST NOT appear on a page generated without evidence.
+On a page generated with evidence, the detail MAY add a Recorded test results section as FR-EXPLORER-RECORDED-RESULTS defines. The section MUST be kept apart from the artifact's authored content and its relationships, and MUST NOT appear on a page generated without evidence. On a page generated with citations, the detail MUST add the Citations section FR-EXPLORER-CITATIONS defines, kept apart in the same way.
 
 ## Rationale
 

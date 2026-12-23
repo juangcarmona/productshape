@@ -10,11 +10,11 @@ Structural impact traversal over the product graph in both directions.
 
 ### Requirement: Structural impact is deterministic and clearly labeled
 
-`product-definition impact <ID>` SHALL traverse the compiled graph distinguishing direct from transitive reachability and incoming from outgoing edges, honour `--depth` and `--direction`, and present results as structural impact with no semantic claim.
+`product-definition impact <ID>` SHALL traverse the compiled graph distinguishing direct from transitive reachability and incoming from outgoing edges, honour `--depth` and `--direction`, and present results as structural impact with no semantic claim. With `--consumers` it SHALL also list the specifications, code and tests that cite the artifact or one its change puts in question, as leads to review and never as the full extent of the change.
 
-{pdac:cite id="FR-IMPACT" digest="sha256:d8963994d38c88aa8d701b52d8208cb2bea5e4fef8aafbf50d1108da6bb8e00a"}
+{pdac:cite id="FR-IMPACT" digest="sha256:1a2e504c2fc5aa41d7cfed0fb577ad25cbfc9292cb2c0ba98c993dc984dd80c3"}
 
-{pdac:cite id="UC-IMPACT" digest="sha256:d544afd2aa8ffb32d243cfce1f4c213d97f453f9c18a1bb04f4af76250e9bfb9"}
+{pdac:cite id="UC-IMPACT" digest="sha256:fd86e4533f78af00c580ed3e7f440a594874a576851fa389246b7376e57ac58d"}
 
 #### Scenario: Direct versus transitive
 
@@ -25,6 +25,11 @@ Structural impact traversal over the product graph in both directions.
 
 - **WHEN** `--depth 1` is passed
 - **THEN** only direct neighbours are reported
+
+#### Scenario: Files to review
+
+- **WHEN** impact runs with `--consumers` on a rule that a specification and a source file's sidecar cite
+- **THEN** both files are listed with their reason, the source file by its own name, and the output says that a listed file may need no change and an uncited one is not listed
 
 ### Requirement: Inspect reports the full local picture of one artifact
 

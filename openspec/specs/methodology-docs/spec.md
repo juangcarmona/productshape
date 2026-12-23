@@ -45,7 +45,7 @@ The Define documentation SHALL state that `CHG-INITIAL` proposes the complete fi
 
 The repository SHALL contain `docs/manifesto.md` stating the central assertions — the relationships are the methodology; authored artifacts are the source of truth and the graph is compiled from them — without marketing claims or invented benchmarks.
 
-{pdac:cite id="BR-CANONICAL" digest="sha256:25fe5062689c51ce9ad46f95f779dc054b75bb8660bcbcb308464ca559f952bf"}
+{pdac:cite id="BR-CANONICAL" digest="sha256:8eb2616b7b7ec7f9224187daa45bb9d6de4dda8f6de51938eb06cfd2ca5a395c"}
 
 {pdac:cite id="BR-RELATIONSHIPS" digest="sha256:948608d2a917204d7aab5042dcfe4a4731b805163d54d546a6d1ee38c6954102"}
 
