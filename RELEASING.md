@@ -197,9 +197,4 @@ The `pdac-product` extension is submitted through the same form, with its own en
 
 ## One-off CLI 0.26.2 maintenance release
 
-The `publish-cli-0-26-2` Release workflow dispatch is restricted to the repository owner on
-`main` and the reviewed maintenance commit `3515f98adb6f16270a3a34c0ae59591598002185`.
-It builds, tests and packs that revision before requesting the normal protected `npm-publish`
-approval. It publishes only `@prodshape/cli@0.26.2` under `maintenance-0.26`, leaving `latest`
-unchanged, and tags the reviewed revision. An existing version or tag stops the run for manual
-inspection. This is a one-off compatibility patch, not a general maintenance release policy.
+The `publish-cli-0-26-2` Release workflow dispatch is restricted to the repository owner on `main` and the reviewed maintenance commit `3515f98adb6f16270a3a34c0ae59591598002185`. It builds, tests and packs that revision before requesting the normal protected `npm-publish` approval. It publishes only `@prodshape/cli@0.26.2` under `maintenance-0.26`, leaving `latest` unchanged, and tags the reviewed revision. An existing version or tag stops the run for manual inspection. This is a one-off compatibility patch, not a general maintenance release policy.
