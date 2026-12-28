@@ -1,5 +1,11 @@
 # @prodshape/cli
 
+## 0.26.2
+
+### Patch Changes
+
+- 8063046: Flush complete CLI output before exiting so large JSON reports remain parseable when a consumer reads them through a pipe.
+
 ## 0.26.1
 
 ### Patch Changes
