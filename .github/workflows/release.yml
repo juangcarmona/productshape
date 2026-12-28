@@ -7,6 +7,8 @@ name: Release
 on:
   push:
     branches: [main]
+  pull_request:
+    paths: ['.github/workflows/release.yml']
   workflow_dispatch:
     inputs:
       task:
@@ -16,6 +18,7 @@ on:
         options:
           - publish # prepare a Version Packages PR for pending alpha/beta changesets
           - publish-current-stable # publish stable versions already committed to main but absent from npm
+          - publish-cli-0-26-2 # one-off compatible maintenance patch; never updates latest
           - publish-current-prerelease # publish versions already committed to main but absent from npm
           - pre-enter-alpha # start an alpha pre-release train
           - pre-enter-beta # start a beta pre-release train
@@ -344,10 +347,106 @@ jobs:
             | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s))if(p.name&&p.name.startsWith("@prodshape/"))console.log(p.name,p.version)})')
           exit "$missing"
 
+  # A single reviewed maintenance commit for adopters that cannot yet upgrade OpenSpec.
+  # Preparation has no npm credentials; publication retains the existing protected environment.
+  prepare-cli-0-26-2:
+    name: prepare CLI 0.26.2 maintenance package
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/cli-026-maintenance-release') || (github.event_name == 'workflow_dispatch' && github.event.inputs.task == 'publish-cli-0-26-2' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 3515f98adb6f16270a3a34c0ae59591598002185
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the reviewed maintenance revision
+        run: |
+          test "$(git rev-parse HEAD)" = '3515f98adb6f16270a3a34c0ae59591598002185'
+          git merge-base --is-ancestor '@prodshape/cli@0.26.1' HEAD
+          test "$(node -p "require('./src/packages/cli/package.json').version")" = '0.26.2'
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: npm install -g @fission-ai/openspec@1.11.0
+      - run: pnpm test
+      - run: pnpm release-contract:smoke
+      - name: Pack reviewed CLI
+        id: pack
+        shell: bash
+        run: |
+          npm pack ./src/packages/cli --pack-destination "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/prodshape-cli-0.26.2.tgz" "$RUNNER_TEMP/maintenance-cli.tgz"
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/maintenance-cli.tgz" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: prodshape-cli-0.26.2
+          path: ${{ runner.temp }}/maintenance-cli.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-cli-0-26-2:
+    name: publish CLI 0.26.2 maintenance package
+    needs: prepare-cli-0-26-2
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.task == 'publish-cli-0-26-2' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 3515f98adb6f16270a3a34c0ae59591598002185
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: prodshape-cli-0.26.2
+          path: ${{ runner.temp }}/maintenance
+      - name: Verify reviewed package and publish only to the maintenance dist-tag
+        shell: bash
+        env:
+          EXPECTED_SHA256: ${{ needs.prepare-cli-0-26-2.outputs.sha256 }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          package="$RUNNER_TEMP/maintenance/maintenance-cli.tgz"
+          test "$(sha256sum "$package" | cut -d ' ' -f1)" = "$EXPECTED_SHA256"
+          versions="$(npm view @prodshape/cli versions --json)"
+          if node -e 'process.exit(JSON.parse(process.argv[1]).includes("0.26.2") ? 0 : 1)' "$versions"; then
+            echo '::error::Version 0.26.2 is already published; inspect it before any recovery.'
+            exit 1
+          fi
+          npm publish "$package" --tag maintenance-0.26 --provenance
+      - name: Tag the published maintenance revision
+        shell: bash
+        run: |
+          tag='@prodshape/cli@0.26.2'
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo '::error::Maintenance tag already exists; inspect it before recovery.'
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$tag" -m "$tag"
+          git push origin "refs/tags/$tag"
+
   # Manual path: prerelease publishing (alpha/beta), recovery, and pre-mode management.
   dispatch:
     name: manual (${{ github.event.inputs.task }})
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.task != 'publish-current-stable'
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.task != 'publish-current-stable' && github.event.inputs.task != 'publish-cli-0-26-2'
     runs-on: ubuntu-latest
     # Same protected environment as publish-stable. It carries the npm publish credentials — the
     # environment-scoped token and the OIDC environment claim the npm trusted publisher requires —
