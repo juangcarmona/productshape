@@ -23,4 +23,4 @@ const code = await runCli(process.argv.slice(2), {
       }
     : {}),
 });
-process.exit(code);
+process.exitCode = code;
