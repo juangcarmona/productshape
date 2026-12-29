@@ -70,10 +70,13 @@ export const search = String.raw`
   var searchAll = function (needle) {
     var text = searchIndex();
     var hits = [];
+    /* Matches the status filter leaves out are counted, so a reader knows that they exist. */
+    hits.hidden = 0;
     for (var i = 0; i < ARTIFACTS.length; i += 1) {
-      if (!matchesFilters(ARTIFACTS[i])) continue;
+      if (!matchesNarrowing(ARTIFACTS[i])) continue;
       var score = scoreArtifact(ARTIFACTS[i], needle, text);
-      if (score) hits.push({ artifact: ARTIFACTS[i], tier: score.tier, at: score.at });
+      if (score && !isShown(ARTIFACTS[i])) hits.hidden += 1;
+      else if (score) hits.push({ artifact: ARTIFACTS[i], tier: score.tier, at: score.at });
     }
     hits.sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -95,7 +98,7 @@ export const search = String.raw`
   var findEl = doc.getElementById('find');
   var input = doc.getElementById('q-body');
   var results = doc.getElementById('q-body-results');
-  var status = doc.getElementById('q-body-status');
+  var findStatus = doc.getElementById('q-body-status');
   var findOpen = false;
   var findReturn = null;
   var active = -1;
@@ -124,21 +127,23 @@ export const search = String.raw`
     shown = [];
     input.removeAttribute('aria-activedescendant');
     if (!q) {
-      status.textContent = filtersActive() ? 'Type to search within the narrowing below.' : '';
+      findStatus.textContent = filtersActive() ? 'Type to search within the narrowing below.' : '';
       return;
     }
     var hits = searchAll(q.toLowerCase());
+    var unseen = hits.hidden > 0 ? hits.hidden + (hits.length > 0 ? ' more' : '') + ' hidden by status' : '';
     if (hits.length === 0) {
-      status.textContent = 'Nothing matches “' + q + '”.';
-      results.appendChild(el('li', 'empty', 'Nothing matches “' + q + '”.'));
+      var none = 'Nothing matches “' + q + '”' + (unseen ? ' among the statuses shown · ' + unseen : '.');
+      findStatus.textContent = none;
+      results.appendChild(el('li', 'empty', none));
       return;
     }
     shown = hits.slice(0, RESULT_LIMIT);
     /* Truncation is never silent: a reader shown only a limited subset must see the total. */
-    status.textContent =
-      hits.length > shown.length
+    findStatus.textContent =
+      (hits.length > shown.length
         ? hits.length + ' matches · showing the top ' + shown.length
-        : hits.length + (hits.length === 1 ? ' match' : ' matches');
+        : hits.length + (hits.length === 1 ? ' match' : ' matches')) + (unseen ? ' · ' + unseen : '');
     for (var h = 0; h < shown.length; h += 1) {
       var hit = shown[h];
       var li = el('li');
@@ -199,12 +204,6 @@ export const search = String.raw`
     row('Kind', 'k', ORDER, function (k) {
       return LABELS[k] || k;
     }, true);
-    var statuses = distinctValues('status');
-    if (statuses.length > 1) {
-      row('Status', 's', statuses, function (s) {
-        return s;
-      });
-    }
     row('Context', 'c', distinctValues('context'), contextName);
     if (EV) row('Recorded results', 'r', EV.states(), EV.label);
     if (CI) row('Citations', 'u', CI.states(), CI.label);
@@ -264,7 +263,7 @@ export const search = String.raw`
   };
 
   var wireFind = function () {
-    if (!findEl || !input || !results || !status) return;
+    if (!findEl || !input || !results || !findStatus) return;
     input.addEventListener('input', function () {
       renderResults();
       var q = input.value.trim() || null;

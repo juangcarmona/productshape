@@ -3,11 +3,11 @@ export const catalog = String.raw`
   /* ------------------------------------------------------------ master list */
 
   var filtersActive = function () {
-    return Boolean(state.cat.k || state.cat.s || state.cat.c || state.cat.f || state.cat.r || state.cat.u);
+    return Boolean(state.cat.k || state.cat.c || state.cat.f || state.cat.r || state.cat.u);
   };
-  var matchesFilters = function (a) {
+  /** Every narrowing but the status filter, which search applies on its own to count what it hides. */
+  var matchesNarrowing = function (a) {
     if (state.cat.k && a.kind !== state.cat.k) return false;
-    if (state.cat.s && a.status !== state.cat.s) return false;
     if (state.cat.c && a.context !== state.cat.c) return false;
     if (state.cat.r && !(EV && EV.has(a.id, state.cat.r))) return false;
     if (state.cat.u && !(CI && CI.has(a.id, state.cat.u))) return false;
@@ -16,6 +16,9 @@ export const catalog = String.raw`
       if (a.id.toLowerCase().indexOf(needle) < 0 && (a.title || '').toLowerCase().indexOf(needle) < 0) return false;
     }
     return true;
+  };
+  var matchesFilters = function (a) {
+    return isShown(a) && matchesNarrowing(a);
   };
   var listed = function () {
     var out = [];
@@ -146,7 +149,6 @@ export const catalog = String.raw`
     clear(host);
     var chips = [];
     if (state.cat.k) chips.push(['k', 'Kind: ' + (LABELS[state.cat.k] || state.cat.k)]);
-    if (state.cat.s) chips.push(['s', 'Status: ' + state.cat.s]);
     if (state.cat.c) chips.push(['c', 'Context: ' + contextName(state.cat.c)]);
     if (state.cat.f) chips.push(['f', 'Name or ID: “' + state.cat.f + '”']);
     if (state.cat.r && EV) chips.push(['r', 'Recorded results: ' + EV.label(state.cat.r) + ' entries']);
@@ -175,11 +177,14 @@ export const catalog = String.raw`
     var rail = doc.getElementById('kind-rail');
     if (!rail) return;
     var current = state.id ? byId[state.id] : null;
-    if (!rail.firstChild) {
+    /* Its counts follow the status filter, so it is drawn again when the filter changes. */
+    if (rail.getAttribute('data-statuses') !== statusKey()) {
+      clear(rail);
+      rail.setAttribute('data-statuses', statusKey());
       for (var k = 0; k < ORDER.length; k += 1) {
         var kind = ORDER[k];
         var count = 0;
-        for (var i = 0; i < ARTIFACTS.length; i += 1) if (ARTIFACTS[i].kind === kind) count += 1;
+        for (var i = 0; i < ARTIFACTS.length; i += 1) if (ARTIFACTS[i].kind === kind && isShown(ARTIFACTS[i])) count += 1;
         var b = el('button', 'k-' + kind);
         b.type = 'button';
         b.setAttribute('data-rail', kind);

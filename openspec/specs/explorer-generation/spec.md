@@ -143,18 +143,18 @@ On an artifact's rendered view, every reference to another artifact SHALL be a l
 
 ### Requirement: Three map views over the whole model
 
-The page SHALL provide the kind-level aggregate and exactly three map views — the Overview map, the Focus view and the Columns view — and no other graph projection. Use cases and domain terms SHALL be grouped, in the Overview map and the Columns view, by the one bounded context the model records for each (`bounded-context` and `defined-in` respectively); an artifact recording none or more than one SHALL be drawn in a group labelled as having no single context, sorted after the others. Within a kind or group, artifacts SHALL be ordered by a fixed number of neighbour-position sweeps over the compiled graph, ties broken by identifier, so the layout uses no clock and no randomness.
+The page SHALL provide the kind-level aggregate, exactly three map views — the Overview map, the Focus view and the Columns view — and, on a model with two or more bounded contexts, the context map, and no other graph projection. Every map SHALL draw only the artifacts whose status the status filter shows, in the relative order the whole model gives them. Use cases and domain terms SHALL be grouped, in the Overview map and the Columns view, by the one bounded context the model records for each (`bounded-context` and `defined-in` respectively); an artifact recording none or more than one SHALL be drawn in a group labelled as having no single context, sorted after the others. Within a kind or group, artifacts SHALL be ordered by a fixed number of neighbour-position sweeps over the compiled graph, ties broken by identifier, so the layout uses no clock and no randomness.
 
 Every map SHALL be pannable by dragging and zoomable by pinch and by wheel with Ctrl or Cmd held. A wheel without that key SHALL never zoom: it scrolls the page past the Overview map and pans the Focus and Columns views. On a desktop viewport the Overview map SHALL open fitted to the width with its labels at full size, and the other maps SHALL open at a legible size rather than shrunk until the whole drawing fits. Every map SHALL also offer zoom-in, zoom-out and fit controls and the `+`, `-` and `0` keys; arrow keys SHALL move between drawn artifacts, or pan when the map itself has focus. Each map SHALL expose one tab stop: the selected artifact when drawn, otherwise the first one drawn. Hovering or keyboard-focusing an artifact SHALL light it, its direct neighbours and their lines with a neon glow tuned per appearance, dim everything else, and show a summary card, without changing the address or the selection. Clicking or pressing Enter on an artifact SHALL select it in the view the reader is in, on every map; doing so on the artifact already selected SHALL open the side panel on it. Double-click or `f` SHALL open the Focus view on it. On the Overview map and the Columns view, clicking empty space or pressing Escape SHALL clear the selection. The camera SHALL NOT be part of the address.
 
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:c231f606dcbf6a4aefac0bc2c30fc9dd26cd28b782709b1519662ca37369fb3f" -->
-<!-- pdac:cite id="TERM-PRODUCT-EXPLORER" digest="sha256:be6c25b64768948b3c5f2bb0c8707733661eb1ae01244180ebd18586042cc964" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:0067542d271e2b8dfc7490bf409cff6540c58354bb0a1530a7b2e5a2ab491e9f" -->
+<!-- pdac:cite id="TERM-PRODUCT-EXPLORER" digest="sha256:c23268a212f49a1772f5cf2739c119a4030f382206ebf5dc949aee48a8d9d45b" -->
 <!-- pdac:cite id="QR-ACCESSIBILITY" digest="sha256:70d2e408d81bf54c938dff3da9f45fd0b7629ed926aeb82a3f2166490a462188" -->
 
 #### Scenario: Exactly the aggregate and three maps
 
 - **WHEN** the generated page is inspected and every control exercised
-- **THEN** the kind-level aggregate, the Overview map, the Focus view and the Columns view exist, and no other projection
+- **THEN** the kind-level aggregate, the Overview map, the Focus view and the Columns view exist, the context map exists on a model with two or more bounded contexts, and no other projection does
 
 #### Scenario: Context grouping degrades rather than drops
 
@@ -186,17 +186,75 @@ Every map SHALL be pannable by dragging and zoomable by pinch and by wheel with 
 - **WHEN** the reader drags, wheels with Ctrl held, uses the zoom controls and the `+`, `-`, `0` and arrow keys
 - **THEN** the map pans and zooms accordingly and the address never changes
 
+### Requirement: One status filter decides which artifacts are shown
+
+On a model whose artifacts have two or more statuses, the page header SHALL carry one status filter: a control per status present, in the order active, draft, deprecated, retired, each stating its count and, when off, that its artifacts are hidden. Without a choice in the address, active and draft SHALL be shown and deprecated and retired hidden; where neither active nor draft is present, every status SHALL be shown. The last status shown SHALL NOT be turned off.
+
+The filter SHALL apply to every map, the catalog, search, the counts of the summary line, the overlay marks and the context map. It SHALL NOT apply to the Reader or the side panel. The Focus view SHALL state how many direct neighbours it leaves out, and search how many further matches. The choice SHALL be carried in the address (`t`, the statuses shown, absent for the default), SHALL replace the history entry, and SHALL follow the reader from view to view. An address or entry point that names one status (`s`) SHALL show that status alone.
+
+<!-- pdac:cite id="FR-EXPLORER-STATUS" digest="sha256:92802af713941e4c83a3ddbe6fcc0590a009f1bbad5d185194567153e71fee5c" -->
+
+#### Scenario: Deprecated artifacts start hidden and counted
+
+- **WHEN** a model with active, draft and deprecated artifacts opens without an address
+- **THEN** no map, list or search result holds a deprecated artifact, and the filter states how many are hidden
+
+#### Scenario: One choice for every view
+
+- **WHEN** the reader turns active off and moves through the Overview, Columns and Artifacts views
+- **THEN** each shows the drafts alone, the address carries `t=draft`, and no history entry was added by the change
+
+#### Scenario: What is hidden is stated
+
+- **WHEN** the focus has a deprecated neighbour, or a query matches a deprecated artifact
+- **THEN** the Focus view and search each state the number hidden by status, and the Reader still lists the relationship
+
+### Requirement: The context map shows how the bounded contexts are related
+
+On a model with two or more bounded contexts, the heading of the Bounded Contexts tile SHALL carry a Context map button with a map icon. It SHALL open the context map in place of the Overview (`v=c` in the address), as one history entry. Browser Back, Escape and a visible control SHALL return to the Overview at the position the reader left, with keyboard focus on the button.
+
+The map SHALL draw one box per shown bounded context with its identifier, its title and the count, per kind, of shown artifacts that hold a relationship to it. A line SHALL join two contexts when at least one relationship links them: one of its artifacts names the first context and not the second, the other the second and not the first. Each line SHALL carry that number as a control that lists the relationships with their type and direction, without moving any context. On a page generated with evidence or citations, each box SHALL carry a bar of its verification entries or covered artifacts by state, with every count as text.
+
+Hovering or focusing a context SHALL light it with the contexts it is joined to; clicking SHALL select it, clicking it again SHALL open the side panel, and double-click SHALL open the Focus view on it. Every line SHALL have the same weight. Placement SHALL depend only on the compiled graph and the viewport. On a phone the contexts SHALL be stacked, with the lists of relationships in place of the lines.
+
+<!-- pdac:cite id="FR-EXPLORER-CONTEXT-MAP" digest="sha256:95f9a88a991d828e0d25a3804cde8c7a9b3d7ce2f0fac405756b995d8b7f8b95" -->
+
+#### Scenario: In and back
+
+- **WHEN** the reader opens the context map and leaves it with Back, Escape or the control
+- **THEN** the Overview is where they left it, with the same artifact selected
+
+#### Scenario: Counts and lines are faithful
+
+- **WHEN** the map is compared with the compiled graph
+- **THEN** each count is the number of shown artifacts naming the context, each number the relationships that link its two contexts, and an artifact naming both contexts is counted in each and links neither
+
+#### Scenario: A number opens its relationships
+
+- **WHEN** the reader chooses the number on a line
+- **THEN** as many relationships are listed, every context keeps its place, and Escape closes the list before the map
+
+#### Scenario: Fewer than two contexts
+
+- **WHEN** the model records one bounded context or none
+- **THEN** there is no button and no context map, and an address asking for it opens the Overview
+
 ### Requirement: The Overview map shows every artifact by kind
 
-The orientation view SHALL draw the Overview map from the embedded data at open: one tile per artifact kind present, in the Columns order, headed by the kind's token, name and exact count, holding every artifact of that kind as a chip carrying its identifier, with use cases and domain terms grouped under their bounded context's title. Tiles SHALL flow into rows of a width derived from their total area alone. The map SHALL draw no relationship line until the reader attends to an artifact, and then only that artifact's lines.
+The orientation view SHALL draw the Overview map from the embedded data at open: one tile per artifact kind present, in the Columns order, headed by the kind's token, name and exact count, holding every artifact of that kind whose status is shown as a chip carrying its identifier, with use cases and domain terms grouped under their bounded context's title. Tiles SHALL flow into rows of a width derived from their total area alone. The map SHALL draw no relationship line until the reader attends to an artifact, and then only that artifact's lines. On a page generated with evidence or citations, the overlay switches of the Focus and Columns views SHALL also stand on the summary line and mark the chips as they mark those views' boxes, changing no position, size or order.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:0606ccdba12eee0b1d47b99671b90f5ca2aa25f65f0b8dc22c3cdb483ab42d86" -->
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:c231f606dcbf6a4aefac0bc2c30fc9dd26cd28b782709b1519662ca37369fb3f" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:afb642e57dbd421d364030519c1767e441ea58c82e4617b385f8ce7e8f427a82" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:0067542d271e2b8dfc7490bf409cff6540c58354bb0a1530a7b2e5a2ab491e9f" -->
 
 #### Scenario: Every artifact is a chip
 
 - **WHEN** the Product Explorer opens
-- **THEN** the Overview map holds one chip per artifact in the model, in its kind's tile, and no relationship line
+- **THEN** the Overview map holds one chip per artifact whose status is shown, in its kind's tile, and no relationship line
+
+#### Scenario: An overlay marks the chips
+
+- **WHEN** the reader turns Coverage or Citations on from the Overview
+- **THEN** each chip carries the mark its box carries in the Columns view, and nothing on the map moves
 
 #### Scenario: Choosing a chip selects it in place
 
@@ -205,9 +263,9 @@ The orientation view SHALL draw the Overview map from the embedded data at open:
 
 ### Requirement: The Focus view centres the selection among its neighbours
 
-The Focus view SHALL draw the selected artifact at the centre and each direct neighbour as a box naming its kind, identifier, title, the relationship types joining it to the focus with their direction as text (`governed-by →`, `← derived-from`), and the count of its other neighbours. Neighbours SHALL be grouped by kind under a collapsible heading stating the exact count; kinds before the focus's kind in the Columns order SHALL sit on the left and the focus's kind and later kinds on the right. A group of more than twelve SHALL start collapsed; the kinds whose disclosure the reader flipped SHALL be carried in the address (`x`), replacing the history entry. Every other artifact SHALL be drawn as a faded, selectable background mark placed by a seeded shuffle of a ring of slots. Choosing a neighbour or mark SHALL refocus; the focus SHALL take keyboard focus; a breadcrumb SHALL list the artifacts focused in this visit. Enter on the centre SHALL open the side panel on it, the panel SHALL offer a route to the Reader, and the Reader SHALL offer a Focus action. Routes earlier Product Explorer pages produced for a focused projection (`#/graph/focus/ID`) SHALL resolve to the Focus view in place.
+The Focus view SHALL draw the selected artifact at the centre and each direct neighbour as a box naming its kind, identifier, title, the relationship types joining it to the focus with their direction as text (`governed-by →`, `← derived-from`), and the count of its other neighbours. Neighbours SHALL be grouped by kind under a collapsible heading stating the exact count; kinds before the focus's kind in the Columns order SHALL sit on the left and the focus's kind and later kinds on the right. A group of more than twelve SHALL start collapsed; the kinds whose disclosure the reader flipped SHALL be carried in the address (`x`), replacing the history entry. Neighbours whose status is hidden SHALL NOT be drawn, and their number SHALL be stated. Every other shown artifact SHALL be drawn as a faded, selectable background mark placed by a seeded shuffle of a ring of slots. Choosing a neighbour or mark SHALL refocus; the focus SHALL take keyboard focus; a breadcrumb SHALL list the artifacts focused in this visit. Enter on the centre SHALL open the side panel on it, the panel SHALL offer a route to the Reader, and the Reader SHALL offer a Focus action. Routes earlier Product Explorer pages produced for a focused projection (`#/graph/focus/ID`) SHALL resolve to the Focus view in place.
 
-<!-- pdac:cite id="FR-EXPLORER-TOPOLOGY" digest="sha256:33447cb1613b1c22f53f7dde0f1377294200246ea8ee8da4ccd6b910873732f6" -->
+<!-- pdac:cite id="FR-EXPLORER-TOPOLOGY" digest="sha256:6207eb60d7a239a33245675f736d0344b709ffe936c801a5881d0be5342f7847" -->
 <!-- pdac:cite id="TERM-FOCUSED-TOPOLOGY" digest="sha256:d897b290de2106f0d388c73aec2f12155e9e126dd53198f835eab6f155d69d1f" -->
 
 #### Scenario: Neighbours grouped by kind on fixed sides
@@ -232,9 +290,9 @@ The Focus view SHALL draw the selected artifact at the centre and each direct ne
 
 ### Requirement: The Columns view lays out every artifact by kind
 
-The Columns view SHALL draw one column per kind present, in the order actors, journeys, use cases, bounded contexts, business rules, domain terms, domain lifecycles, functional requirements, quality requirements, constraints, structured behaviours, followed by any other kind; every artifact as a box and every relationship of the compiled graph drawn, several from one artifact to the same other artifact sharing one line. Selecting an artifact SHALL keep it and its neighbourhood lit and, while the side panel is closed, show an interactive summary card.
+The Columns view SHALL draw one column per kind present, in the order actors, journeys, use cases, bounded contexts, business rules, domain terms, domain lifecycles, functional requirements, quality requirements, constraints, structured behaviours, followed by any other kind; every artifact whose status is shown as a box and every relationship between two of them drawn, several from one artifact to the same other artifact sharing one line. Selecting an artifact SHALL keep it and its neighbourhood lit and, while the side panel is closed, show an interactive summary card.
 
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:c231f606dcbf6a4aefac0bc2c30fc9dd26cd28b782709b1519662ca37369fb3f" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:0067542d271e2b8dfc7490bf409cff6540c58354bb0a1530a7b2e5a2ab491e9f" -->
 
 #### Scenario: Columns and lines are complete
 
@@ -341,7 +399,7 @@ State and transition identifiers are local: they MAY be shown as labels and SHAL
 
 The page SHALL provide search over artifact identifiers, titles, kinds and body content, working entirely client-side with no network access, from the same single self-contained file.
 
-Search SHALL be an action available on every view: one visible control that is always present in the page header, and the keyboard shortcuts `/` and `Ctrl+K` (or `Cmd+K`), both stated on the page. Invoking it SHALL open a search dialog over the current view, with the query field focused, without changing the selected artifact or the active view. Dismissing the dialog — with Escape, by its close control, or by selecting outside it — SHALL return focus to where the reader was. The dialog SHALL offer the canonical narrowing the catalog supports — artifact kind, status, and bounded context where the model declares one — and SHALL rank results within the narrowing applied there.
+Search SHALL be an action available on every view: one visible control that is always present in the page header, and the keyboard shortcuts `/` and `Ctrl+K` (or `Cmd+K`), both stated on the page. Invoking it SHALL open a search dialog over the current view, with the query field focused, without changing the selected artifact or the active view. Dismissing the dialog — with Escape, by its close control, or by selecting outside it — SHALL return focus to where the reader was. The dialog SHALL offer the canonical narrowing the catalog supports — artifact kind, and bounded context where the model declares one — and SHALL rank results within the narrowing applied there. Results SHALL be artifacts whose status the status filter shows, and the dialog SHALL state how many further matches it hides, also when nothing else matches.
 
 Results SHALL be ranked in this order of precedence: exact identifier match; identifier prefix match; exact or prefix title match; title substring match; body content match. A query equal to an artifact's identifier SHALL place that artifact first. Ordering SHALL be total, so identical queries against identical model content produce identical result order.
 
@@ -351,7 +409,7 @@ If the page limits how many results it displays, it SHALL state how many matches
 
 Search SHALL be fully operable from the keyboard: invoking it, moving through results, selecting a result and clearing the query. Selecting a result SHALL make its artifact the page's single selected artifact and close the dialog. Clearing the query SHALL return the reader to browsing without discarding the artifact they had selected. A query matching no artifact SHALL produce an explicit no-results state that names the query rather than an empty list.
 
-<!-- pdac:cite id="FR-EXPLORER-SEARCH" digest="sha256:fc94ae1f65de7695b7e78ac45647d7e355996c73154ccf31d6a9926d2cb03f9e" -->
+<!-- pdac:cite id="FR-EXPLORER-SEARCH" digest="sha256:58fc91da0d6fba7f86f937d6414f0df27a76512d949759a382409dda0d5a76b8" -->
 <!-- pdac:cite id="QR-ACCESSIBILITY" digest="sha256:70d2e408d81bf54c938dff3da9f45fd0b7629ed926aeb82a3f2166490a462188" -->
 
 #### Scenario: Search is one gesture from every view
@@ -435,7 +493,7 @@ The embedded script and data serving navigation, visualization and search SHALL 
 
 ### Requirement: The Product Explorer opens in an orientation view
 
-The page SHALL open in an orientation view whose purpose is to convey the shape of the product, and which SHALL render no artifact's authored content except, in the side panel, that of an artifact the reader selected. The Overview map SHALL come first, with nothing between it and the header but the view's name and, on a page generated with evidence or citations, one line that counts verification entries and covered artifacts by state, each count an entry point into the catalog narrowed to it; the totals and the read-only statement SHALL follow it. It SHALL expose the product's identity and the source revision, the total number of artifacts and of relationships, the number of artifacts of each kind present with an entry point into each kind, a plain-language statement that the page is a generated read-only projection that is never authoritative, the Overview map, and a kind-level aggregate of the relationships by relationship type.
+The page SHALL open in an orientation view whose purpose is to convey the shape of the product, and which SHALL render no artifact's authored content except, in the side panel, that of an artifact the reader selected. The Overview map SHALL come first, with nothing between it and the header but the view's name and, on a page generated with evidence or citations, one line that counts verification entries and covered artifacts by state, each count an entry point into the catalog narrowed to it, together with the overlay switches and, on a line of its own, their legend; the totals and the read-only statement SHALL follow it. It SHALL expose the product's identity and the source revision, the total number of artifacts and of relationships, the number of artifacts of each kind present with an entry point into each kind, a plain-language statement that the page is a generated read-only projection that is never authoritative, the Overview map, and a kind-level aggregate of the relationships by relationship type.
 
 The orientation view SHALL additionally present the kind-level aggregate as a grid of source kind against target kind, each cell stating the number of relationships in that combination and each non-empty cell an entry point into the catalog narrowed to the source kind. It SHALL offer derived entry points, each labelled by the fact it reports: each journey with the use cases its steps reference, in the recorded step order; each bounded context with the number of artifacts that reference it; and the artifacts holding the most relationships, ordered by that count with the count shown beside each, under a label that states the criterion.
 
@@ -443,7 +501,7 @@ The orientation view MAY report the artifacts that hold no relationships, statin
 
 Everything displayed SHALL be derived from the compiled model, except the counts of recorded test results and of citations, which the view shows only when the page was generated with them and names as what they are. A derived ordering SHALL state its criterion where it is shown and SHALL NOT be worded as importance, priority or a recommended reading order. The orientation view SHALL NOT assert importance, centrality, health, completeness, quality, ownership, ranking, ordering or lifecycle progression that the model does not record. It SHALL describe only the artifact kinds the model actually contains.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:0606ccdba12eee0b1d47b99671b90f5ca2aa25f65f0b8dc22c3cdb483ab42d86" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:afb642e57dbd421d364030519c1767e441ea58c82e4617b385f8ce7e8f427a82" -->
 
 #### Scenario: Oriented before reading anything
 
@@ -484,7 +542,7 @@ Everything displayed SHALL be derived from the compiled model, except the counts
 
 The page SHALL provide a kind-level aggregate projection: the model's artifacts and relationships grouped by artifact kind and relationship type, with exact counts, communicating composition and traceability without rendering individual artifacts. It SHALL display nothing absent from the compiled graph, SHALL imply no importance, health, ownership or ordering, and SHALL be arranged identically for identical model content.
 
-{pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:c231f606dcbf6a4aefac0bc2c30fc9dd26cd28b782709b1519662ca37369fb3f"}
+{pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:0067542d271e2b8dfc7490bf409cff6540c58354bb0a1530a7b2e5a2ab491e9f"}
 
 #### Scenario: Composition and traceability without artifacts
 
@@ -503,13 +561,13 @@ The page SHALL provide a kind-level aggregate projection: the model's artifacts 
 
 ### Requirement: One selected artifact addressed by the URL fragment
 
-The page SHALL hold exactly one selected artifact at a time, shared by every part of the page, and exactly one navigation mechanism SHALL own state transitions. No part of the page may change the selected artifact or the active view without that mechanism, and the address SHALL always reflect the state the page is in. The addressable state SHALL represent at least the active view — Overview, Focus, Columns or Artifacts — the selected artifact's identifier, the Focus view's flipped disclosure, and the presentation choices the reader made — the chosen appearance, whether the master area is collapsed, and whether the side panel is open and in which wording — using the URL fragment so it behaves identically from `file://` and from ordinary static hosting, with no server-side routing and no request at navigation time.
+The page SHALL hold exactly one selected artifact at a time, shared by every part of the page, and exactly one navigation mechanism SHALL own state transitions. No part of the page may change the selected artifact or the active view without that mechanism, and the address SHALL always reflect the state the page is in. The addressable state SHALL represent at least the active view — Overview, Focus, Columns or Artifacts — whether the context map is open, the selected artifact's identifier, the statuses shown when they differ from the default, the Focus view's flipped disclosure, and the presentation choices the reader made — the chosen appearance, whether the master area is collapsed, and whether the side panel is open and in which wording — using the URL fragment so it behaves identically from `file://` and from ordinary static hosting, with no server-side routing and no request at navigation time.
 
 Changing a presentation choice SHALL update the address in place, replacing the current history entry, and SHALL NOT change the selected artifact or the active view. An address carrying no presentation choice SHALL open with the environment's preferred appearance, the master area open and the side panel closed. Presentation choices SHALL survive navigation between artifacts and views. Every view tab SHALL carry the selection. The pan and zoom of a map SHALL NOT be addressed.
 
 Opening the page at an address naming an artifact SHALL open on that artifact. Browser Back and Forward SHALL restore previously visited views and selections. An address naming an artifact the Product Explorer does not contain SHALL produce an explicit state naming the identifier it could not resolve and offering a way to continue exploring.
 
-<!-- pdac:cite id="FR-EXPLORER-ADDRESSING" digest="sha256:eed8e18d5d8e04cc9abc3fb819621fe8e9516300b92bc6879f8f4d97bc476d24" -->
+<!-- pdac:cite id="FR-EXPLORER-ADDRESSING" digest="sha256:b7f4c2e4bba290d8d3f32f1953ba5cee04849085d4210ca60dcd64815387b51f" -->
 
 #### Scenario: Selection is shared and addressable
 
@@ -606,16 +664,16 @@ The page SHALL expose semantic landmarks for its regions and a heading hierarchy
 
 ### Requirement: The opening document is bounded and interaction is measured
 
-The markup the file carries outside its embedded data SHALL NOT grow in proportion to the number of artifacts in the model: its size SHALL be bounded by the artifact kinds present and the kind-level aggregate over them. Artifact content and relationship structure SHALL be carried in the file as data, and every map SHALL be drawn from that data; the Overview map SHALL draw one chip per artifact and no relationship line at open. Generated file size SHALL grow no worse than linearly with authored content, and generation time no worse than linearly with artifact count.
+The markup the file carries outside its embedded data SHALL NOT grow in proportion to the number of artifacts in the model: its size SHALL be bounded by the artifact kinds present and the kind-level aggregate over them. Artifact content and relationship structure SHALL be carried in the file as data, and every map SHALL be drawn from that data; the Overview map SHALL draw one chip per artifact whose status is shown by default and no relationship line at open. Generated file size SHALL grow no worse than linearly with authored content, and generation time no worse than linearly with artifact count.
 
-Artifact-selection latency, Overview map drawing, neighbourhood lighting and opening the Focus and Columns views SHALL be measured on an identified reference environment — named hardware, operating system and browser version — across representative models, and the figures SHALL be recorded. A concrete artifact-selection budget SHALL be established from those recorded figures. No numeric interaction budget SHALL be asserted without a measurement supporting it. Artifacts that are hardest at scale — the longest-titled and longest-bodied — SHALL remain readable at every measured scale.
+Artifact-selection latency, Overview map drawing, neighbourhood lighting, opening the Focus and Columns views and the context map, changing the status filter and turning an overlay on SHALL be measured on an identified reference environment — named hardware, operating system and browser version — across representative models, and the figures SHALL be recorded. A concrete artifact-selection budget SHALL be established from those recorded figures. No numeric interaction budget SHALL be asserted without a measurement supporting it. Artifacts that are hardest at scale — the longest-titled and longest-bodied — SHALL remain readable at every measured scale.
 
-{pdac:cite id="QR-SCALABILITY" digest="sha256:07f0fbf78f9c690b698eaaac4066e9d7ab01d0016e7b35e6b02825e1aa4dde3d"}
+{pdac:cite id="QR-SCALABILITY" digest="sha256:811e3d447b6cf1427c4ea1f0831e46d9f3e63f8b948d7a665f73d6dda994396f"}
 
 #### Scenario: Opening document does not scale with the model
 
 - **WHEN** the opening document is measured for a small and a materially larger model
-- **THEN** its static markup contains no artifact body and does not grow in proportion to artifact count, and the Overview map draws exactly one chip per artifact and no line
+- **THEN** its static markup contains no artifact body and does not grow in proportion to artifact count, and the Overview map draws exactly one chip per artifact whose status is shown by default and no line
 
 #### Scenario: Size and generation time stay linear
 
@@ -690,11 +748,11 @@ Every incoming and outgoing relationship of the selected artifact SHALL be reada
 
 ### Requirement: Catalog discovery state is addressable and preserved
 
-The catalog's active query and filters SHALL be part of the page address, serialized in a fixed order so identical states produce identical addresses. Filter and query changes SHALL re-address the page in place without adding history entries. Opening an artifact from the catalog SHALL preserve the active state, and returning SHALL resume it. Filters SHALL exist only for canonical fields — artifact type, status, and bounded context where the model declares one — and, on a page generated with recorded test results or citation coverage, for the states of that report. A name-or-identifier narrowing carried by an address from an earlier Product Explorer SHALL still apply.
+The catalog's active query and filters SHALL be part of the page address, serialized in a fixed order so identical states produce identical addresses. Filter and query changes SHALL re-address the page in place without adding history entries. Opening an artifact from the catalog SHALL preserve the active state, and returning SHALL resume it. Filters SHALL exist only for canonical fields — artifact type, and bounded context where the model declares one, with status narrowed by the page's status filter and not repeated here — and, on a page generated with recorded test results or citation coverage, for the states of that report. A name-or-identifier narrowing carried by an address from an earlier Product Explorer SHALL still apply.
 
-Every active filter SHALL be shown beside the list as a named chip, each removable in one step, with one control that clears them all; clearing them all SHALL restore the complete list.
+Every active filter SHALL be shown beside the list as a named chip, each removable in one step, with one control that clears them all; clearing them all SHALL restore every artifact whose status is shown.
 
-<!-- pdac:cite id="FR-EXPLORER-CATALOG" digest="sha256:85e5a55bd28fea16c63291fdac27c88d647906ef2b07a12dc5d3560a16b16233" -->
+<!-- pdac:cite id="FR-EXPLORER-CATALOG" digest="sha256:7c8294e714d72f56c4de2e5d3a4b5d30fe41247599d8db749e91b2d6d3766a27" -->
 
 #### Scenario: A discovery is shareable
 
@@ -708,8 +766,8 @@ Every active filter SHALL be shown beside the list as a named chip, each removab
 
 #### Scenario: Narrowing is visible and removable
 
-- **WHEN** a kind and a status filter are active and the reader removes one chip, then clears the rest
-- **THEN** the list widens by exactly the removed filter, and clearing restores every artifact
+- **WHEN** a kind and a bounded-context filter are active and the reader removes one chip, then clears the rest
+- **THEN** the list widens by exactly the removed filter, and clearing restores every artifact whose status is shown
 
 #### Scenario: Filtering never floods history
 
@@ -720,8 +778,8 @@ Every active filter SHALL be shown beside the list as a named chip, each removab
 
 Each artifact kind on the orientation view SHALL be an entry point into the catalog narrowed to that family, and the header search control SHALL be on the orientation view's first screen.
 
-<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:0606ccdba12eee0b1d47b99671b90f5ca2aa25f65f0b8dc22c3cdb483ab42d86" -->
-<!-- pdac:cite id="FR-EXPLORER-SEARCH" digest="sha256:fc94ae1f65de7695b7e78ac45647d7e355996c73154ccf31d6a9926d2cb03f9e" -->
+<!-- pdac:cite id="FR-EXPLORER-ORIENTATION" digest="sha256:afb642e57dbd421d364030519c1767e441ea58c82e4617b385f8ce7e8f427a82" -->
+<!-- pdac:cite id="FR-EXPLORER-SEARCH" digest="sha256:58fc91da0d6fba7f86f937d6414f0df27a76512d949759a382409dda0d5a76b8" -->
 
 #### Scenario: Family entry
 
@@ -735,7 +793,7 @@ Each artifact kind on the orientation view SHALL be an entry point into the cata
 
 ### Requirement: The Reader preserves and names navigation context
 
-Relationship links on the artifact detail SHALL carry the active catalog state, so following an edge preserves the discovery in progress. The detail SHALL name the discovery it returns to — the active kind, status, context and filter — visibly and retraceably in one step; without an active discovery it SHALL offer the full catalog. A search query in progress when a result was opened SHALL be resumed by returning to the entry that held it.
+Relationship links on the artifact detail SHALL carry the active catalog state, so following an edge preserves the discovery in progress. The detail SHALL name the discovery it returns to — the active kind, context and filter — visibly and retraceably in one step; without an active discovery it SHALL offer the full catalog. A search query in progress when a result was opened SHALL be resumed by returning to the entry that held it.
 
 Every identifier of an artifact the model contains, where it appears in the selected artifact's metadata or authored body, SHALL be a link that makes that artifact the new focus and carries the active catalog state; the authored text SHALL otherwise be displayed exactly as written, and an identifier the model does not contain SHALL remain plain text. The detail SHALL offer the previous and the next artifact of the current list in one step each, SHALL state the selected artifact's position within its kind, and SHALL offer to copy the artifact's identifier and the address of the current view.
 
@@ -767,9 +825,9 @@ The generated page SHALL render in a light and a dark appearance. By default it 
 
 Body and interface text SHALL use the reader's system sans-serif stack, and artifact identifiers and revision values SHALL render monospaced. Text contrast SHALL be strong in both appearances; structure SHALL be carried by thin borders, deliberate alignment and consistent spacing rather than elevation or enclosure, with elevation reserved for transient overlays such as the search dialog, a map's summary card and the side panel where it overlays the view; controls SHALL be square or low-radius. Colour use SHALL be restrained to one accent per appearance plus a per-artifact-kind palette that, within an appearance, does not change between artifacts, views or regenerations, with kinds distinguishable from one another; colour SHALL NOT be the sole carrier of any meaning.
 
-Every artifact kind SHALL have one stable icon, defined within the file, shown beside that kind's text token wherever a kind is shown and never in place of it. The interface SHALL be compact. On the map views, the artifact under attention, its direct neighbours and their lines MAY glow in their kind colours while the rest dims, with the glow tuned per appearance and the lit state also carried by border weight and dimming; the lines and states under attention on a state diagram MAY do the same. Apart from that highlight, the page SHALL NOT use gradients, glass or blur effects, decorative illustration, oversized hero typography, or a rounded-card dashboard treatment of its content.
+Every artifact kind SHALL have one stable icon, defined within the file, shown beside that kind's text token wherever a kind is shown and never in place of it. The interface SHALL be compact. On the map views, the artifact under attention, its direct neighbours and their lines MAY glow in their kind colours while the rest dims, with the glow tuned per appearance and the lit state also carried by border weight and dimming; the lines and states under attention on a state diagram, and the contexts and lines under attention on the context map, MAY do the same. The button that opens the context map MAY glow lightly while it is hovered or focused, and no other control may. Apart from that highlight, the page SHALL NOT use gradients, glass or blur effects, decorative illustration, oversized hero typography, or a rounded-card dashboard treatment of its content.
 
-<!-- pdac:cite id="QR-PRESENTATION" digest="sha256:14b2f5afa7738d105ae604d027727ed73a571656fdb54f60a25bee56451300e3" -->
+<!-- pdac:cite id="QR-PRESENTATION" digest="sha256:f8caeb8c97fcce74152faf058c1ae0f5ef8a2fcc2998f06ef7bf03cf7fef2e23" -->
 <!-- pdac:cite id="CON-NO-WEB-UI" digest="sha256:904f71b5e64c97a1e0fe5d813a288a7abd417180a6a231c5b0c323f534c274fc" -->
 
 #### Scenario: The environment preference is followed
@@ -839,10 +897,10 @@ In the Focus view, a neighbour's box SHALL name it by its kind and title, the ti
 
 In the Reader, a reference in the metadata SHALL be named by its kind and title. Its identifier SHALL stay in the reference's accessible name. The back, previous and next controls SHALL stay within reach while the artifact scrolls. A horizontal swipe across the artifact SHALL step to the next or previous artifact exactly as those controls do, and a vertical scroll SHALL NOT.
 
-<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:c231f606dcbf6a4aefac0bc2c30fc9dd26cd28b782709b1519662ca37369fb3f" -->
-<!-- pdac:cite id="FR-EXPLORER-TOPOLOGY" digest="sha256:33447cb1613b1c22f53f7dde0f1377294200246ea8ee8da4ccd6b910873732f6" -->
+<!-- pdac:cite id="FR-EXPLORER-PROJECTIONS" digest="sha256:0067542d271e2b8dfc7490bf409cff6540c58354bb0a1530a7b2e5a2ab491e9f" -->
+<!-- pdac:cite id="FR-EXPLORER-TOPOLOGY" digest="sha256:6207eb60d7a239a33245675f736d0344b709ffe936c801a5881d0be5342f7847" -->
 <!-- pdac:cite id="FR-EXPLORER-READER" digest="sha256:df0a45be55560dfbd9da9f450f793b0b7ea43e5ca42e5c655e57a16ef2309f88" -->
-<!-- pdac:cite id="QR-PRESENTATION" digest="sha256:14b2f5afa7738d105ae604d027727ed73a571656fdb54f60a25bee56451300e3" -->
+<!-- pdac:cite id="QR-PRESENTATION" digest="sha256:f8caeb8c97fcce74152faf058c1ae0f5ef8a2fcc2998f06ef7bf03cf7fef2e23" -->
 
 #### Scenario: The Focus view stacks on a phone
 

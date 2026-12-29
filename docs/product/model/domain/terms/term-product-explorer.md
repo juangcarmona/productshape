@@ -15,13 +15,15 @@ A generated, read-only, self-contained projection of the product graph at a reco
 
 Opening it gives coordinated views through which a reader understands the complete product model —
 
-- an **Overview** that orients the reader and maps the product: one region per artifact kind with every artifact as a chip, use cases and domain terms grouped by bounded context, beside the kind-level aggregate of the relationships;
+- an **Overview** that orients the reader and maps the product: one region per artifact kind with every artifact as a chip, use cases and domain terms grouped by bounded context, beside the kind-level aggregate of the relationships, and, on a model with two or more bounded contexts, opens a context map of how those contexts are related;
 - a **Focus view** that centres one artifact with its direct neighbours around it, grouped by kind, and the rest of the model behind them;
 - a **Columns view** that lays the whole model out in one column per kind, in the order the methodology explains a product, with every relationship drawn;
 - a **Catalog** for large-scale discovery through search, filters and browsing;
 - an **Artifact Reader** in which the selected artifact, its full authored content and its canonical relationships dominate;
 - a **side panel** that presents the selected artifact beside any of these views, in business or model wording;
 - and a **business lens**, the panel's business wording, that presents a use case on one card and any other artifact with everything it relates to.
+
+A **status filter** in the page header decides which statuses the maps, the Catalog and search show. Active and draft artifacts are shown at first; deprecated and retired ones are hidden, with their number stated, until the reader turns them on. The Reader shows an artifact of any status.
 
 On every map, hovering or keyboard-focusing an artifact lights it and its direct neighbours; choosing it selects it without leaving the view. The maps are accelerators: **every artifact and canonical relationship is reachable and readable through the Reader, the Catalog, search and deep links**, whether or not any map is drawn.
 
@@ -30,7 +32,7 @@ The views are one instrument: they share one selection state, one navigation mec
 ## Distinguish From
 
 - **A diagramming tool.** The Explorer's maps are laid out deterministically from the compiled graph; the reader pans and zooms them but never arranges, annotates or saves them, and they imply nothing about importance or sequence that the model does not record.
-- **A Graph Projection.** A projection is one purpose-built rendering of part of the graph. The Explorer is the whole experience; the kind-level aggregate and its three map views are its projections. The state diagram it draws for a domain lifecycle shows one artifact's own content and is not a projection.
+- **A Graph Projection.** A projection is one purpose-built rendering of part of the graph. The Explorer is the whole experience; the kind-level aggregate, its three map views and the context map are its projections. The state diagram it draws for a domain lifecycle shows one artifact's own content and is not a projection.
 - **The Product Graph.** The graph is the derived structure the toolkit computes and reasons over; the Product Explorer renders that structure for people. The graph exists for tools and validation, the Explorer for people without the repository.
 - **A consumer document.** A consumer document uses citations to bind its own delivery or design statements to canonical product text. The Product Explorer instead projects the whole model for human exploration and carries no delivery state.
 - **A web application.** The Product Explorer involves no server, no database, no session, no stored state and no editing; it is a file. Its interactivity only chooses which of its own embedded content is displayed. The product's constraints continue to forbid interactive web applications.

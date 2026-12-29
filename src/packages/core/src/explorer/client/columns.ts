@@ -10,7 +10,7 @@ export const columns = String.raw`
 
   var buildColumnsView = function () {
     var m = maps.columns;
-    var key = 'built|' + (state.cat.l || '') + '|' + (isPhone() ? 'phone' : 'wide');
+    var key = 'built|' + statusKey() + '|' + (state.cat.l || '') + '|' + (isPhone() ? 'phone' : 'wide');
     if (!m.view || m.key === key) return false;
     m.key = key;
     var placedAt = [];

@@ -9,12 +9,12 @@ export const mapEvents = String.raw`
   var defaultFocusId = function () {
     if (state.id && byId[state.id]) return state.id;
     for (var k = 0; k < COLUMNS.length; k += 1) {
-      for (var i = 0; i < ARTIFACTS.length; i += 1) if (ARTIFACTS[i].kind === COLUMNS[k]) return ARTIFACTS[i].id;
+      for (var i = 0; i < ARTIFACTS.length; i += 1) if (ARTIFACTS[i].kind === COLUMNS[k] && isShown(ARTIFACTS[i])) return ARTIFACTS[i].id;
     }
     return null;
   };
   var focusOn = function (id) {
-    if (byId[id]) go({ view: 'focus', id: id, cat: catWith(state.cat, { x: null }) });
+    if (byId[id]) go({ view: 'focus', id: id, cat: catWith(state.cat, { v: null, x: null }) });
   };
   /* Choosing an artifact never changes the view: every surface selects in place. */
   var stayOn = function (id) {
@@ -199,15 +199,18 @@ export const mapEvents = String.raw`
   /** Bring the active map up to date with the page state; returns whether it was rebuilt. */
   var syncMap = function (changedView, changedId) {
     var m = activeMap();
+    var contexts = syncContextMap();
+    if (contexts) return;
     if (!m) {
       if (cardEl) cardEl.hidden = true;
+      returnFromContextMap();
       return;
     }
     var rebuilt = false;
     var held = m.name === 'columns' && m.plane && !changedView ? m.cam : null;
-    if (m.name === 'overview') rebuilt = buildOverviewMap();
-    else if (m.name === 'focus') rebuilt = buildFocusView();
-    else rebuilt = buildColumnsView();
+    if (m.name === 'overview') rebuilt = drawShown(buildOverviewMap, m.name);
+    else if (m.name === 'focus') rebuilt = drawShown(buildFocusView, m.name);
+    else rebuilt = drawShown(buildColumnsView, m.name);
     if (rebuilt || changedView) {
       fitMap(m, true);
       if (held) {
@@ -222,6 +225,7 @@ export const mapEvents = String.raw`
     }
     if (m.name === 'focus' && cardEl) cardEl.removeAttribute('data-key');
     lightMap(m);
+    returnFromContextMap();
   };
 
 `;

@@ -8,9 +8,11 @@ derived-from:
   - BR-CANONICAL
 verification:
   - scenario: The state the Product Explorer opens in contains no artifact body; the only artifact-level content it shows is the Overview map, one chip per artifact carrying its identifier
-  - scenario: The Overview map shows one region per artifact kind present, headed by the kind's name and count, with every artifact of that kind as a chip
+  - scenario: The Overview map shows one region per artifact kind present, headed by the kind's name and count, with every artifact of that kind whose status is shown as a chip
   - scenario: On a page generated with evidence or citations, one line above the Overview map gives the count of entries and of covered artifacts in each state present, each count an entry point into the Catalog narrowed to it; a page generated with neither has no such line
-  - scenario: Apart from that line, the Overview map is the first content under the page header, and the totals and the explanation of the page sit below it with the kind-level aggregate
+  - scenario: The switches of the coverage and citations overlays, where the page has them, sit on that line, and their legend has a line of its own
+  - scenario: Apart from these, the Overview map is the first content under the page header, and the totals and the explanation of the page sit below it with the kind-level aggregate
+  - scenario: On a model with two or more bounded contexts, the heading of the Bounded Contexts region carries the Context map button, which opens the context map in place of the Overview
   - scenario: On the Overview, authored content appears only in the side panel, and only for an artifact the reader selected
   - scenario: The orientation view states the product identity, the source revision, the total artifact count and the total relationship count
   - scenario: The orientation view states the count of artifacts of each kind present in the model and offers an entry point into each canonical artifact family
@@ -26,7 +28,9 @@ verification:
 
 ## Requirement
 
-The Product Explorer MUST open in an orientation view — the Product Explorer's Overview — whose purpose is to convey the shape of the product. It MUST NOT render any artifact's authored content, except in the side panel FR-EXPLORER-PANEL defines, for the artifact the reader has selected. An address that selects no artifact MUST open the Overview without authored content. Its centre is the **Overview map** FR-EXPLORER-PROJECTIONS defines: one region per artifact kind present, headed by the kind's name, token and count, holding every artifact of that kind as a compact chip that carries the artifact's stable identifier, with use cases and domain terms grouped by bounded context. A chip names its artifact and nothing more: the artifact's title and kind are available on hover, on keyboard focus and to assistive technology, and its content is one step from its selection, in the side panel, the Focus view and the Reader.
+The Product Explorer MUST open in an orientation view — the Product Explorer's Overview — whose purpose is to convey the shape of the product. It MUST NOT render any artifact's authored content, except in the side panel FR-EXPLORER-PANEL defines, for the artifact the reader has selected. An address that selects no artifact MUST open the Overview without authored content. Its centre is the **Overview map** FR-EXPLORER-PROJECTIONS defines: one region per artifact kind present, headed by the kind's name, token and count, holding every artifact of that kind as a compact chip that carries the artifact's stable identifier, with use cases and domain terms grouped by bounded context. The map holds the artifacts whose status the filter FR-EXPLORER-STATUS defines shows, and each region's count is the count of its chips. A chip names its artifact and nothing more, apart from the marks of an overlay the reader has turned on: the artifact's title and kind are available on hover, on keyboard focus and to assistive technology, and its content is one step from its selection, in the side panel, the Focus view and the Reader.
+
+On a model that records two or more bounded contexts, the heading of the Bounded Contexts region MUST carry the button that opens the context map FR-EXPLORER-CONTEXT-MAP defines. While the context map is open it takes the place of everything the Overview shows; returning from it restores the Overview unchanged.
 
 The Overview MUST expose:
 
@@ -37,7 +41,7 @@ The Overview MUST expose:
 - a kind-level aggregate of the relationships, showing which artifact kinds relate to which artifact kinds, by relationship type, with the number of relationships in each combination;
 - permanent access to global search.
 
-The Overview map MUST be the first content under the page header: no summary of totals or explanation MAY stand between them. There is one exception, the **summary line** of a page generated with evidence or citations. It MUST take one line on a desktop viewport, MUST give only the count of verification entries in each state present and of covered artifacts in each citation state present, and each count MUST be an entry point into the Catalog narrowed to that state. It MUST lead to the statements of what recorded results and citations do not show. A page generated with neither MUST NOT have it.
+The Overview map MUST be the first content under the page header: no summary of totals or explanation MAY stand between them. There is one exception, the **summary line** of a page generated with evidence or citations. It MUST take one line on a desktop viewport, MUST give only the count of verification entries in each state present and of covered artifacts in each citation state present, and each count MUST be an entry point into the Catalog narrowed to that state. It MUST also carry the switches of the overlays FR-EXPLORER-RECORDED-RESULTS and FR-EXPLORER-CITATIONS define, and their legend MUST have a line of its own beneath it. It MUST lead to the statements of what recorded results and citations do not show. A page generated with neither MUST NOT have it.
 
 The kind-level aggregate MAY additionally be presented as a grid of source kind against target kind, each cell stating the number of relationships in that combination and each non-empty cell an entry point into the artifacts of the source kind that hold them. The grid is a second view of the same aggregate: the aggregate by relationship type MUST remain available beside it.
 
@@ -66,6 +70,7 @@ The prohibition on fabricated conclusions matters most here, because a summary i
 ## Acceptance Scenarios
 
 - A reader opens a Product Explorer for the first time. Without scrolling past the first screen they can state which product it is, which revision it reflects, roughly how large the model is and what kinds of artifact it contains. Below the map they find the exact totals and the statement that the page is generated and read-only. The Overview map shows every artifact as a chip in its kind's region; inspecting the document confirms no artifact body is present.
+- On a model with several bounded contexts, the reader opens the context map from the Bounded Contexts region and returns to the same Overview.
 - The reader reads the kind-level aggregate and can state, without opening any artifact, which kinds govern which, which derive from which, and how many such relationships exist; the counts match `prodshape graph` output exactly.
 - From the Overview the reader enters each canonical artifact family present in the model, and reaches global search without leaving the first screen.
 - The Overview is examined for any claim beyond identity, revision, counts, entry points, the projection explanation and the aggregate. No artifact is described as important, central, healthy, complete, owned, ranked or ordered by anything other than a stated, derived criterion.

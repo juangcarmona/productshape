@@ -157,14 +157,16 @@ export const focus = String.raw`
     var centre = byId[id];
     if (!m.view || !centre) return false;
     var phone = isPhone();
-    var key = id + '|' + (state.cat.x || '') + '|' + (state.cat.l || '') + '|' + (phone ? 'phone' : 'wide|' + viewSize(m).w + 'x' + viewSize(m).h);
+    var key = id + '|' + statusKey() + '|' + (state.cat.x || '') + '|' + (state.cat.l || '') + '|' + (phone ? 'phone' : 'wide|' + viewSize(m).w + 'x' + viewSize(m).h);
     if (m.key === key) return false;
     var refocused = !m.key || m.key.split('|')[0] !== id;
     m.key = key;
     if (focusTrail[focusTrail.length - 1] !== id) focusTrail.push(id);
     if (focusTrail.length > 8) focusTrail.shift();
 
-    var rels = relationsOf(id);
+    var rels = relationsOf(id).filter(function (r) {
+      return idShown(r.id);
+    });
     var cc = colOf(centre.kind);
     var sides = { left: [], right: [] };
     for (var k = 0; k < COLUMNS.length; k += 1) {

@@ -1,5 +1,5 @@
 /**
- * The overlay switches of the Focus and Columns map bars. A page has one per optional layer it was
+ * The overlay switches of the maps. A page has one per optional layer it was
  * generated with (recorded test results, citations); at most one is on, and its state lives in the
  * address. An overlay adds marks and a legend, and never moves or relabels anything on a map: the
  * legend has a line that is there while every overlay is off too, holding a hint.
@@ -24,9 +24,9 @@ export function overlayControlsHtml(controls: OverlayControl[]): string {
   return `<div class="covctl">${buttons.join('')}<span class="covrow"><span class="covhint">${escapeHtml(hint)}</span>${controls.map((c) => c.legend).join('')}</span></div>`;
 }
 
-/** The line above the Overview map: the counts by state, each a way into the Catalog. */
-export function summaryLineHtml(groups: string[]): string {
-  return groups.length > 0 ? `<div class="mapbar ovsum">${groups.join('')}</div>` : '';
+/** The line above the Overview map: the counts by state, each a way into the Catalog, and the switches. */
+export function summaryLineHtml(groups: string[], controls: string): string {
+  return groups.length > 0 ? `<div class="mapbar ovsum">${groups.join('')}${controls}</div>` : '';
 }
 
 export const overlayStyle = `

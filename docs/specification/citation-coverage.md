@@ -44,7 +44,7 @@ The states are decided in this order, and each artifact has one. The JSON and th
 
 ## In the Product Explorer
 
-`prodshape graph --format html --citations` adds the same report to the page, with the same `--code` and `--tests` options: counts on the Overview, a filter in the Catalog (`u=` in the address) and a Citations section in the Reader. The Focus and Columns maps get a **Citations** switch (`o=u` in the address) that puts one round mark on each artifact and a legend; the layout does not change and the Overview map has no marks.
+`prodshape graph --format html --citations` adds the same report to the page, with the same `--code` and `--tests` options: counts on the Overview, a filter in the Catalog (`u=` in the address) and a Citations section in the Reader. The Overview, Focus and Columns maps get a **Citations** switch (`o=u` in the address) that puts one round mark on each artifact and a legend; the layout does not change and each bounded context on the context map carries a bar of the artifacts related to it, divided by state.
 
 It combines with `--evidence`. The page then has both switches, Coverage for recorded test results and Citations, and only one can be on. Add `--evidence-status active,draft` to show results for draft artifacts too.
 

@@ -1,5 +1,6 @@
 import { kindIconPaths, kindOrder } from '../theme.js';
 import { core } from './core.js';
+import { status } from './status.js';
 import { routing } from './routing.js';
 import { presentation } from './presentation.js';
 import { catalog } from './catalog.js';
@@ -10,6 +11,7 @@ import { lifecycle } from './lifecycle.js';
 import { overviewMap } from './overview-map.js';
 import { focus } from './focus.js';
 import { columns } from './columns.js';
+import { contextMap } from './context-map.js';
 import { mapEvents } from './map-events.js';
 import { search } from './search.js';
 import { overviewEntryPoints } from './overview-entry-points.js';
@@ -28,6 +30,7 @@ import { init } from './init.js';
  */
 const parts = [
   core,
+  status,
   routing,
   presentation,
   catalog,
@@ -38,6 +41,7 @@ const parts = [
   overviewMap,
   focus,
   columns,
+  contextMap,
   mapEvents,
   search,
   overviewEntryPoints,

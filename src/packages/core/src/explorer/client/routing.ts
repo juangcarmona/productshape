@@ -6,17 +6,18 @@ export const routing = String.raw`
 
   /*
    * Everything the reader can share lives in the address, in a fixed serialization order so identical
-   * states produce identical addresses: k = kind, s = status, c = bounded context, f = name/ID filter
+   * states produce identical addresses: v = the context map, open in place of the Overview, t = the
+   * statuses shown when they are not the default, k = kind, c = bounded context, f = name/ID filter
    * (inbound from earlier pages), q = search query while the search dialog is open, x = the Focus
    * view groups whose disclosure the reader flipped, a = chosen appearance, m = collapsed master
    * area, l = the business lens, r = the recorded-results filter (only on a page generated with evidence),
    * u = the citation filter (only on a page generated with citations) and o = the map overlay that
-   * is on: c = coverage, u = citations.
+   * is on: c = coverage, u = citations. An earlier page's s = one status is read as t.
    */
-  var CAT_KEYS = ['k', 's', 'c', 'f', 'r', 'u', 'q', 'x', 'a', 'm', 'l', 'o'];
+  var CAT_KEYS = ['v', 't', 'k', 'c', 'f', 'r', 'u', 'q', 'x', 'a', 'm', 'l', 'o'];
   var PRESENTATION = ['a', 'm', 'l', 'o'];
   var emptyCat = function () {
-    return { k: null, s: null, c: null, f: null, r: null, u: null, q: null, x: null, a: null, m: null, l: null, o: null };
+    return { v: null, t: null, k: null, c: null, f: null, r: null, u: null, q: null, x: null, a: null, m: null, l: null, o: null };
   };
   var catWith = function (base, changes) {
     var cat = emptyCat();
@@ -44,13 +45,17 @@ export const routing = String.raw`
       var eq = pairs[i].indexOf('=');
       if (eq < 1) continue;
       var key = pairs[i].slice(0, eq);
-      if (CAT_KEYS.indexOf(key) < 0) continue;
+      if (CAT_KEYS.indexOf(key) < 0 && key !== 's') continue;
       try {
         cat[key] = decodeURIComponent(pairs[i].slice(eq + 1)) || null;
       } catch (err) {
         /* An undecodable value is treated as absent rather than crashing the address. */
       }
     }
+    if (cat.v !== 'c') cat.v = null;
+    /* An entry point or an earlier address that names one status shows that status alone. */
+    if (cat.s || cat.t) cat.t = statusParam((cat.t || cat.s).split(','));
+    delete cat.s;
     if (cat.a !== 'light' && cat.a !== 'dark') cat.a = null;
     if (cat.m !== 'rail') cat.m = null;
     if (cat.l !== 'b' && cat.l !== 'm') cat.l = null;
@@ -105,11 +110,10 @@ export const routing = String.raw`
   };
   var hashFor = function (next) {
     var path = next.id ? '/' + next.id : '';
-    if (next.view === 'artifacts') return '#/artifacts' + path + catQuery(catWith(next.cat, { x: null }));
-    if (next.view === 'focus') return '#/focus' + path + catQuery(next.cat);
-    var shared = catQuery(onlyKeys(next.cat, ['q', 'a', 'm', 'l', 'o']));
-    if (next.view === 'columns') return '#/columns' + path + shared;
-    return (next.id ? '#/overview' + path : '#/') + shared;
+    if (next.view === 'artifacts') return '#/artifacts' + path + catQuery(catWith(next.cat, { v: null, x: null }));
+    if (next.view === 'focus') return '#/focus' + path + catQuery(catWith(next.cat, { v: null }));
+    if (next.view === 'columns') return '#/columns' + path + catQuery(onlyKeys(next.cat, ['t', 'q', 'a', 'm', 'l', 'o']));
+    return (next.id ? '#/overview' + path : '#/') + catQuery(onlyKeys(next.cat, ['v', 't', 'q', 'a', 'm', 'l', 'o']));
   };
 
   var state = { view: 'overview', id: null, cat: emptyCat(), unknown: null };
@@ -117,7 +121,7 @@ export const routing = String.raw`
 
   /** The discovery an artifact link carries: the filters, never the open dialog or disclosure. */
   var linkCat = function () {
-    return catWith(state.cat, { q: null, x: null, a: null, m: null, l: null, o: null });
+    return catWith(state.cat, { v: null, q: null, x: null, a: null, m: null, l: null, o: null });
   };
   var artifactHref = function (id) {
     return '#/artifacts/' + id + catQuery(linkCat());
@@ -131,6 +135,8 @@ export const routing = String.raw`
     var cat = catWith(next.cat, {});
     if (keepPresentation !== false) {
       for (var p = 0; p < PRESENTATION.length; p += 1) cat[PRESENTATION[p]] = state.cat[PRESENTATION[p]];
+      /* The status filter stays as it is from view to view, unless the target names its own. */
+      if (!cat.t) cat.t = state.cat.t;
     }
     var resolved = { view: next.view, id: next.id || null, cat: cat, unknown: next.unknown || null };
     var target = hashFor(resolved);
@@ -192,7 +198,8 @@ export const routing = String.raw`
     var q = href.indexOf('?');
     var path = q >= 0 ? href.slice(0, q) : href;
     var cat = catWith(catParse(q >= 0 ? href.slice(q + 1) : ''), { a: state.cat.a, m: state.cat.m, l: state.cat.l });
-    if (path === '#/' || path === '#') cat = onlyKeys(cat, ['q', 'a', 'm', 'l']);
+    if (!/[?&][st]=/.test(href)) cat.t = state.cat.t;
+    if (path === '#/' || path === '#') cat = onlyKeys(cat, ['t', 'q', 'a', 'm', 'l']);
     return path + catQuery(cat);
   };
 

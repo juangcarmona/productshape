@@ -8,6 +8,18 @@ The supported published CLI baseline is `@prodshape/cli@0.30.0`. Every stable pu
 
 ## [Unreleased]
 
+### Added
+
+- The Overview of a Product Explorer opens a **context map** from the Bounded Contexts region, on a model with two or more bounded contexts. It draws one box per context with the count of artifacts of each kind that name it, and a numbered line between contexts whose artifacts are related. A number lists its relationships. `v=c` in the address opens it.
+- A **status filter** in the header of a Product Explorer shows or hides active, draft, deprecated and retired artifacts on every map, in the artifact list and in search (`t=` in the address). The Reader still shows an artifact of any status with every relationship.
+- The **Coverage** and **Citations** switches also mark the Overview map. On the context map each context shows both as a bar.
+
+### Changed
+
+- A Product Explorer hides deprecated and retired artifacts when it opens, and says how many. Turn them on in the status filter.
+- The status filter replaces the status choice in the search dialog. Addresses with `s=` still work.
+- Coverage marks on use cases and bounded contexts count only artifacts whose status is shown.
+
 ## [0.30.0]
 
 ### Changed

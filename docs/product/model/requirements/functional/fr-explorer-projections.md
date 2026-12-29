@@ -1,14 +1,14 @@
 ---
 id: FR-EXPLORER-PROJECTIONS
 type: functional-requirement
-title: Show the product as a map in three views, every one an accelerator over the Reader
+title: Show the product as maps, every one an accelerator over the Reader
 status: active
 derived-from:
   - UC-EXPLORER-BROWSE
   - BR-RELATIONSHIPS
   - CON-NO-GRAPH-DATABASE
 verification:
-  - scenario: The Product Explorer provides the kind-level aggregate and three map views — the Overview map, the Focus view and the Columns view — and no other graph projection
+  - scenario: The Product Explorer provides the kind-level aggregate, three map views — the Overview map, the Focus view and the Columns view — and, on a model with two or more bounded contexts, the context map, and no other graph projection
   - scenario: The Overview map draws one region per artifact kind present, with every artifact of that kind as a compact chip inside it
   - scenario: The Columns view draws one column per artifact kind in the stated order, with every artifact as a box and every canonical relationship drawn, several from one artifact to the same other artifact sharing one line
   - scenario: Use cases and domain terms are grouped by the one bounded context the model records for each, and an artifact whose bounded context is absent or not unique is still drawn, in a group labelled as having no single context
@@ -25,16 +25,19 @@ verification:
   - scenario: Identical model content, viewport and reader state produce identical map layouts; no layout depends on the clock or on unseeded randomness
   - scenario: No map draws a node, relationship or direction the compiled graph does not contain, and no position, size or ordering implies importance, lifecycle or sequence the model does not record
   - scenario: The only marks a map carries from outside the compiled graph are those of the coverage overlay FR-EXPLORER-RECORDED-RESULTS defines and the citations overlay FR-EXPLORER-CITATIONS defines, each drawn only while the reader has it on and explained by a visible legend
+  - scenario: Every map draws only the artifacts whose status is shown by the status filter, and keeps their relative order when the filter changes
   - scenario: Turning either overlay on or off changes no position, size, ordering, line or label of any map
 ---
 
 ## Requirement
 
-The Product Explorer MUST present the compiled graph through the kind-level aggregate — on the Overview, as FR-EXPLORER-ORIENTATION requires — and through exactly three **map views**, and MUST provide no other graph projection:
+The Product Explorer MUST present the compiled graph through the kind-level aggregate — on the Overview, as FR-EXPLORER-ORIENTATION requires — through the **context map** FR-EXPLORER-CONTEXT-MAP defines on a model that records two or more bounded contexts, and through exactly three **map views**, and MUST provide no other graph projection. The map views are:
 
 - the **Overview map**, which draws one region per artifact kind present in the model, each region holding every artifact of that kind as a compact chip identified by its stable identifier, as FR-EXPLORER-ORIENTATION requires;
 - the **Focus view**, which draws one selected artifact with its direct neighbours around it and the rest of the model as a quiet background, as FR-EXPLORER-TOPOLOGY requires;
-- the **Columns view**, which draws one column per artifact kind, in this order: actors, journeys, use cases, bounded contexts, business rules, domain terms, domain lifecycles, functional requirements, quality requirements, constraints, structured behaviours — with every artifact present as a box and every canonical relationship drawn as a line between two boxes. Several relationships from one artifact to the same other artifact MUST share one line, so that a line's weight never suggests strength. A kind outside this list is drawn in a further column after them; a kind absent from the model has no column.
+- the **Columns view**, which draws one column per artifact kind, in this order: actors, journeys, use cases, bounded contexts, business rules, domain terms, domain lifecycles, functional requirements, quality requirements, constraints, structured behaviours — with every artifact present as a box and every canonical relationship drawn as a line between two boxes. The Overview map and the Columns view draw every artifact whose status the filter FR-EXPLORER-STATUS defines shows. Several relationships from one artifact to the same other artifact MUST share one line, so that a line's weight never suggests strength. A kind outside this list is drawn in a further column after them; a kind absent from the model has no column.
+
+The context map is opened from the Overview and is not a fourth map view: it draws bounded contexts and adds up the relationships between the artifacts that name them. FR-EXPLORER-CONTEXT-MAP states how it is operated. The rules below on what a map may draw or imply, and on identical layout, apply to it as well.
 
 The state diagram FR-EXPLORER-LIFECYCLE defines draws one artifact's authored content, not the compiled graph, and is not a graph projection.
 
@@ -48,7 +51,7 @@ On a viewport as narrow as a phone, a map shrunk until the whole drawing fits is
 
 Completeness is a property of reachability, not of drawing: every artifact and every canonical relationship MUST be reachable and readable through the Artifact Reader, the Catalog, search and deep links, so that no traversal depends on interpreting a map. A map is an accelerator over the Reader, never the only route.
 
-Selecting an artifact in any view MUST make it the page's single selected artifact as FR-EXPLORER-ADDRESSING defines; no view holds a selection of its own. No map MAY draw a node, relationship or direction the compiled graph does not contain, and no position, size, colour, ordering or animation MAY imply importance, maturity, lifecycle, sequence or causality the model does not record. There are two exceptions, both for the Focus and Columns views: the **coverage overlay** FR-EXPLORER-RECORDED-RESULTS defines on a page generated with evidence, and the **citations overlay** FR-EXPLORER-CITATIONS defines on a page generated with citations. At most one is on. While the reader has one on, those views MAY carry one of its marks per artifact and a legend that names every mark it uses. An overlay MUST NOT change any position, size, ordering, line or label, and turning it off MUST restore the views exactly. Its marks report recorded test results or references to an artifact, which the model does not record, so they MUST be visibly distinct from the model's own kind colours and MUST NOT appear while the overlay is off. For identical model content, an identical viewport and identical reader state, every map MUST be laid out identically: layout MUST NOT depend on the clock or on unseeded randomness.
+Selecting an artifact in any view MUST make it the page's single selected artifact as FR-EXPLORER-ADDRESSING defines; no view holds a selection of its own. No map MAY draw a node, relationship or direction the compiled graph does not contain, and no position, size, colour, ordering or animation MAY imply importance, maturity, lifecycle, sequence or causality the model does not record. There are two exceptions, both for the Overview map and the Focus and Columns views: the **coverage overlay** FR-EXPLORER-RECORDED-RESULTS defines on a page generated with evidence, and the **citations overlay** FR-EXPLORER-CITATIONS defines on a page generated with citations. At most one is on. While the reader has one on, those views MAY carry one of its marks per artifact and a legend that names every mark it uses. An overlay MUST NOT change any position, size, ordering, line or label, and turning it off MUST restore the views exactly. Its marks report recorded test results or references to an artifact, which the model does not record, so they MUST be visibly distinct from the model's own kind colours and MUST NOT appear while the overlay is off. On the context map, the bars those two requirements define for each context are admitted under the same conditions, except that they need no switch. For identical model content, an identical viewport and identical reader state, every map MUST be laid out identically: layout MUST NOT depend on the clock or on unseeded randomness.
 
 ## Rationale
 
@@ -60,7 +63,7 @@ Recorded test results are the first information from outside the model that read
 
 ## Acceptance Scenarios
 
-- The Product Explorer is opened: the Overview map shows one region per kind present, every artifact appears as a chip, and the kind-level aggregate is still available on the Overview. No other projection exists.
+- The Product Explorer is opened: the Overview map shows one region per kind present, every artifact appears as a chip, and the kind-level aggregate is still available on the Overview. On a model with several bounded contexts the context map opens from the Bounded Contexts region. No other projection exists.
 - The Columns view shows its columns in the stated order; use cases and domain terms sit under labels naming their bounded contexts; every relationship of the compiled graph is drawn, and an artifact that names the same other artifact seven times is joined to it by one line.
 - A model in which one use case records no bounded context is drawn: that use case appears in a group labelled as having no single context, and nothing else changes.
 - The reader turns the wheel over the Overview map and the page scrolls; over the Columns view the map pans; with the modifier key held, each map zooms.

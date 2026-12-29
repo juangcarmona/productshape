@@ -130,7 +130,7 @@ export function buildExplorerHtml(
     ['<kbd>f</kbd>', 'Open the Focus view on the artifact you are on'],
     ['<kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd>', 'Zoom the map in, out, or fit it to the view'],
     ['<kbd>l</kbd>', 'Open or close the details panel'],
-    ['<kbd>Esc</kbd>', 'Close search or this list; clear the selection on a map'],
+    ['<kbd>Esc</kbd>', 'Close search, this list or the context map; clear the selection on a map'],
     ['<kbd>?</kbd>', 'Show these shortcuts'],
   ]
     .map(([keys, what]) => `<dt>${keys}</dt><dd>${what}</dd>`)
@@ -161,7 +161,7 @@ export function buildExplorerHtml(
     '<a href="#/columns" data-view="columns" data-icon="columns">Columns</a>',
     `<a href="#/artifacts" data-view="artifacts" data-icon="list">Artifacts<span class="pill">${graph.nodes.length}</span></a>`,
     '</nav>',
-    '<span class="spacer"></span>',
+    '<div class="spacer"><div class="stbar" id="status-filter" role="group" aria-label="Status" hidden></div></div>',
     '<button type="button" class="findbtn" id="find-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" data-icon="search"><span class="lbl">Search the product</span><kbd>/</kbd></button>',
     '<button type="button" class="iconbtn menubtn" id="menu-toggle" aria-expanded="false" aria-controls="site-views" aria-label="Views and display options" title="Views and display options" data-icon="menu"></button>',
     '<div class="seg" role="group" aria-label="Appearance">',
@@ -178,10 +178,13 @@ export function buildExplorerHtml(
     // data (every artifact as a chip, no authored content), then the aggregate below it.
     '<section id="view-overview" aria-labelledby="h-overview">',
     '<h2 class="view" id="h-overview">Overview</h2>',
-    summaryLineHtml([
-      ...(evidence ? [evidenceSummaryHtml(evidence)] : []),
-      ...(citations ? [citationsSummaryHtml(citations)] : []),
-    ]),
+    summaryLineHtml(
+      [
+        ...(evidence ? [evidenceSummaryHtml(evidence)] : []),
+        ...(citations ? [citationsSummaryHtml(citations)] : []),
+      ],
+      overlayControls,
+    ),
     mapBox(
       'overview',
       'Overview map: every artifact, by kind',
@@ -235,6 +238,8 @@ export function buildExplorerHtml(
       : '<p class="note">This model declares no relationships.</p>',
     '</div>',
     '</div>',
+    // The context map takes the place of everything above while it is open; drawn on demand.
+    '<div id="context-map" hidden></div>',
     '</section>',
 
     // ---- Focus view: one artifact among its neighbours, drawn from the data on demand.
@@ -242,6 +247,7 @@ export function buildExplorerHtml(
     '<div class="mapbar">',
     '<h2 class="view" id="h-focus">Focus</h2>',
     '<nav class="trail" id="focus-trail" aria-label="Recently focused"></nav>',
+    '<span class="stl" id="focus-hidden" role="status"></span>',
     overlayControls,
     '</div>',
     mapBox(

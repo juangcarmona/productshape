@@ -4,7 +4,8 @@
  * Everything here is emitted only when the Explorer is generated with evidence. The data comes from
  * the same `CoverageReport` the `evidence coverage` command renders, so both surfaces agree. The
  * unit of status is the verification entry; Use Cases and bounded contexts get counts only. No
- * surface labels anything implemented, complete, done or proof, and the maps are untouched.
+ * surface labels anything implemented, complete, done or proof, and the maps change only while the
+ * reader has the overlay on.
  */
 import { escapeHtml } from '../markdown.js';
 import {
@@ -106,6 +107,16 @@ export function explorerEvidenceJson(report: CoverageReport, artifacts: LoadedAr
     }
   }
 
+  // The requirements a Use Case counts, with their counts, so a map can count the shown ones only.
+  const inUseCase: Record<string, [string, StateCounts][]> = {};
+  for (const useCase of report.useCases)
+    for (const requirement of useCase.requirements) {
+      const states = emptyStates();
+      for (const entry of report.entries)
+        if (entry.artifact === requirement) states[entry.state] += 1;
+      (inUseCase[useCase.artifact] ??= []).push([requirement, states]);
+    }
+
   const payload = {
     statement: report.statement,
     modelRevision: report.modelRevision ?? null,
@@ -123,6 +134,7 @@ export function explorerEvidenceJson(report: CoverageReport, artifacts: LoadedAr
     requirementLevel,
     counts,
     inContext,
+    inUseCase,
   };
   return JSON.stringify(payload).replaceAll('<', '\\u003c');
 }
@@ -154,7 +166,7 @@ function stackedBar(rollUp: RollUp): string {
 /** The order of the states in the bar, the legend and the summary line: the most urgent first. */
 const coverageUrgency = ['failing', 'outdated', 'no-evidence', 'passing'] as const;
 
-/** The coverage switch of the Focus and Columns map bars, with its legend; only with evidence. */
+/** The coverage switch of the maps, with its legend; only with evidence. */
 export function coverageControl(): OverlayControl {
   return {
     legend: `<span class="covlegend evlegend" aria-hidden="true">${coverageUrgency
@@ -224,9 +236,10 @@ export const evidenceStyle = `
 :root[data-coverage='on'] .evlegend { display: inline-flex; }
 .evkey { display: inline-flex; align-items: center; gap: 0.25rem; }
 .evkey i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--ev); }
-.fbox > .cov { display: none; }
+.fbox > .cov, .mchip > .cov { display: none; }
 /* Always as wide as the box: a bar with an empty end would read as progress. */
-:root[data-coverage='on'] .fbox > .cov { display: flex; gap: 1px; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; }
+:root[data-coverage='on'] .fbox > .cov, :root[data-coverage='on'] .mchip > .cov { display: flex; gap: 1px; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; }
+:root[data-coverage='on'] .mchip > .cov { height: 4px; }
 .cov i { display: block; min-width: 4px; background: var(--ev); }
 .recorded { margin-top: 1.8rem; border-top: 1px solid var(--line-strong); padding-top: 0.5rem; }
 .recorded h4 { margin: 0 0 0.2rem; font-size: 0.85rem; }
@@ -261,6 +274,7 @@ export const evidenceScript = String.raw`
   var counts = EV.counts || {};
   var requirementLevel = EV.requirementLevel || {};
   var inContext = EV.inContext || {};
+  var inUseCase = EV.inUseCase || {};
   var mk = function (tag, cls, text) {
     var node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -310,20 +324,33 @@ export const evidenceScript = String.raw`
     return ul;
   };
 
-  /* The coverage overlay (FR-EXPLORER-RECORDED-RESULTS): one bar per artifact on the Focus and
-     Columns views, divided by the states of its entries, the most urgent first. Counts, never a
+  /* The coverage overlay (FR-EXPLORER-RECORDED-RESULTS): one bar per artifact on the maps, divided by the states of its entries, the most urgent first. Counts, never a
      state, a score or a percentage. */
   var URGENCY = ['failing', 'outdated', 'no-evidence', 'passing'];
   var coverageOn = false;
   var marked = [];
-  var countsFor = function (id) {
+  /** The counts of the shown artifacts a Use Case or a bounded context counts, and which they are. */
+  var gather = function (rows, shown) {
+    var c = { entries: 0, ids: [], states: { passing: 0, failing: 0, outdated: 0, 'no-evidence': 0 } };
+    for (var i = 0; i < rows.length; i += 1) {
+      if (!shown(rows[i][0])) continue;
+      c.ids.push(rows[i][0]);
+      for (var s = 0; s < EV.states.length; s += 1) {
+        c.states[EV.states[s]] += rows[i][1][EV.states[s]] || 0;
+        c.entries += rows[i][1][EV.states[s]] || 0;
+      }
+    }
+    return c;
+  };
+  var countsFor = function (id, shown) {
     var list = entries[id];
     if (list && list.length) {
       var c = { entries: list.length, states: { passing: 0, failing: 0, outdated: 0, 'no-evidence': 0 } };
       for (var i = 0; i < list.length; i += 1) c.states[list[i].state] += 1;
       return c;
     }
-    return counts[id] && counts[id].entries > 0 ? counts[id] : null;
+    var c2 = gather(inUseCase[id] || inContext[id] || [], shown);
+    return c2.entries > 0 ? c2 : null;
   };
   var describe = function (box) {
     var said = box.querySelector('.cov-said');
@@ -331,10 +358,10 @@ export const evidenceScript = String.raw`
     else box.removeAttribute('aria-describedby');
   };
   window.ProductExplorerEvidence = {
-    /* Called for every artifact a map places; only the Focus and Columns boxes carry a mark. */
-    mark: function (box, id, mapName) {
-      if (!box.classList.contains('fbox')) return;
-      var c = countsFor(id);
+    /* Called for every artifact a map places; the background marks of the Focus view carry none. */
+    mark: function (box, id, mapName, shown) {
+      if (box.classList.contains('dot')) return;
+      var c = countsFor(id, shown);
       if (!c) return;
       var mark = mk('span', 'cov');
       mark.setAttribute('aria-hidden', 'true');
@@ -368,6 +395,22 @@ export const evidenceScript = String.raw`
     },
     states: function () {
       return EV.states.slice();
+    },
+    urgency: function () {
+      return URGENCY.slice();
+    },
+    /* The entries in one state, of the shown artifacts. */
+    count: function (state, shown) {
+      var n = 0;
+      for (var id in entries) {
+        if (!shown(id)) continue;
+        for (var i = 0; i < entries[id].length; i += 1) if (entries[id][i].state === state) n += 1;
+      }
+      return n;
+    },
+    /* The shown artifacts whose entries count for a bounded context, and those entries by state. */
+    inContext: function (id, shown) {
+      return gather(inContext[id] || [], shown);
     },
     label: label,
     valid: function (state) {
