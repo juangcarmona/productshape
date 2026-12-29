@@ -93,10 +93,10 @@ Requirements show the counts of their entries by state, for example "2 of 3 scen
 - the Reader of a Functional Requirement, Quality Requirement or Structured Behaviour lists each entry with its state, reason and tests;
 - the Reader of a Use Case or bounded context shows counts and a stacked bar, never a state of its own. A bounded context also lists the requirements and behaviours it selects (the same selection as `--scope`), each with its counts;
 - the Catalog offers a "Recorded results" filter by entry state (`r=` in the address), which combines with the other filters;
-- the Focus and Columns maps offer a **Coverage** switch in their bar, off by default (`o=c` in the address). Turned on, each artifact with entries in scope carries one bar across the foot of its box, divided between the states of its entries in proportion to their number (Failing, Stale, No evidence, Passing). The bar is always as wide as the box: it is not a progress bar and has no percentage. Pointing at it lists every state's count. The legend has a line of its own under the switches. The Overview map has no marks;
+- the Overview, Focus and Columns maps offer a **Coverage** switch in their bar, off by default (`o=c` in the address). Turned on, each artifact with entries in scope carries one bar across the foot of its box, divided between the states of its entries in proportion to their number (Failing, Stale, No evidence, Passing). The bar is always as wide as the box: it is not a progress bar and has no percentage. Pointing at it lists every state's count. The legend has a line of its own under the switches. The Overview map has no marks;
 - the Overview opens with one line above its map: the count of entries in each state present, each a link to the Catalog filter. With `--citations` the same line counts the covered artifacts by citation state.
 
-Without an evidence option the page carries no evidence data and no Coverage switch. The Overview map never changes. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` and `CHG-EXPLORER-COVERAGE-MAPS` (phases 1 and 2 of issue #344).
+Without an evidence option the page carries no evidence data and no Coverage switch. No map changes until the switch is on. Evidence below specification 0.5.0, or with a format other than `html`, is refused with exit code 2. This implements `CHG-EXPLORER-RECORDED-RESULTS` and `CHG-EXPLORER-COVERAGE-MAPS` (phases 1 and 2 of issue #344).
 
 ## Warnings and exit codes
 

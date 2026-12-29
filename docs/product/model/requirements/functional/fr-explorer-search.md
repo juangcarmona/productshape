@@ -14,6 +14,7 @@ verification:
   - scenario: Results are navigable and selectable by keyboard, and the query can be cleared without losing the current artifact
   - scenario: Search is invoked from every surface through one visible control and a stated keyboard shortcut, and opens over the current surface without changing the selection
   - scenario: The canonical narrowing the Catalog offers is available where the query is typed, and narrows the results it ranks
+  - scenario: Results are artifacts whose status is shown, and the page states how many further matches are hidden by status
   - scenario: A query matching nothing produces an explicit no-results state naming the query
   - scenario: Identical queries against identical model content produce identical result order
 ---
@@ -34,7 +35,7 @@ A query equal to an artifact's identifier MUST place that artifact first. Each r
 
 If the page limits how many results it displays, it MUST state how many matches exist in total, and MUST NOT display a lower-ranked match in place of a higher-ranked one. Truncation MUST never be silent. The total MUST be derived from the embedded model for that Product Explorer rather than copied into documentation or source comments.
 
-Search MUST be an action the reader can invoke from every surface — the Overview, the Catalog, the Reader and the projections — through one visible control that is always present and through a keyboard shortcut the page states. Invoking it MUST open the search over the current surface, focused and ready for a query, without changing the selected artifact; dismissing it MUST return the reader to where they were. Where the query is typed, the reader MUST also be able to apply the canonical narrowing FR-EXPLORER-CATALOG defines, and the results MUST be ranked within that narrowing.
+Search MUST be an action the reader can invoke from every surface — the Overview, the Catalog, the Reader and the projections — through one visible control that is always present and through a keyboard shortcut the page states. Invoking it MUST open the search over the current surface, focused and ready for a query, without changing the selected artifact; dismissing it MUST return the reader to where they were. Where the query is typed, the reader MUST also be able to apply the canonical narrowing FR-EXPLORER-CATALOG defines, and the results MUST be ranked within that narrowing. The results MUST be artifacts whose status the filter FR-EXPLORER-STATUS defines shows, and when the query also matches artifacts with a hidden status the page MUST state how many, including when nothing else matches.
 
 Search MUST be fully operable from the keyboard: reaching the field, moving through results, selecting a result, and clearing the query. Selecting a result MUST make its artifact the single selected artifact as defined by FR-EXPLORER-ADDRESSING. Clearing the query MUST return the reader to browsing without discarding the artifact they had selected. A query matching no artifact MUST produce an explicit no-results state that names the query rather than an empty list.
 

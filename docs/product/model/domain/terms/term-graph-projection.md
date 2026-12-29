@@ -12,7 +12,7 @@ synonyms:
 
 One purpose-built rendering of the product graph — a subset of it, an aggregation of it, or an arrangement of all of it — chosen because it answers a specific reading question. A projection is defined by what it selects, what it aggregates, how it arranges what remains, and which question that arrangement serves. It never claims to be the graph.
 
-The Product Explorer has four. The **kind-level aggregate** groups artifacts and relationships by kind with exact counts, answering how the families of artifacts compose and trace to one another. The **Overview map** shows every artifact as a chip in its kind's region, grouped by bounded context, answering what the product is made of. The **Focus view** centres one artifact among its neighbours, answering what this artifact connects to and through what. The **Columns view** lays every artifact out in one column per kind with every relationship drawn, answering how a thread runs across the kinds.
+The Product Explorer has five. The **kind-level aggregate** groups artifacts and relationships by kind with exact counts, answering how the families of artifacts compose and trace to one another. The **Overview map** shows every artifact as a chip in its kind's region, grouped by bounded context, answering what the product is made of. The **Focus view** centres one artifact among its neighbours, answering what this artifact connects to and through what. The **Columns view** lays every artifact out in one column per kind with every relationship drawn, answering how a thread runs across the kinds. The **context map**, on a model with two or more bounded contexts, draws one box per context and a numbered line between contexts whose artifacts are related, answering how the contexts of the product relate.
 
 ## Distinguish From
 
@@ -20,7 +20,7 @@ The Product Explorer has four. The **kind-level aggregate** groups artifacts and
 - **A Product Explorer.** The Product Explorer is the generated file that carries the projections along with the artifact content and the search index. The projections are what the Product Explorer shows; the Product Explorer is what a reader is given.
 - **A diagram of the model.** A diagram is a drawing someone arranged, judged by how faithfully it reproduces the structure. A projection is laid out by a fixed, deterministic rule from the graph alone, and judged by whether it answers its question.
 - **The state diagram of a domain lifecycle.** It draws the states and transitions authored inside one artifact. A projection renders the product graph, whose nodes are artifacts.
-- **A filter or a query.** Filtering narrows what a reader sees. The projection is the prior decision about what to select, aggregate and arrange at all.
+- **A filter or a query.** Filtering narrows what a reader sees: with the status filter of the Product Explorer, a projection draws the artifacts of the chosen statuses and stays the same projection. The projection is the prior decision about what to select, aggregate and arrange at all.
 
 ## Usage
 

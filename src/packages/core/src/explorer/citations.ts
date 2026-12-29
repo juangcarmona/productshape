@@ -25,7 +25,7 @@ const legendLabels: Record<CitationCoverageState, string> = {
   code: 'Cited in code or tests',
 };
 
-/** The citations switch of the Focus and Columns map bars, with its legend. */
+/** The citations switch of the maps, with its legend. */
 export function citationsControl(): OverlayControl {
   return {
     legend: `<span class="covlegend cilegend" aria-hidden="true">${[...citationStates]
@@ -110,9 +110,11 @@ export const citationsStyle = `
 :root[data-citations='on'] .cilegend { display: inline-flex; }
 .cikey { display: inline-flex; align-items: center; gap: 0.25rem; }
 .cikey i, .cit { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--ci); }
-.fbox > .cit { display: none; }
+.fbox > .cit, .mchip > .cit { display: none; }
 :root[data-citations='on'] .fbox > .cit { display: block; position: absolute; top: 7px; right: 8px; }
+:root[data-citations='on'] .mchip > .cit { display: block; position: absolute; top: 9px; right: 7px; }
 :root[data-citations='on'] .fbox > .bid { padding-right: 1.3rem; }
+:root[data-citations='on'] #map-overview .mchip { padding-right: 20px; }
 .citedby { margin-top: 1.8rem; border-top: 1px solid var(--line-strong); padding-top: 0.5rem; }
 .citedby h4 { margin: 0 0 0.2rem; font-size: 0.85rem; }
 .citedby p { margin: 0.2rem 0 0.5rem; font-size: 0.86rem; }
@@ -152,10 +154,10 @@ export const citationsScript = String.raw`
     else if (box.getAttribute('aria-describedby') === said.id) box.removeAttribute('aria-describedby');
   };
   window.ProductExplorerCitations = {
-    /* Called for every artifact a map places; only the Focus and Columns boxes carry a mark. */
+    /* Called for every artifact a map places; the background marks of the Focus view carry none. */
     mark: function (box, id, mapName) {
       var a = of(id);
-      if (!a || !box.classList.contains('fbox')) return;
+      if (!a || box.classList.contains('dot')) return;
       var mark = mk('span', 'cit ci-' + a.state);
       mark.setAttribute('aria-hidden', 'true');
       mark.title = 'Citations: ' + CD.labels[a.state];
@@ -177,6 +179,21 @@ export const citationsScript = String.raw`
     },
     states: function () {
       return CD.states.slice();
+    },
+    /* The covered artifacts among these, by state. */
+    tally: function (ids) {
+      var out = {};
+      for (var i = 0; i < ids.length; i += 1) {
+        var a = of(ids[i]);
+        if (a) out[a.state] = (out[a.state] || 0) + 1;
+      }
+      return out;
+    },
+    /* The covered artifacts in one state, of the shown ones. */
+    count: function (state, shown) {
+      return Object.keys(CD.artifacts).filter(function (id) {
+        return CD.artifacts[id].state === state && shown(id);
+      }).length;
     },
     valid: function (state) {
       return CD.states.indexOf(state) >= 0;

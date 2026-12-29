@@ -136,6 +136,8 @@ const expectedIds: Record<string, string[]> = {
     // Added by CHG-EXPLORER-PANEL (side panel and lifecycle state diagram).
     'FR-EXPLORER-PANEL',
     'FR-EXPLORER-LIFECYCLE',
+    'FR-EXPLORER-CONTEXT-MAP',
+    'FR-EXPLORER-STATUS',
     // Added by CHG-RECOVERY-SESSIONS (deterministic brownfield recovery).
     'FR-RECOVER',
     // Added by CHG-RELEASE-CONTRACT-001 (executable release contract).

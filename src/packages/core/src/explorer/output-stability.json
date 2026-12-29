@@ -1,9 +1,9 @@
 {
-  "page:minimal": "53f982ee8198cebbf85d243adbfa5577b7a64822825e0272095f81a10781fb44",
-  "page:minimal-no-revision": "136d1b0688682df5a57cf665aeb40f08d5338040361d3ed25228e5f33ec82eda",
-  "page:example-shop": "b6412a1090ccd90000eda9dd9ba505739dbcbcbbe78c5def101553a4ab08492e",
-  "page:coverage-fixture": "0cb08f1f0ec57121d15f50ea6eb1755e583589538ff7e0b052e8975b08484fed",
-  "page:coverage-fixture-with-evidence": "406cbdb4dffca27c58d73ff491dfa1ce1c526f647c6c921ea23665800bb788ac",
-  "part:stylesheet": "734fd7b99443e22d7b39aa0022747b5c3799b65f8ab0e12d2c7d921784282bec",
-  "part:client-script": "4ac6fd5468e10e1cc6d826a014d2acd0f6a315edd9af0f2a6fc9c046ba015f97"
+  "page:minimal": "8245b49e78184117bfe1943b6b85b5b38364ace57792e82bc6aad5c71ab5fe03",
+  "page:minimal-no-revision": "7bc7a195838a22bc38fe6d72a7ea4a30b33b88e16b519ff1f89c0c8883a1229f",
+  "page:example-shop": "7e37db8d714016faad73b20f5215fb82a8887864a22c58fa6edb701fd490d253",
+  "page:coverage-fixture": "e4e4e45fd84302f8576f1f8eb92d58eb016e01f41927835811b0663dbc72b750",
+  "page:coverage-fixture-with-evidence": "573c316e8e3aabcd2cbc78385e13b30b712bd50d5a5c21b246dba49a79a01fc8",
+  "part:stylesheet": "191979f65ea565dd210ae04915f8479ea9aad2340ef28116e09aafc395c1b4b3",
+  "part:client-script": "935d526dc338ab23a728f53239c4f662a0a2f7256c39b2a02320c5e973a38d4c"
 }

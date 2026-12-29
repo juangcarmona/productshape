@@ -328,9 +328,13 @@ describe('graph --format html with evidence: the coverage overlay', () => {
     doc = dom.window.document;
   });
 
-  it('offers a Coverage control on the Focus and Columns views only, off by default, with a legend', () => {
+  it('offers a Coverage control on every map, off by default, with a legend', () => {
     const controls = [...doc.querySelectorAll('[data-coverage-toggle]')];
-    expect(controls.map((c) => c.closest('section')!.id)).toEqual(['view-focus', 'view-columns']);
+    expect(controls.map((c) => c.closest('section')!.id)).toEqual([
+      'view-overview',
+      'view-focus',
+      'view-columns',
+    ]);
     for (const c of controls) {
       expect(c.textContent).toBe('Coverage');
       expect(c.getAttribute('aria-pressed')).toBe('false');
@@ -425,10 +429,23 @@ describe('graph --format html with evidence: the coverage overlay', () => {
     expect(line.textContent).not.toMatch(/%/);
   });
 
-  it('draws no mark on the Overview map', () => {
-    navigate('#/?o=c');
-    expect(doc.querySelectorAll('#map-overview .mchip').length).toBeGreaterThan(0);
-    expect(doc.querySelector('#map-overview .cov')).toBeNull();
+  it('marks the Overview chips as the Columns boxes, from a switch on its own line', () => {
+    const marks = (map: string) =>
+      Object.fromEntries(
+        [...doc.querySelectorAll(`#map-${map} [data-id]`)]
+          .filter((n) => n.querySelector('.cov'))
+          .map((n) => [n.getAttribute('data-id')!, n.querySelector('.cov')!.getAttribute('title')]),
+      );
+    navigate('#/');
+    doc.querySelector<HTMLElement>('#view-overview .ovsum [data-coverage-toggle]')!.click();
+    expect(doc.documentElement.getAttribute('data-coverage')).toBe('on');
+    const overview = marks('overview');
+    expect(Object.keys(overview).length).toBeGreaterThan(0);
+    navigate('#/columns?o=c');
+    expect(marks('columns')).toEqual(overview);
+    // The chip still reads as its identifier alone.
+    const chip = doc.querySelector('#map-overview [data-id="UC-SHORTEN"]')!;
+    expect(chip.firstChild!.textContent).toBe('SHORTEN');
   });
 
   it('uses the same solid mark for every state and none of the forbidden labels', () => {

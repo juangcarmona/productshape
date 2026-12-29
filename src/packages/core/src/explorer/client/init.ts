@@ -8,6 +8,9 @@ export const init = String.raw`
 
   var render = function () {
     applyPresentation();
+    renderStatusFilter();
+    renderSummaryLine();
+    renderHiddenNeighbours();
     for (var v = 0; v < views.length; v += 1) {
       var section = doc.getElementById('view-' + views[v]);
       if (section) section.hidden = views[v] !== state.view;
@@ -19,7 +22,7 @@ export const init = String.raw`
       else links[l].removeAttribute('aria-current');
       /* Every view tab carries the one selection, so switching views never loses it. */
       var carried = target === 'focus' ? defaultFocusId() : state.id;
-      links[l].setAttribute('href', hashFor({ view: target, id: carried, cat: target === 'artifacts' || target === 'focus' ? linkCat() : emptyCat() }));
+      links[l].setAttribute('href', hashFor({ view: target, id: carried, cat: target === 'artifacts' || target === 'focus' ? linkCat() : catWith(emptyCat(), { t: state.cat.t }) }));
     }
     doc.body.setAttribute('data-pane', state.view === 'artifacts' && (state.id || state.unknown) ? 'detail' : 'master');
 
@@ -51,7 +54,9 @@ export const init = String.raw`
             ? 'Artifacts · ' + explorerTitle
             : state.view === 'focus' && current
               ? 'Focus · ' + current.id + ' ' + (current.title || '') + ' · ' + explorerTitle
-              : state.view !== 'overview' && viewName
+              : contextMapOpen()
+                ? 'Context map · ' + explorerTitle
+                : state.view !== 'overview' && viewName
                 ? viewName + ' · ' + explorerTitle
                 : explorerTitle;
     if (state.view === 'artifacts' && (changedView || changedId)) revealCurrent();
@@ -98,7 +103,7 @@ export const init = String.raw`
   );
 
   var clearChanges = function (which) {
-    if (which === 'all') return { k: null, s: null, c: null, f: null, r: null, u: null };
+    if (which === 'all') return { k: null, c: null, f: null, r: null, u: null };
     var changes = {};
     changes[which] = null;
     return changes;
@@ -195,6 +200,8 @@ export const init = String.raw`
 
   for (var mapName in maps) if (hasOwn(maps, mapName)) wireMap(maps[mapName]);
   wireMapControls();
+  wireStatusFilter();
+  wireContextMap();
   if (cardEl) {
     cardEl.addEventListener('mouseenter', function () {
       var m = activeMap();
@@ -202,6 +209,11 @@ export const init = String.raw`
     });
   }
   window.addEventListener('resize', function () {
+    placeStatusFilter();
+    if (contextMapOpen()) {
+      drawContextMap();
+      return;
+    }
     var m = activeMap();
     if (!m || !m.plane) return;
     /* Crossing the phone boundary changes the layout and redraws once; any other resize refits. */
@@ -302,10 +314,12 @@ export const init = String.raw`
         ev.preventDefault();
         focusOn(attended);
       }
-    } else if (activeMap() && (ev.key === '+' || ev.key === '=' || ev.key === '-' || ev.key === '0')) {
+    } else if (activeMap() && !contextMapOpen() && (ev.key === '+' || ev.key === '=' || ev.key === '-' || ev.key === '0')) {
       ev.preventDefault();
       if (ev.key === '0') fitMap(activeMap());
       else zoomCentre(activeMap(), ev.key === '-' ? 0.8 : 1.25);
+    } else if (ev.key === 'Escape' && contextMapOpen()) {
+      escapeContextMap();
     } else if (ev.key === 'Escape' && (state.view === 'columns' || state.view === 'overview') && state.id) {
       stayOn(null);
     }

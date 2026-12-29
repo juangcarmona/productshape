@@ -87,7 +87,7 @@ export const overviewMap = String.raw`
       var cols = [];
       var used = 0;
       for (var a = i; a < j; a += 1) {
-        var need = Math.max(1, Math.ceil(((LABELS[COLUMNS[a]] || COLUMNS[a]).length * 7.6 + 90) / pitch));
+        var need = Math.max(1, Math.ceil(((LABELS[COLUMNS[a]] || COLUMNS[a]).length * 7.6 + 90 + (opensContextMap(COLUMNS[a]) ? CMOPEN_W : 0)) / pitch));
         cols.push(need);
         used += need;
       }
@@ -141,6 +141,7 @@ export const overviewMap = String.raw`
         head.appendChild(tokenFor(kind));
         head.appendChild(el('span', null, LABELS[kind] || kind));
         head.appendChild(el('span', 'n', orderByKind[kind].length));
+        contextMapButton(head, kind);
         box.appendChild(head);
         m.plane.appendChild(box);
         var blocks = blocksOf(kind);
@@ -157,7 +158,7 @@ export const overviewMap = String.raw`
           for (var c = 0; c < blocks[b].list.length; c += 1) {
             var a = blocks[b].list[c];
             var chip = placeButton(m, 'mchip', a.id, { x: x + 10 + (c % cols) * rows[q].pitch, y: cy + Math.floor(c / cols) * W_CHIP_PY, w: rows[q].pitch - 6, h: W_CHIP_H }, a.kind);
-            chip.textContent = a.id.replace(/^[A-Z][A-Z0-9]*-/, '');
+            chip.insertBefore(doc.createTextNode(a.id.replace(/^[A-Z][A-Z0-9]*-/, '')), chip.firstChild);
           }
           cy += Math.ceil(blocks[b].list.length / cols) * W_CHIP_PY;
         }
@@ -171,7 +172,7 @@ export const overviewMap = String.raw`
   var buildOverviewMap = function () {
     var m = maps.overview;
     var phone = isPhone();
-    var builtKey = 'built|' + (phone ? 'phone' : 'wide|' + viewSize(m).w);
+    var builtKey = 'built|' + statusKey() + '|' + (phone ? 'phone' : 'wide|' + viewSize(m).w);
     if (!m.view || m.key === builtKey) return false;
     m.key = builtKey;
     if (!phone) return drawWideOverview(m);
@@ -234,6 +235,7 @@ export const overviewMap = String.raw`
       head.appendChild(tokenFor(tile.kind));
       head.appendChild(el('span', null, LABELS[tile.kind] || tile.kind));
       head.appendChild(el('span', 'n', orderByKind[tile.kind].length));
+      contextMapButton(head, tile.kind);
       box.appendChild(head);
       m.plane.appendChild(box);
       var cy = tile.y + TILE_HEAD;
@@ -251,7 +253,7 @@ export const overviewMap = String.raw`
           var a = block.list[c];
           var rect = { x: tile.x + TILE_PAD + (c % tile.cols) * CHIP_PX, y: cy + Math.floor(c / tile.cols) * CHIP_PY, w: CHIP_W, h: CHIP_H };
           var chip = placeButton(m, 'mchip', a.id, rect, a.kind);
-          chip.textContent = a.id.replace(/^[A-Z][A-Z0-9]*-/, '');
+          chip.insertBefore(doc.createTextNode(a.id.replace(/^[A-Z][A-Z0-9]*-/, '')), chip.firstChild);
         }
         cy += Math.ceil(block.list.length / tile.cols) * CHIP_PY;
       }

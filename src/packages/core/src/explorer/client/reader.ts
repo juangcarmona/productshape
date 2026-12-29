@@ -195,7 +195,6 @@ export const reader = String.raw`
     back.setAttribute('href', '#/artifacts' + catQuery(linkCat()));
     var crumbs = [];
     if (state.cat.k) crumbs.push(LABELS[state.cat.k] || state.cat.k);
-    if (state.cat.s) crumbs.push(state.cat.s);
     if (state.cat.c) crumbs.push(state.cat.c);
     if (state.cat.f) crumbs.push('filter “' + state.cat.f + '”');
     if (state.cat.r && EV) crumbs.push(EV.label(state.cat.r) + ' entries');

@@ -661,7 +661,7 @@ describe('the embedded application', () => {
     expect(doc.querySelector('#map-columns .plane')).toBeNull();
   });
 
-  it('filters the list by kind, status and text without losing the selection', () => {
+  it('filters the list by kind and text without losing the selection', () => {
     navigate('#/artifacts/UC-A');
     // Narrow from the search dialog's chips: the narrowing is shared with the list.
     (doc.getElementById('find-open') as HTMLButtonElement).click();
@@ -685,13 +685,16 @@ describe('the embedded application', () => {
   it('still narrows by a name-or-identifier filter carried by an older address', () => {
     load('#/artifacts?s=draft&f=UC');
     const chips = [...doc.querySelectorAll('#list-chips .chip')].map((c) => c.textContent);
-    expect(chips).toEqual(['Status: draft', 'Name or ID: “UC”']);
+    // The status it names is the page's status filter now, not a narrowing of the list.
+    expect(chips).toEqual(['Name or ID: “UC”']);
+    expect(doc.querySelector('[data-status="draft"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(doc.querySelector('[data-status="active"]')?.getAttribute('aria-pressed')).toBe('false');
     expect([...doc.querySelectorAll('#artifact-list a .aid')].map((a) => a.textContent)).toEqual([
       'UC-A',
     ]);
     (doc.querySelector('#list-chips [data-clear="all"]') as HTMLButtonElement).click();
     expect(doc.querySelectorAll('#list-chips .chip').length).toBe(0);
-    expect(dom.window.location.hash).toBe('#/artifacts');
+    expect(dom.window.location.hash).toBe('#/artifacts?t=draft');
   });
 
   it('says so when a filter matches nothing', () => {
@@ -1508,7 +1511,7 @@ describe('the overview and the catalog (SLI-EXPLORER-001)', () => {
   it('reproduces a query-and-filter state from its address in a fresh window', () => {
     open('#/artifacts?k=use-case&c=BC-Y&s=active');
     expect(new Set(listedIds())).toEqual(new Set(['UC-Y0', 'UC-Y1', 'UC-Y2']));
-    expect(chipTexts()).toEqual(['Kind: Use Cases', 'Status: active', 'Context: BC-Y']);
+    expect(chipTexts()).toEqual(['Kind: Use Cases', 'Context: BC-Y']);
   });
 
   it('preserves the discovery across opening a result and returning', () => {
@@ -1548,7 +1551,7 @@ describe('the overview and the catalog (SLI-EXPLORER-001)', () => {
         c.getAttribute('data-narrow'),
       ),
     );
-    for (const key of keys) expect(['k', 's', 'c']).toContain(key);
+    for (const key of keys) expect(['k', 'c']).toContain(key);
   });
 
   it('presents the aggregate as a kind-by-kind grid whose cells sum the aggregate rows', () => {
