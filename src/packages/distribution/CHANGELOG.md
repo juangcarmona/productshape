@@ -1,5 +1,12 @@
 # @prodshape/distribution
 
+## 0.19.2
+
+### Patch Changes
+
+- Updated dependencies [be7e80d]
+  - @prodshape/core@0.33.0
+
 ## 0.19.1
 
 ### Patch Changes
