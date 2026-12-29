@@ -20,6 +20,10 @@ The supported published CLI baseline is `@prodshape/cli@0.30.0`. Every stable pu
 - The status filter replaces the status choice in the search dialog. Addresses with `s=` still work.
 - Coverage marks on use cases and bounded contexts count only artifacts whose status is shown.
 
+### Fixed
+
+- The CLI no longer cuts large output when another process reads it through a pipe. `--format json` reports over 64 KB could arrive incomplete and fail to parse.
+
 ## [0.30.0]
 
 ### Changed
