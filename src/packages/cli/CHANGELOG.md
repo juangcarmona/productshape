@@ -1,5 +1,15 @@
 # @prodshape/cli
 
+## 0.31.0
+
+### Minor Changes
+
+- be7e80d: Add a context map, a status filter and Overview marks to the Product Explorer. Deprecated and retired artifacts are hidden when the page opens, with their number stated, until the reader turns them on.
+
+### Patch Changes
+
+- e07d92c: Flush complete CLI output before exiting so large JSON reports remain parseable when a consumer reads them through a pipe.
+
 ## 0.30.0
 
 ### Minor Changes

@@ -1,5 +1,12 @@
 # @prodshape/integration-speckit
 
+## 0.5.2
+
+### Patch Changes
+
+- Updated dependencies [be7e80d]
+  - @prodshape/core@0.33.0
+
 ## 0.5.1
 
 ### Patch Changes

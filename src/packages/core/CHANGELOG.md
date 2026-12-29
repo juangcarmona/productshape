@@ -1,5 +1,11 @@
 # @prodshape/core
 
+## 0.33.0
+
+### Minor Changes
+
+- be7e80d: Add a context map, a status filter and Overview marks to the Product Explorer. Deprecated and retired artifacts are hidden when the page opens, with their number stated, until the reader turns them on.
+
 ## 0.32.0
 
 ### Minor Changes
