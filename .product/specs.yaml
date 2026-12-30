@@ -1,0 +1,43 @@
+# The permanent specs this repository still keeps. The product model is the source of truth,
+# so this list only gets shorter: `prodshape specs check` refuses new specs and changed text.
+# Retire one with the retire-spec skill, or see `prodshape specs next`.
+schema: productshape/spec-list/v1
+specs:
+  openspec:ai-skills:
+    openspec/specs/ai-skills/spec.md: sha256:70f16b5c6d7c311e5de3ea862500f0a4bb70c0bde4c86f0f69622291356873f0
+  openspec:artifact-parsing:
+    openspec/specs/artifact-parsing/spec.md: sha256:4d2697426f0cc0246c4d6125bc85ff7afd79d83cecc5667740c76be3bcc9ec48
+  openspec:artifact-schemas:
+    openspec/specs/artifact-schemas/spec.md: sha256:dbde4de1e3fd913eff53da6cc68e9fd9136a59ef32cdebc1bf884b78a60449f0
+  openspec:changes/source-oriented-repository-layout:
+    openspec/changes/source-oriented-repository-layout/design.md: sha256:1ad7f3383ec48fd6154fd8d92c3141301d0be43e500a10cf77d6f6e4ab241ab9
+    openspec/changes/source-oriented-repository-layout/proposal.md: sha256:be89cb3634482a8d5f45616bda9d9c84eb9bd2d4a555a7b87ff73df04fd735e2
+    openspec/changes/source-oriented-repository-layout/tasks.md: sha256:610e4e0dbb6e2af4cfd1139d29e0771166218602a36c38fbae2234629d67254c
+  openspec:cli:
+    openspec/specs/cli/spec.md: sha256:461e218848bf0d53601490748ee754452e78174dc8410a61055eea5410a6b671
+  openspec:distribution:
+    openspec/specs/distribution/spec.md: sha256:64fd4385f85254f91ec8c127b054cf90e63d9ea7277af97b2e9cb3fb1ebcf5fa
+  openspec:engineering-publication:
+    openspec/specs/engineering-publication/spec.md: sha256:5382cbf8665ffb082e83e0c9437590c63e4751130c59ed55fa940355d2e3ff41
+  openspec:explorer-generation:
+    openspec/specs/explorer-generation/spec.md: sha256:dd6c42618e94a8b7abf0877721a69c8204d5659722fc7d29524e206e5ea04c8f
+  openspec:impact-analysis:
+    openspec/specs/impact-analysis/spec.md: sha256:683d696b6718f8ebdadb144ab993a413c23ff844ffc5635d555df367463c0c5b
+  openspec:methodology-docs:
+    openspec/specs/methodology-docs/spec.md: sha256:a8a4599f3c6e3140a2431a24ebd3f29adb41f716ddc12ac19f380819394aed2a
+  openspec:normative-specification:
+    openspec/specs/normative-specification/spec.md: sha256:a479e282d38b30314fbe310f282edb1ed29faa0699e8412439cc17cffc272680
+  openspec:product-exploration:
+    openspec/specs/product-exploration/spec.md: sha256:4fb75631419bf28c8db63a01835ad081e0728b7c78ac9946f2319e8fdf6553ec
+  openspec:product-graph:
+    openspec/specs/product-graph/spec.md: sha256:96c32381bbe28dd763405303326a972fa5d6525853d2addb3b644b7bcaeed9ea
+  openspec:public-brand:
+    openspec/specs/public-brand/spec.md: sha256:b0750965fccc787d2581c425278faf96d5983ecd7338dcf26cdda26137bfe364
+  openspec:public-product-site:
+    openspec/specs/public-product-site/spec.md: sha256:aad6f512ff4f218cadeea008e4ffee70b26cfbcf94f73675cffc786bb17fa77e
+  openspec:release-publishing:
+    openspec/specs/release-publishing/spec.md: sha256:11c01ffd1b95e4f946e68551d19c4ca615ca6dcd5cda5e226f5005b629d82854
+  openspec:self-hosted-product-model:
+    openspec/specs/self-hosted-product-model/spec.md: sha256:cca353d420c561c76e7dc3295d3a88954a19148f61580ff4f2d5b6651cb11b47
+  openspec:structural-validation:
+    openspec/specs/structural-validation/spec.md: sha256:e8e16f1fa614b0155c25285d70f870d8294ed224124454b4288504f8529911f5
