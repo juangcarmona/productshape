@@ -3,8 +3,6 @@
 # Retire one with the retire-spec skill, or see `prodshape specs next`.
 schema: productshape/spec-list/v1
 specs:
-  openspec:cli:
-    openspec/specs/cli/spec.md: sha256:461e218848bf0d53601490748ee754452e78174dc8410a61055eea5410a6b671
   openspec:distribution:
     openspec/specs/distribution/spec.md: sha256:64fd4385f85254f91ec8c127b054cf90e63d9ea7277af97b2e9cb3fb1ebcf5fa
   openspec:explorer-generation:
