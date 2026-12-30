@@ -1,0 +1,50 @@
+---
+id: CHG-PR-REPORT
+type: product-change
+title: Report what a pull request does to the product's examples and their evidence
+status: draft
+base-revision: 'ef05aa9'
+operations:
+  add:
+    - UC-PULL-REQUEST-REPORT
+    - FR-PULL-REQUEST-REPORT
+    - SB-REACHES-APART
+    - SB-SKIPPED-SINCE-BASE
+  modify: []
+  remove: []
+---
+
+## Problem
+
+A reviewer of a pull request cannot see what it does to the product. `impact --consumers` answers for one artifact at a time, the evidence coverage view answers for one run, and nothing compares two runs. In a pilot, the team had to build the comparison with the base branch, coverage by use case and the list of tests to review themselves, and found three different gaps by hand: use cases touched with no Structured Behaviour, Structured Behaviours with no test, and Structured Behaviours whose meaning was undecided while their tests passed. Skipped tests produce no evidence, so a test skipped since the base disappears without a trace.
+
+## Intended Product Outcome
+
+One read-only report per pull request, for its base and head. It lists the declared reach, from the Product Changes in the pull request, and the cited reach, from the citations of the changed files, apart. For each it lists the three gaps and the recorded drift without an issue. Given evidence and run summaries for both revisions, it lists what changed, including tests that had a result at the base and are skipped or gone at the head. It comes as Markdown for a comment, JSON for machines and one self-contained HTML page, attachable to the pull request's commit where a hosting service supports it. It gives no state, score or verdict and is never a merge gate.
+
+## Rationale
+
+The report collects in one place facts that already exist, at the moment a reviewer needs them. The two reaches stay apart because one is a declaration and the other a lead. Each gap calls for different work, so each has its own list. The comparison with the base exists because a skipped test is otherwise silent. The report has no verdict for the reasons the evidence coverage view has none.
+
+Pull request artifacts, now offered by at least one hosting service as files attached to a commit, are a natural place for the HTML page. The product writes files and depends on no service; publishing is documented, not built in.
+
+The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, and the drift list on the issue attribute of `CHG-DRIFT-ISSUE`. Without them, the report says what it cannot see.
+
+## Affected Product Areas
+
+Delivery integration: a new derived report over the product model, its citations and recorded evidence, read beside a pull request. The model, validation, citation verification, apply and acceptance are untouched.
+
+## Open Questions
+
+- `CON-NO-WEB-UI` allows the Product Explorer as the only web-facing form. Should the constraint name this report, as it would need to name the evidence coverage page too, or should the report be a view of the Product Explorer?
+- What is the command called, and does it take revisions, or the evidence and run summaries only?
+- Should Structured Behaviours a live Product Change modifies count as put in question only when the change has open questions, or always?
+- Should the report list the tests a reviewer should read, from `impact --consumers`, or only point to that command?
+
+## Product Acceptance
+
+A reader of the accepted definition can tell what the two reaches are and that they are never added together, which three gaps are listed, what the comparison with the base shows and what it needs, which formats are produced and under which static rules, that the product depends on no hosting service, and that the report gives no verdict.
+
+## Out of Scope
+
+Producing evidence or run summaries, publishing to any hosting service, a merge gate, a score, judging whether a skip is justified, and any change to the PDaC specification.

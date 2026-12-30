@@ -1,0 +1,66 @@
+---
+id: FR-PULL-REQUEST-REPORT
+type: functional-requirement
+title: Report a pull request's product reach, example gaps and evidence changes, without a verdict
+status: draft
+derived-from:
+  - UC-PULL-REQUEST-REPORT
+  - BR-SDD
+  - BR-CANONICAL
+  - CON-NO-WEB-UI
+verification:
+  - id: S1
+    scenario: The declared reach lists the artifacts a Product Change in the pull request adds, modifies or removes and the use cases they derive from, and the cited reach lists the artifacts cited by the changed code and test files, each in its own section
+  - id: S2
+    scenario: An artifact in both reaches is listed in each, and no count adds the two reaches together
+  - id: S3
+    scenario: Three gaps are listed apart for each reach - use cases without a Structured Behaviour, Structured Behaviours no test cites, and Structured Behaviours a live Product Change with open questions modifies
+  - id: S4
+    scenario: Given evidence and run summaries for base and head, a Structured Behaviour whose test had a result at the base and is skipped at the head is listed, with the reason the run summary gives
+  - id: S5
+    scenario: A citation whose test is gone at the head is listed apart from a skipped test
+  - id: S6
+    scenario: The report says that uncited code is not in the cited reach, and says which inputs it did not receive
+  - id: S7
+    scenario: The same inputs give byte-identical Markdown, JSON and HTML
+  - id: S8
+    scenario: The HTML page opens without a server or a network request, and carries no state, score, percentage or verdict for the pull request
+  - id: S9
+    scenario: Recorded drift without an issue that the reach touches is listed
+---
+
+## Requirement
+
+The product MUST provide a read-only report for a pull request, given its base and head revisions. It MUST NOT change any file of the repository.
+
+**Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach is the artifacts that a Product Change in the pull request adds, modifies or removes, with the use cases they derive from. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
+
+**Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change with an open question modifies. It MUST also list the recorded drift without an issue on the artifacts of either reach.
+
+**Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
+
+**Formats.** The report MUST be produced as Markdown, short enough for a pull request comment; as deterministic JSON; and as one self-contained HTML page that follows the same static rules as a Product Explorer: no server, no network request, no storage, no input that becomes product knowledge. The same inputs MUST give byte-identical output.
+
+**No verdict.** The report MUST NOT give the pull request a state, score, percentage or verdict, MUST NOT be described as proof or completeness, and MUST NOT be a precondition for merge. Every list is a set of leads to review.
+
+Publishing the report where a hosting service shows it, such as an artifact attached to a pull request's commit, is outside the product: the documentation MAY show how, for a given service, and the product MUST NOT depend on any service.
+
+## Rationale
+
+A reviewer of a pull request asks what it does to the product, and the answer is spread across the Product Change, the citations of the changed files and the evidence of two runs. Collecting it in one report, attached to the commit it describes, puts it where the review happens.
+
+Two reaches are kept apart because they are different kinds of fact. The declared reach is certain, because a Product Change states its operations; the cited reach is a lead, because a citation is a claim somebody recorded and uncited code is invisible to it. Most pull requests carry no Product Change, so without the cited reach the report would usually be empty; without the declared reach, a definition-only change would show nothing. Adding them together would make a lead look as certain as a declaration.
+
+The three gaps are the ones a pilot found in practice: use cases a pull request touched with no example at all, examples with no test, and examples whose meaning was still undecided while their tests passed. They are listed apart because each calls for different work: writing an example, writing a test, deciding a question.
+
+Comparing with the base exists because a skipped test produces no evidence, so skipping a failing test would otherwise turn a failure into silence.
+
+The report carries no verdict for the same reason the evidence coverage view carries none: a passing result is not proof, and one number would let two trivial passes hide one important failure. Keeping it out of the merge decision keeps teams from tuning tests to the number.
+
+The HTML follows the Product Explorer's static rules because `CON-NO-WEB-UI` allows no other web surface; whether the constraint names this report or the report becomes a view of the Explorer is a decision of the change that adds it. The product stays independent of hosting services, as its other outputs are, so the same page serves any service that can show a file.
+
+## Acceptance Scenarios
+
+- A pull request changes a test file that cites two Structured Behaviours and carries no Product Change. The declared reach is empty and says so; the cited reach lists both behaviours and the use cases they illustrate, and a use case among them with no other example is listed as a gap.
+- At the base a test of a Structured Behaviour failed; at the head it is skipped. The report lists the behaviour as skipped since the base, with the reason from the run summary.
+- The same inputs are given twice. The Markdown, JSON and HTML are byte-identical.

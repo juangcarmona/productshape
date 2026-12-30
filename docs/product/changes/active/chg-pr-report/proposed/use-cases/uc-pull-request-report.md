@@ -1,0 +1,57 @@
+---
+id: UC-PULL-REQUEST-REPORT
+type: use-case
+title: See what a pull request does to the product's examples and their evidence
+status: draft
+primary-actor: ACT-REPOSITORY-MAINTAINER
+supporting-actors:
+  - ACT-PRODUCT-ENGINEER
+  - ACT-AI-ASSISTANT
+bounded-context: BC-DELIVERY-INTEGRATION
+governed-by:
+  - BR-SDD
+  - BR-CANONICAL
+uses-terms:
+  - TERM-CITATION
+  - TERM-PRODUCT-ARTIFACT
+  - TERM-CURRENT-PRODUCT-MODEL
+---
+
+## Goal
+
+A derived, read-only report for one pull request that shows the reviewer which product artifacts it reaches, where those artifacts lack an example, an example lacks a test or an example is put in question, and which evidence changed against the base, with no verdict of its own.
+
+## Trigger
+
+A pull request is opened or updated. Continuous integration, the Product Engineer or the AI Assistant generates the report for the pull request's commit and attaches it where the reviewer reads the pull request.
+
+## Preconditions
+
+- The product model is loaded and valid at both the base and the head of the pull request.
+- Optionally, verification evidence and run summaries for the base and the head.
+
+## Main Flow
+
+1. The actor generates the report for a base and a head revision.
+2. The product finds the declared reach: the artifacts that a Product Change in the pull request adds, modifies or removes, and the use cases they derive from.
+3. The product finds the cited reach: the artifacts cited by the code and test files the pull request changes.
+4. For both reaches, reported apart, the product lists the use cases that no Structured Behaviour illustrates, the Structured Behaviours that no test cites, and the Structured Behaviours that a live Product Change with open questions modifies.
+5. Given evidence for both revisions, the product lists the Structured Behaviours whose evidence changed, including those whose test had a result at the base and is skipped or missing at the head.
+6. The product writes the report as Markdown, as JSON and as a self-contained HTML page, each saying what it cannot see.
+7. The reviewer reads the report beside the pull request, and opens the files and artifacts it names.
+
+## Alternative Flows
+
+- The pull request carries no Product Change: the declared reach is empty and the report says so.
+- No evidence is given: the report lists the gaps and says that it compares no evidence.
+- No run summary is given: the report says it cannot tell a skipped test from a missing one.
+
+## Failure Conditions
+
+- The model does not validate at one of the revisions: the report is not produced and the diagnostics are shown.
+- A revision cannot be read: the report is not produced and the reason is shown.
+
+## Postconditions
+
+- No file of the repository was changed.
+- The report names leads to review. It does not approve, block or score the pull request.
