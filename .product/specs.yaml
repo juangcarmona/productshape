@@ -11,7 +11,5 @@ specs:
     openspec/specs/explorer-generation/spec.md: sha256:dd6c42618e94a8b7abf0877721a69c8204d5659722fc7d29524e206e5ea04c8f
   openspec:normative-specification:
     openspec/specs/normative-specification/spec.md: sha256:a479e282d38b30314fbe310f282edb1ed29faa0699e8412439cc17cffc272680
-  openspec:product-exploration:
-    openspec/specs/product-exploration/spec.md: sha256:4fb75631419bf28c8db63a01835ad081e0728b7c78ac9946f2319e8fdf6553ec
   openspec:release-publishing:
     openspec/specs/release-publishing/spec.md: sha256:11c01ffd1b95e4f946e68551d19c4ca615ca6dcd5cda5e226f5005b629d82854
