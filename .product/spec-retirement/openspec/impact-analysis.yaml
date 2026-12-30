@@ -1,0 +1,81 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:impact-analysis
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:4ad123e6ca7d653dc11c5006b0a0a1e9170baed506953ff6e634d08aaff9b402
+    outcome: dropped
+    reason: "Purpose placeholder and the pdac-scope: cited marker."
+  R1:
+    title: Structural impact is deterministic and clearly labeled
+    digest: sha256:4dc21bd9e7c0236057941f51bbe5611d6744100707af08d1a1fe422a81e668e0
+    outcome: model
+    refs:
+      - FR-IMPACT
+      - UC-IMPACT
+      - QR-DETERMINISM
+    tests:
+      - src/packages/core/src/impact.test.ts
+      - src/packages/cli/src/program.test.ts
+      - src/packages/cli/src/commands/cited-impact.test.ts
+    reason: "Not checked, see #366: The 'structural reachability only - no semantic claim' line (cli impact.ts:68) is asserted by no test; no test runs impact under another locale or twice and compares order."
+  R1.S1:
+    title: Direct versus transitive
+    digest: sha256:ba9b2a5627438954d884dd88042366f6b33cf9d217832af21e8321087e0df07a
+    outcome: model
+    refs:
+      - FR-IMPACT
+    tests:
+      - src/packages/core/src/impact.test.ts
+      - src/packages/cli/src/program.test.ts
+  R1.S2:
+    title: Depth limit
+    digest: sha256:0e0a05347e2bf571ec2762a789425eea1cb4f94967968e1e8d7775021c33a505
+    outcome: model
+    refs:
+      - FR-IMPACT
+    tests:
+      - src/packages/core/src/impact.test.ts
+    reason: "Not checked, see #366: The model also says the output records that the traversal was bounded (report.depth, impact.ts:81; text header in cli impact.ts prints depth); no test asserts it."
+  R1.S3:
+    title: Files to review
+    digest: sha256:ef3f34fc4758095dff8e35de0a6a310c2924bacb239054a927a1f71654d3664c
+    outcome: model
+    refs:
+      - FR-IMPACT
+    tests:
+      - src/packages/cli/src/commands/cited-impact.test.ts
+    reason: "Not checked, see #366: No test lists a specification/document (group 'documents') in impact output; the second half of the statement ('a file that cites nothing is not listed') is not asserted as text, only that an uncited file is absent."
+  R2:
+    title: Inspect reports the full local picture of one artifact
+    digest: sha256:65dfb32a3b6e2ef756c5752eb8b7989061da756b93225fe718686fc9c73aaff1
+    outcome: model
+    refs:
+      - FR-INSPECT
+    tests:
+      - src/packages/cli/src/program.test.ts
+    reason: "Not checked, see #366: No test asserts title, status, path or digest in the inspect output (cli inspect.ts:22-27); no unit test for core inspectArtifact."
+  R2.S1:
+    title: Incoming relationships shown
+    digest: sha256:844eb4e80e3c619f89ac7ef5380641f5b0e8f5474c3932f1e24541b5cbaa34b2
+    outcome: model
+    refs:
+      - FR-INSPECT
+    tests:
+      - src/packages/cli/src/program.test.ts
+  R2.S2:
+    title: Unknown ID
+    digest: sha256:634cd0d92e55b6e47c59bd490b51fa3b7d45ad9ee28ad7c05e68ba88352905ac
+    outcome: model
+    refs:
+      - FR-INSPECT
+    tests:
+      - src/packages/cli/src/program.test.ts
+    reason: "Not checked, see #366: Does not assert that stdout holds no artifact detail."
+  R2.S3:
+    title: Content digest shown
+    digest: sha256:067fec8222998d817c957b42ec919113b88dd6aa8aa186eb9d44371f44f54edf
+    outcome: model
+    refs:
+      - FR-INSPECT
+    reason: "No test checks it, see #366. No test checks the digest line of inspect output (inspect.ts:27) or the json digest field."

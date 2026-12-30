@@ -1,0 +1,111 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:artifact-schemas
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:75026a5d21af836e801faad274114e3b1393a422733136e9dd72da4d38588c8c
+    outcome: dropped
+    reason: Scope marker and a Purpose sentence that restates the title. No rule.
+  R1:
+    title: Every artifact kind has a JSON Schema
+    digest: sha256:747ec0a4a079c9cab3810657b31c8694eb30e800d0d3bc2962f1b78def0f1b42
+    outcome: architecture
+    refs:
+      - docs/architecture/decisions/0009-reference-documentation-is-generated.md
+  R1.S1:
+    title: Validating an actor frontmatter
+    digest: sha256:5e287483b4a1b64314d7ff91f829b0d1a403d9e643f51e6717787da9d9a17510
+    outcome: model
+    refs:
+      - UC-VALIDATE
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - tests/conformance/fixtures.test.ts
+      - tests/conformance/fixtures.test.ts
+    reason: "Not checked, see #366: The three rejections are all exercised on fixtures, but the unknown-field case uses a bounded-context (unknown-property.md, owns-terms), not an actor; the actor schema closure is not tested on an actor."
+  R2:
+    title: Common schema exposes separate lifecycle definitions
+    digest: sha256:44718f5e005fe5dda5c573d9769cb58153c0c641966c045c818fbc4d3bc080ea
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Status values (artifact and Product Change) and their separation are PDaC specification rules.
+  R2.S1:
+    title: A product change declares an artifact status
+    digest: sha256:fd835aee163afd15b82555aa91788f2cbc8d0447b98d5dc5c66bb63ee353834c
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Rejecting an artifact status on a Product Change is a schema/status-value rule of the specification.
+  R3:
+    title: The bounded-context schema does not accept owns-terms
+    digest: sha256:d0fb675aee4103fc1cab2ef34a3edb0fed8781a1612febc07f23a218469ae49f
+    outcome: model
+    refs:
+      - BR-RELATIONSHIPS
+    tests:
+      - tests/conformance/examples.test.ts
+      - tests/conformance/fixtures.test.ts
+  R3.S1:
+    title: Authoring owns-terms manually
+    digest: sha256:e6025f9ac370e0a69905e83cd21ed2f5b38b8162185257c4089f7a9c43866715
+    outcome: model
+    refs:
+      - BR-RELATIONSHIPS
+    tests:
+      - tests/conformance/fixtures.test.ts
+  R4:
+    title: Constraint scope may be product-wide
+    digest: sha256:acfae04fafe06fb2459a5e4dfaf6bbf2927affac951658fe0db3d27f03734f8b
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Optional applies-to on constraints is a schema rule of the specification.
+  R4.S1:
+    title: A product-wide constraint
+    digest: sha256:01f2463bd1a76941207f65a191f906209cca28ca624060900df1c89204b67f37
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Same as R4.
+  R5:
+    title: Templates conform to their schemas
+    digest: sha256:5083b261649b788f4d158210d6c74c828c5aa2e69f81a0467e612a26bd23d0b6
+    outcome: architecture
+    refs:
+      - docs/architecture/10-quality-requirements.md
+    reason: A test checks every template. The schema key that the spec asked for was never part of the contract
+  R5.S1:
+    title: Template conformance test
+    digest: sha256:a125363458735440f83bd742d18e94af97767622fa492cfa461003ee961bf3c9
+    outcome: architecture
+    refs:
+      - docs/architecture/10-quality-requirements.md
+  R6:
+    title: Artifacts may record the evidence behind recovered knowledge
+    digest: sha256:db723604a4b35ba8804c5b8a9e60dfa64d6327eebf5effe2838f0e5c3983169a
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Provenance fields and their rules belong to the specification.
+  R6.S1:
+    title: Recovered artifact carries provenance
+    digest: sha256:295f4c14e4b30a0484e9be78f726c976821d2c0689745e99ee47c895e693700e
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Provenance frontmatter.
+  R6.S2:
+    title: Unrecognised sub-field rejected
+    digest: sha256:79627adf1d56ce7b3522f84ac803fce71dc6953e21310bacc20fd6df8038c1de
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Provenance frontmatter.
+  R6.S3:
+    title: Evidence without a confidence rejected
+    digest: sha256:7e55c43332c5dd64e1a31120e3646647a7f2e7abcbc74455e7df8e02330c0a61
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. Provenance frontmatter.

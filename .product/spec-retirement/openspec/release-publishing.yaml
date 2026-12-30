@@ -1,0 +1,145 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:release-publishing
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:cfc43d5535211030666a7b42f94c8024758eaa727d6226b2850f20c3d0dde451
+    outcome: dropped
+    reason: Purpose placeholder and scope comment. The CLI-only publishing summary is repeated in RELEASING.md.
+  R1:
+    title: Publishing runs only in GitHub Actions
+    digest: sha256:48022b65671fe50529a926bfbf2cbca8ff9959581fdb34add8c960b2e9fc4eee
+    outcome: architecture
+    refs:
+      - docs/architecture/07-deployment-view.md
+  R1.S1:
+    title: Release from CI
+    digest: sha256:3595fcd62b36758af053e6be17b8369c9954d14b72d21bc755ffe8022fcd7cfb
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R1.S2:
+    title: No local publish path in steady state
+    digest: sha256:407b9c86759e5eb4e1e46970fbb5f90a1ca0c7fc8fa146fa55195b87e01d8f83
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R2:
+    title: Authentication uses GitHub-managed credentials with no committed secrets
+    digest: sha256:de7ef498a06793cd7b1cebf0eba3a58ad2dbfeb1bafdffa89c304edde78facbb
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R2.S1:
+    title: OIDC publish without a stored token
+    digest: sha256:7ee17b08775ff5cf098fb415e5e215ad99a7f07f20e78228b81b3832ce22d7ee
+    outcome: architecture
+    refs:
+      - RELEASING.md
+    reason: The token is a documented fallback. The spec was out of date
+  R2.S2:
+    title: No secret in the repository
+    digest: sha256:4cbd03575e8fe94ffefd6503daafbcefe5bd476f595599a60db55633e9bd0df2
+    outcome: dropped
+    reason: No tracked .npmrc; the code shows it; no CI credential scan exists
+  R3:
+    title: Scoped packages are published public, correctly on first publish
+    digest: sha256:559c4192bdbd293f4e3309a924f52aee25cf0945e2dd5eaeb9c5199f2eb9ffb8
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R3.S1:
+    title: First publish of a new scoped package
+    digest: sha256:5ea0224e7c922dd1f50f0e41374f2f354c0ab164cd942ab0f3b8dd44740ea8cd
+    outcome: dropped
+    reason: Changesets or npm behaviour, nothing local
+  R3.S2:
+    title: Subsequent release needs no manual step
+    digest: sha256:084f356f2e39fe7b12977e0e9bd1fad4a9efb21712ec6288191b791a65fea6ea
+    outcome: dropped
+    reason: Changesets or npm behaviour, nothing local
+  R4:
+    title: Only changed packages are published
+    digest: sha256:be72f088238f405e4462c9459aa1da63a8079cb5e7df989002e55014e0c97037
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R4.S1:
+    title: Unchanged package is skipped
+    digest: sha256:752435241d063bebb1753aaf02f1113e3b2adcf65867f912417e788e09c7f606
+    outcome: dropped
+    reason: Changesets or npm behaviour, nothing local
+  R4.S2:
+    title: Dependency-ordered publish
+    digest: sha256:4b68aae51899e3395b59569877025048d0161301eb19f72f27bcf4eb1cef458f
+    outcome: dropped
+    reason: Changesets or npm behaviour, nothing local
+  R5:
+    title: Releases support alpha, beta and stable tracks
+    digest: sha256:f3a5e55d6c6c673348a16f61212833413587beacd0f3224bdf54be24fb645609
+    outcome: architecture
+    refs:
+      - docs/architecture/07-deployment-view.md
+  R5.S1:
+    title: Alpha release under a pre-release tag
+    digest: sha256:14491d7bd73e713ee010724f77190d8c50df6f36514289132bbb2692fea55e5f
+    outcome: dropped
+    reason: npm and Changesets behaviour
+  R5.S2:
+    title: Stable release under latest
+    digest: sha256:a6ebbf9c9edb00c3df8a1ce6600d3c30e65c85b9bd5fa985117f9070f5c70b12
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R6:
+    title: The release trigger is a reviewed version change with a manual fallback
+    digest: sha256:e434ada136f001c0bd98bc260de8d78865ea5b500675f2ee3039a80f366ccb28
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R6.S1:
+    title: Publish on merged version PR
+    digest: sha256:08473830ca003938ddba95378a1b6df5f44b4777a8e05a3e4ca973b7b33ea345
+    outcome: dropped
+    reason: Shown by the workflow and RELEASING.md
+  R6.S2:
+    title: Manual dispatch fallback
+    digest: sha256:99fe3aafb40e21ae5b33ba8487df7e35226eebd3de93b9229970ad4af3e732c0
+    outcome: dropped
+    reason: Shown by the workflow and RELEASING.md
+  R7:
+    title: Every published version carries provenance
+    digest: sha256:b0f4fd9616e947d58fe8d58f65b7a8dddc65789ac8ef78c5e9eae04515a80cd4
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R7.S1:
+    title: Provenance attached
+    digest: sha256:9ab7b32b6f6267ccfd96b6b1ed115920ca1ca7e3fbad5fc6260f2b01f8434942
+    outcome: issue
+    refs:
+      - https://github.com/juangcarmona/productshape/issues/369
+    reason: Signature verification is soft (|| true) and only the stable job runs it; documented as advisory
+  R8:
+    title: The publish job uses least-privilege permissions
+    digest: sha256:7ea229294dd2aeb7096f6bcce3f00e6059c6745550d78c6237b3930ea46979e4
+    outcome: architecture
+    refs:
+      - docs/architecture/07-deployment-view.md
+  R8.S1:
+    title: Minimal token scopes
+    digest: sha256:45fd3ba512005f63e8d58b4d6329acfb3ae393d35903f9ee21302677fd70403c
+    outcome: dropped
+    reason: The workflow shows it
+  R9:
+    title: Releases are immutable with a publish-forward rollback
+    digest: sha256:0f3f0f3ff62fc5ba6cac96505a237b0e5d8324b747ac3acf290fc19c622ab0a8
+    outcome: architecture
+    refs:
+      - RELEASING.md
+  R9.S1:
+    title: Recover from a bad publish
+    digest: sha256:fa6e7d7103d8bb400aef12bfbbc985c4855ebb23dd489528fcdb9c276f60bf76
+    outcome: architecture
+    refs:
+      - RELEASING.md

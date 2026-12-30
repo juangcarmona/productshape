@@ -1,0 +1,5 @@
+citations:
+  - id: CON-BRAND
+    digest: sha256:b99fa5cda6d2449964d3bb1a13c7d775e770a537e3935a4300cd8132e69146e5
+  - id: UC-VALIDATE
+    digest: sha256:e7fbfdc3ed76780ffa09fa9222f34f32089e82f1312bc57c4996c03abb7017d8

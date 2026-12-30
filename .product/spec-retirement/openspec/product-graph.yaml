@@ -1,0 +1,74 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:product-graph
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:1d8a1480810f5ea235ad4bde2c6267df85391d3db72e3e321e3f54896736ab88
+    outcome: dropped
+    reason: "Purpose placeholder and the pdac-scope: cited marker."
+  R1:
+    title: The graph is compiled deterministically from canonical files
+    digest: sha256:7f3af895627aaca3cd18bccf9f446583e123bb48e1617010a08d504c44561514
+    outcome: model
+    refs:
+      - FR-GRAPH
+      - BR-RELATIONSHIPS
+      - QR-DETERMINISM
+    tests:
+      - src/packages/core/src/graph.test.ts
+      - tests/graph/golden.test.ts
+    reason: "Not checked, see #366: No test varies locale; no test asserts node fields title/status/path/digest individually (golden snapshot pins them for examples/minimal only)."
+  R1.S1:
+    title: Determinism across runs
+    digest: sha256:f8eb5541ede881772ef1812b0da95859c76e9dd34af7fd25ca0b0096492826b5
+    outcome: model
+    refs:
+      - FR-GRAPH
+    tests:
+      - src/packages/core/src/graph.test.ts
+      - tests/graph/golden.test.ts
+    reason: "Not checked, see #366: No test runs `graph` twice and compares files; golden snapshots pin 3 of the generated files (not product-index.json or diagnostics.json); only the same locale is exercised."
+  R1.S2:
+    title: Derived ownership
+    digest: sha256:b427e9e2edf5ae58299d76dc54c95d06a9eaa8460151286dc5778de30b6292ab
+    outcome: model
+    refs:
+      - BR-RELATIONSHIPS
+    tests:
+      - src/packages/core/src/graph.test.ts
+      - tests/graph/golden.test.ts
+  R2:
+    title: Generated outputs are versioned and non-canonical
+    digest: sha256:26f1e94662b9bc49272ff19f99bfb8f09952deee0e85fc55e49a1e86fdbeff07
+    outcome: architecture
+    refs:
+      - docs/architecture/05-building-block-view.md
+  R2.S1:
+    title: Rebuild after deletion
+    digest: sha256:b1207a677e5839184f641258ddb2cf80293af01f8e067c1b1c76e96e6210a835
+    outcome: model
+    refs:
+      - SB-REGENERATION-RESTORES
+    tests:
+      - src/packages/cli/src/program.test.ts
+    reason: "Not checked, see #366: No test deletes the generated directory and compares all outputs; only explorer.html is deleted and regenerated. SB-REGENERATION-RESTORES is only listed by name in tests/conformance/self-model.test.ts."
+  R3:
+    title: Mermaid output is a convenience view
+    digest: sha256:775eebc26dde60b238af6aedfcbf5ad4c0fcfbf4b87e2e63c780a9fe329fb622
+    outcome: model
+    refs:
+      - FR-GRAPH
+    tests:
+      - src/packages/cli/src/program.test.ts
+      - tests/graph/golden.test.ts
+    reason: "Not checked, see #366: No parse of the output with a Mermaid parser; format only checked by /^flowchart LR/ and a golden file."
+  R3.S1:
+    title: Mermaid emission
+    digest: sha256:597714919826697c300df32e4b2d4b010eb99e037948e359f29186dc4154453e
+    outcome: model
+    refs:
+      - FR-GRAPH
+    tests:
+      - src/packages/cli/src/program.test.ts
+      - tests/graph/golden.test.ts
+    reason: "Not checked, see #366: 'Parseable' is not verified by any Mermaid parser; IDs are rewritten with '_' for '-' (outputs.ts:83), so distinct IDs could in principle collide."

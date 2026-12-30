@@ -1,0 +1,5 @@
+citations:
+  - id: FR-ENGINEERING-PORTAL
+    digest: sha256:07b2b550114ef33afdf19ed36c90092ad50e20531f1cfd0f81d2bf7e34e1fdd7
+  - id: FR-PUBLIC-SITE
+    digest: sha256:67f7a2669d2f21cb3e0dfb0c4b4e4672f2ff2849f82e44260b0ecb50014cf373

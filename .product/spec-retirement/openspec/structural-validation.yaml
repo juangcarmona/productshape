@@ -1,0 +1,149 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:structural-validation
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:3b478c3ddf111c5e514386dc912293fb1d51e9e4ee864b176a99c5af8d407ec2
+    outcome: dropped
+    reason: Scope marker and Purpose sentence restating the title.
+  R1:
+    title: Baseline validation enforces identity and reference invariants
+    digest: sha256:80c80fc3b65e1e18de64035291768f9ac0d90b355d51e882f903f68750753ce4
+    outcome: model
+    refs:
+      - UC-VALIDATE
+      - FR-VALIDATE-REFERENCES
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/validate.test.ts
+      - tests/conformance/fixtures.test.ts
+  R1.S1:
+    title: Unknown reference
+    digest: sha256:2eea041b478622b748b6d8719761c43cd3e1d4cdc31af732d848cbd239faddaa
+    outcome: model
+    refs:
+      - FR-VALIDATE-REFERENCES
+    tests:
+      - src/packages/core/src/validate.test.ts
+      - src/packages/cli/src/program.test.ts
+  R1.S2:
+    title: Disallowed target type
+    digest: sha256:47b3ae66a07b8a386c5ba28e82d86ad2fa09041118faf99bd1e8e26a9009319a
+    outcome: model
+    refs:
+      - UC-VALIDATE
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/validate.test.ts
+  R1.S3:
+    title: Retired reference
+    digest: sha256:b52421d13443ef679f307725286365e20bb559879c4c43c5161deabc13012694
+    outcome: model
+    refs:
+      - UC-VALIDATE
+    tests:
+      - src/packages/core/src/validate.test.ts
+  R2:
+    title: Model-quality warnings are reported without failing the run
+    digest: sha256:f8f57ea7c980193c6a1e624e07736a603955c5c7eb431725037bdd8e1be293c1
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/validate.test.ts
+      - src/packages/core/src/config.test.ts
+      - src/packages/core/src/apply.test.ts
+    reason: "Not checked, see #366: Warning emission is unit-tested per code. No test runs `validate` with a warning and asserts exit 0, none runs it with warnings-as-errors and asserts exit 1, and none runs `change validate` with the option. Only citations verify (consumer-install.test.ts, citations.test.ts) and preflightApply are te"
+  R2.S1:
+    title: Warnings do not fail the build
+    digest: sha256:21c2ad19f6f023dd7cd7cc5b4dd5881e00ac3a3f02a78e4dbb329026df3e5800
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/validate.test.ts
+      - src/packages/cli/src/program.test.ts
+    reason: "Not checked, see #366: Exit code 0 with only warnings is never asserted for `validate`; the CLI test reads the PRODUCT101 text but not the code."
+  R2.S2:
+    title: Warnings escalated by configuration
+    digest: sha256:3161f859e1f32454816f01586946282336c1971402cd58d3ace57acbf10a351f
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    reason: "No test checks it, see #366. Nothing runs `validate` with `validation.warnings-as-errors: true` and a warning and expects exit 1; the cited test covers citations verify only."
+  R2.S3:
+    title: Escalation applies beyond baseline validate
+    digest: sha256:c0231a33f2ad98ab8344fc24039a4d2120958cc0de5a89faa967fea8ea11511a
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/apply.test.ts
+    reason: "Not checked, see #366: Only preflightApply is tested with a hand-built warning. No test runs `change validate` (expects exit 1) or `change apply` with a real overlay warning under warnings-as-errors."
+  R3:
+    title: Diagnostics are deterministic and machine-readable
+    digest: sha256:88a1f21d44510e8eb94667bc355da733d28898b0ee7564e3c8b0b6a73b02235d
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/diagnostics.test.ts
+      - tests/graph/golden.test.ts
+    reason: "Not checked, see #366: Ordering is fully tested. Not tested: the JSON field list (message), Product Change ID in change and cited ID in target (not artifact) at the emission sites, and byte-identical output across platforms (only goldens on one platform)."
+  R3.S1:
+    title: JSON output
+    digest: sha256:9856a71a1432d4576a0564681b598083f384d12254e25111434fb59356764198
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+      - UC-VALIDATE
+    tests:
+      - src/packages/cli/src/program.test.ts
+    reason: "Not checked, see #366: The first test only parses and expects an empty diagnostics array; no test checks the documented field set on a non-empty report."
+  R4:
+    title: Configuration is validated
+    digest: sha256:0e021748721ec055818da76f81631c7e6b442fecec2aac1e8e4fb5be85b4a07b
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/config.test.ts
+      - src/packages/cli/src/program.test.ts
+    reason: "Not checked, see #366: The fallback when .product/config.yaml is absent (src/packages/core/src/config.ts:485-488) has no direct test; only defaultConfig() is asserted."
+  R4.S1:
+    title: Unknown configuration key
+    digest: sha256:010dbc50c20f864b74005dc8fe0abbead8b74beebd41dde23c9b146f5a104c5a
+    outcome: model
+    refs:
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - src/packages/core/src/config.test.ts
+      - src/packages/cli/src/program.test.ts
+  R5:
+    title: Draft artifacts resting on weak evidence are surfaced for review
+    digest: sha256:989b4fea9a4f1d9f28a71552f96d397c6f27e9222167a394807d9e2833169019
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. PRODUCT111 and provenance confidence are specification rules.
+  R5.S1:
+    title: Low-confidence draft reported
+    digest: sha256:8f74b2ec32d1de6e751d8dec2ddc12776c1d0a9ad64bdb5d338c01c8a45478ec
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. PRODUCT111.
+  R5.S2:
+    title: Accepted candidate no longer reported
+    digest: sha256:d1d200f035bb91b02366a98b46856510fe03ec13b9b021761ec63030b06e23be
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. PRODUCT111.
+  R5.S3:
+    title: Greenfield artifacts unaffected
+    digest: sha256:5b1c9707fb29ed016c9cedc674ab273f27002fd718479c6c0a52161adf99e7c4
+    outcome: architecture
+    refs:
+      - docs/specification/frontmatter-reference.md
+    reason: Rule of the PDaC specification. PRODUCT111.

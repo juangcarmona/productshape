@@ -1,0 +1,40 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:public-brand
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:963c59a74e7beb70ae0bd6d57b89f3868ec9396d628cb52cd400f3a342af5877
+    outcome: dropped
+    reason: Purpose placeholder and scope marker.
+  R1:
+    title: The reference implementation ships under the ProductShape brand
+    digest: sha256:46f57803e6d0024ef3780e4673526cffc054f4dd6ca0b536e4db1810d3bd1cea
+    outcome: model
+    refs:
+      - CON-BRAND
+    tests:
+      - tests/distribution/package-bin.test.ts
+    reason: "Not checked, see #366: Nothing asserts the npm scope, README or documentation title, the .product/ directory, the schema identifiers or the PRODUCT### codes stay unchanged."
+  R1.S1:
+    title: Public surfaces present ProductShape while the methodology name is retained
+    digest: sha256:368eea1c182664b2a00aa8bcfa0b8c13489176852709a9d8e553c6e53b6d66b5
+    outcome: model
+    refs:
+      - CON-BRAND
+    reason: "No test checks it, see #366. No test checks that the repository, scope, binary, documentation title or public references present ProductShape and not the methodology name."
+  R1.S2:
+    title: product-definition still works as an alias with identical output
+    digest: sha256:d0ffd70648f110a20de05270661f33cea3a167c83f73885978eea154decb9d91
+    outcome: model
+    refs:
+      - CON-BRAND
+    tests:
+      - tests/distribution/package-bin.test.ts
+    reason: "Not checked, see #366: Identical output is compared for `--help` only; the real-command test checks init and validate exit codes, not that output equals the prodshape run."
+  R1.S3:
+    title: Validate and doctor stay green with contracts unchanged
+    digest: sha256:aab8b72a8242aaef8cdc0860e8fe293bd40e13190e4f75be83c72183682f7721
+    outcome: model
+    refs:
+      - CON-BRAND
+    reason: "No test checks it, see #366. Nothing asserts that .product/, the schema identifiers or the PRODUCT### codes are unchanged, and no test runs validate and doctor on the repository itself."

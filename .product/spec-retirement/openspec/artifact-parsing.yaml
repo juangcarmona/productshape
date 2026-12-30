@@ -1,0 +1,104 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:artifact-parsing
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:b3752746d051fa204f1de3b27c009d63fc066e46f00f6f9ff3fc2cd878e71207
+    outcome: dropped
+    reason: "Purpose placeholder and the pdac-scope: cited marker."
+  R1:
+    title: Markdown artifacts parse deterministically
+    digest: sha256:8b7ff7a909ebf5a67fded301a990536457cadc8aa8d44a99c7f74721f9767e0d
+    outcome: model
+    refs:
+      - FR-PARSE
+      - QR-DETERMINISM
+      - CON-MARKDOWN
+    tests:
+      - src/packages/core/src/parse.test.ts
+      - src/packages/core/src/digest.test.ts
+  R1.S1:
+    title: Parsing a valid artifact
+    digest: sha256:12fb0612af141e553e4597280495dc4178faa0c803782595fdd6f29c07cc2e66
+    outcome: model
+    refs:
+      - FR-PARSE
+    tests:
+      - src/packages/core/src/parse.test.ts
+    reason: "Not checked, see #366: Body is checked with toContain('## Purpose'), not compared exactly; 'without loss' is not asserted."
+  R1.S2:
+    title: Parsing broken frontmatter
+    digest: sha256:7e9c237b94b08be63acf041422110d58eaaf8906565fc9c4ea0b4d569b458f48
+    outcome: model
+    refs:
+      - FR-PARSE
+    tests:
+      - src/packages/core/src/parse.test.ts
+      - tests/conformance/fixtures.test.ts
+    reason: "Not checked, see #366: No test loads a model with one broken file next to valid ones and checks that the rest is still validated and the exit code is 1 (model.ts:112-117 does continue)."
+  R2:
+    title: Frontmatter validates against the artifact schema
+    digest: sha256:86b0c6c2c1830e266a3e4e403994f0c4fe6872f7cbf669b6e58d1bdcdc5c5bbc
+    outcome: model
+    refs:
+      - UC-VALIDATE
+      - FR-VALIDATE-DIAGNOSTICS
+    tests:
+      - tests/conformance/fixtures.test.ts
+      - src/packages/core/src/schema-registry.test.ts
+  R2.S1:
+    title: Unknown artifact type
+    digest: sha256:dbd91a27e39abdeceb6c95f6f213fb3325e03ddca9372f78e2d8858d870c0ffd
+    outcome: model
+    refs:
+      - FR-PARSE
+    tests:
+      - tests/conformance/fixtures.test.ts
+    reason: "Not checked, see #366: Test asserts the code only, not that the message names the unknown type (schema-registry.ts:122, model.ts:78)."
+  R2.S2:
+    title: Prefix mismatch
+    digest: sha256:4a269f9b851bf423d0e7a8aae4733f2fb8a8128ce5eb139f63869f1e787a57d7
+    outcome: model
+    refs:
+      - FR-PARSE
+    tests:
+      - tests/conformance/fixtures.test.ts
+    reason: "Not checked, see #366: Asserts the code only (and that all diagnostics are errors), not the message or field."
+  R3:
+    title: Conformance fixtures exercise valid and invalid artifacts
+    digest: sha256:c7c330f723f4d16f8bcb5be9a14d4a4d9bc70910219cadb6dba9b4e6c679a136
+    outcome: issue
+    refs:
+      - https://github.com/juangcarmona/productshape/issues/366
+    reason: "Spec: a minimal valid fixture per artifact kind. tests/fixtures/valid has 11 files for 10 kinds; the registry has 11 kinds and structured-behaviour has no minimal valid fixture there (only in evidence-coverage and openspec-product-change fixtures and an inline case in schema-registry.test.ts). The i"
+  R3.S1:
+    title: Running the conformance suite
+    digest: sha256:69cd174a8adb2723bd48d8a671e5d47f647534d2c795dc80c8397fcf462b87c1
+    outcome: architecture
+    refs:
+      - docs/architecture/10-quality-requirements.md
+  R4:
+    title: Model discovery is complete and deterministic
+    digest: sha256:c3f5fce261607d9e041db2d655773037361b75b7e094e4304f82727570e2ad4c
+    outcome: model
+    refs:
+      - UC-VALIDATE
+    tests:
+      - tests/conformance/baseline-validation.test.ts
+    reason: "Not checked, see #366: No test calls discoverModelFiles or checks order/path form; index.md exclusion is only exercised implicitly by the self-hosted validation."
+  R4.S1:
+    title: Deterministic discovery order
+    digest: sha256:a09ca693500d59c91fa31b6c6b0fdbde86fe8d7c8c3d7f0a3d4e7e5739e290f0
+    outcome: model
+    refs:
+      - QR-DETERMINISM
+    reason: "No test checks it, see #366. No test loads the model twice, or in shuffled order, and compares artifact order and paths."
+  R4.S2:
+    title: Navigation index exempt
+    digest: sha256:75fde8789ce8d444fb5c7beb1f63e39ad586070b218fa8bba6d6aab258901f7d
+    outcome: model
+    refs:
+      - UC-VALIDATE
+    tests:
+      - tests/conformance/baseline-validation.test.ts
+    reason: "Not checked, see #366: Only implicit: docs/product/model/index.md exists and the whole model validates, but no test names the exemption."

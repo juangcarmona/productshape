@@ -1,0 +1,95 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:self-hosted-product-model
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:6103561ed46e1ec1bd21862a44ecdf3c8ecc2e8b9adb273237c0f9f89ef1deef
+    outcome: dropped
+    reason: Purpose placeholder and scope comment; no rule.
+  R1:
+    title: The repository defines itself with its own methodology
+    digest: sha256:d7c469dcdd431dfb5c1bd99494a59ff38a2f1834b6042c0c2ccd73f3a22daa2b
+    outcome: dropped
+    reason: "The lifecycle clause (overlay-validated, human-approved Product Changes accepted by merge) is BR-CHANGE (docs/product/model/business-rules/br-change.md). The enumerated minimum inventory is stale: tests/conformance/self-model.test.ts:7-179 lists the real inventory, which has about 40 artifacts the s"
+  R1.S1:
+    title: Model completeness check
+    digest: sha256:24851544eb73f0c745250c657392974a3e254d25291704b3c597760c4ce1de94
+    outcome: dropped
+    reason: "Every ID in the spec list exists exactly once with the right type (checked: each id appears in exactly one file under docs/product/model, and the test compares per type). The check is self-model.test.ts, but it hard-codes the whole inventory with 'Added by CHG-...' comments, so every Product Change"
+  R2:
+    title: The self-hosted model is structurally coherent
+    digest: sha256:9d7d4279e1f31b606741b0ffa802292a8798e9ebf329c0e02ce020989cb23462
+    outcome: model
+    refs:
+      - UC-VALIDATE
+      - FR-VALIDATE-REFERENCES
+      - BR-RELATIONSHIPS
+      - ACT-AI-ASSISTANT
+    tests:
+      - tests/conformance/self-model.test.ts
+  R2.S1:
+    title: Reference resolution over the model
+    digest: sha256:bccba4ad16846d4be2007c7cb259c4e2cb8583393c7c2ff693fa35c5372499c9
+    outcome: model
+    refs:
+      - UC-VALIDATE
+      - FR-VALIDATE-REFERENCES
+      - BR-RELATIONSHIPS
+    tests:
+      - tests/conformance/self-model.test.ts
+  R3:
+    title: Product artifacts contain no implementation design
+    digest: sha256:0ff28aa97ccc40d5dd3a0a5f51e0bde30e2abc8761656093416119c593b8b4d0
+    outcome: dropped
+    reason: Self-hosted model hygiene (decision e).
+  R3.S1:
+    title: Reviewing a functional requirement
+    digest: sha256:c6e5f970746abf4dee828c98806f8530dd3d1a039b09a05ea85cf3e18f05821c
+    outcome: dropped
+    reason: One-off review of one file.
+  R4:
+    title: Repository configuration exists
+    digest: sha256:cf0b55fcd94ffd52ab48828fa887fb551f302ebf271e070f1bf28b3a17fc5a19
+    outcome: architecture
+    refs:
+      - docs/repository-map.md
+  R4.S1:
+    title: Reading the configuration
+    digest: sha256:4f38ea19ba9f4da3cb773ac32d3ae2fc11d5e0d056ba7aee82107ae2cbbcaa66
+    outcome: dropped
+    reason: Covered by the full-pipeline test
+  R5:
+    title: The baseline describes every capability the toolkit actually has
+    digest: sha256:40626026f9a6a2edba3c8beaa12e8967316989ccfb3deb78b6cd051db470eb09
+    outcome: dropped
+    reason: Model describes accepted intent by design (BR-CHANGE); the spec sentence is not a product rule (decision e).
+  R5.S1:
+    title: A destructive capability is discoverable from the model
+    digest: sha256:77cd08a3da303543cf8b01eb8cefaa1628be38d339e7606c2dd2fb9edbdc1311
+    outcome: model
+    refs:
+      - FR-DISTRIBUTION
+      - BR-MUTATION
+    tests:
+      - tests/distribution/distribution.test.ts
+    reason: "Not checked, see #366: Removal and keeping of the hand-edited file are asserted; that the kept file is reported is not (the second test checks 'Removed 8 managed file(s)' and the file content only)."
+  R5.S2:
+    title: No requirement is falsified by configuration
+    digest: sha256:c3200e32a486cb4a86fe26046f1c34e59e97e5400a82cc30fcfc301051256de6
+    outcome: model
+    refs:
+      - FR-DISTRIBUTION
+    tests:
+      - tests/distribution/distribution.test.ts
+    reason: "Not checked, see #366: The test shows configuration changes which files are produced and that update re-renders from it; no test asserts byte-identical output for identical assets, target and configuration."
+  R5.S3:
+    title: Corrections are applied and reviewed, not edited in
+    digest: sha256:0d06bb03d7fc62c57827b3acb3e8952a28acaff0df648ebd47da0c05c9b54f21
+    outcome: model
+    refs:
+      - BR-CHANGE
+      - FR-CHANGE-VALIDATE
+      - FR-CHANGE-APPLY
+    tests:
+      - src/packages/cli/src/commands/change.test.ts
+    reason: "Not checked, see #366: Overlay validation and apply-without-commit are asserted; human approval before apply and merge-only acceptance are not (they are process steps)."

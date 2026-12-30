@@ -1,0 +1,71 @@
+schema: productshape/spec-retirement/v1
+spec: openspec:methodology-docs
+parts:
+  T:
+    title: Text outside the requirements
+    digest: sha256:9d28d8f3318a87a2fbdd2836cb00976ac9f1eb4f468eb19026fe3e656c142a32
+    outcome: dropped
+    reason: Purpose placeholder and scope comment.
+  R1:
+    title: Methodology overview is explainable in under five minutes
+    digest: sha256:eb080ab76019b603205d7d23137a38bac228635ba603fd8bfd83301e7aad6975
+    outcome: issue
+    refs:
+      - https://github.com/juangcarmona/productshape/issues/369
+    reason: The overview is longer than QR-EXPLAINABILITY allows and nothing checks it
+  R1.S1:
+    title: A newcomer reads the overview
+    digest: sha256:029c8ddc4c27509dfb2b0c14e3b2713bf9bf6d954e0b53ef0bdf62b75d7ff01a
+    outcome: model
+    refs:
+      - QR-EXPLAINABILITY
+    reason: "No test checks it, see #366. Onboarding checks are manual; docs/methodology/*.md is scanned by src/scripts/check-current-lifecycle-language.mjs, which fails only on retired phrases; it is not a *.test.ts and does not check contents."
+  R2:
+    title: Each methodology operation has a dedicated document
+    digest: sha256:eebc8bb2378e019073712c2c3ed4b327b9c44749c9426803c84f871d8f7ea892
+    outcome: dropped
+    reason: Documentation structure, not architecture
+  R2.S1:
+    title: Locating operation guidance
+    digest: sha256:ab8db18cde4641971f0cfd087a1a185ccbd62669bce43d6d4e6ceb5ab906f446
+    outcome: dropped
+    reason: Documentation content check; not technical
+  R3:
+    title: The Define methodology uses the Product Change lifecycle for the initial baseline
+    digest: sha256:7239b21c61f5d46893884f6c4a4a052190f3fb81a61d15ba2bc512698df8f1b3
+    outcome: model
+    refs:
+      - BR-CHANGE
+      - FR-CHANGE-APPLY
+    tests:
+      - src/packages/cli/src/commands/change.test.ts
+    reason: "Not checked, see #366: The test covers apply of CHG-INITIAL; nothing checks that the Define document states the lifecycle, and human approval and merge acceptance have no test."
+  R3.S1:
+    title: Establishing a new product model
+    digest: sha256:8e8a2656698308a4c7095f143a0dc5a49031f3e68ab81077c21f1ceff018328b
+    outcome: model
+    refs:
+      - BR-CHANGE
+    reason: "No test checks it, see #366. Documentation content is not tested; docs/methodology/*.md is scanned by src/scripts/check-current-lifecycle-language.mjs, which fails only on retired phrases; it is not a *.test.ts and does not check contents."
+  R4:
+    title: The manifesto states the founding position
+    digest: sha256:6d916fcbc2ef89fa28e3ee563b0f70c73313f64d2470dcc69a6b9cb713fc4cd1
+    outcome: architecture
+    refs:
+      - docs/manifesto.md
+    reason: The manifesto contradicted BR-CHANGE about the first baseline. Fixed
+  R4.S1:
+    title: Reading the founding position
+    digest: sha256:537c89994653f1703d8ca9fbbc72521cf4e06f11a5bcbdcbda928a289296cfb0
+    outcome: dropped
+    reason: Documentation content check; not technical
+  R5:
+    title: Adoption guides cover the four entry paths
+    digest: sha256:ee5bdfcf529c720676ebff2ab2fa6639f5f482e689ca0e65f3eac81589e38281
+    outcome: dropped
+    reason: "The four guides exist: docs/adoption/greenfield.md, brownfield.md, existing-repository.md, existing-openspec-repository.md, and the first three pin the baseline through src/scripts/baseline-docs.mts:12-15. There are now six: existing-speckit-repository.md and single-source.md were added and are not"
+  R5.S1:
+    title: Adopting in a repository that already uses OpenSpec
+    digest: sha256:4d335a4a973d8deea4a15949370153b881041b46532599173ca369c43315592b
+    outcome: dropped
+    reason: Documentation content check; not technical

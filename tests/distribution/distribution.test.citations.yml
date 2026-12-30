@@ -1,0 +1,11 @@
+citations:
+  - id: FR-DISTRIBUTION
+    digest: sha256:81a790a54c2fb18eaf3c4c76388a11ccfd9609780bfe9ea4a7412eb031eca617
+  - id: FR-DOCTOR
+    digest: sha256:0238bfe609cd70abe26b3a9370a37083db90fb1e813b0fab2c117df397df7792
+  - id: FR-INIT-PRESERVE
+    digest: sha256:85e6adfc4b6a7d6da949541c3159f4a2e071d86e8520679276cb93f89babea6b
+  - id: FR-INIT-SDD
+    digest: sha256:b7d961c479e640a7c0d03b8abfb640a0f9d6251af14673b98513b848785e0716
+  - id: UC-INIT
+    digest: sha256:5bf04805a993c88c54999866732744a0e953a1a6b9b96f16ddbaaaa1cf207414
