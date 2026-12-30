@@ -70,6 +70,13 @@ export interface ProdshapeSettings {
     /** Base URL of a published Product Explorer, for the artifact links on the coverage page. */
     'explorer-url'?: string;
   };
+  specs: {
+    /**
+     * Whether the product model is the only permanent description of behaviour. Absent means
+     * the team has not decided: commands mention the permanent specs and enforce nothing.
+     */
+    'single-source'?: boolean;
+  };
 }
 
 /**
@@ -113,6 +120,7 @@ function defaultProdshapeSettings(): ProdshapeSettings {
     evidence: {
       paths: [],
     },
+    specs: {},
   };
 }
 
@@ -188,7 +196,7 @@ function parseProdshapeSettings(raw: unknown, out: Violation[]): ProdshapeSettin
     return settings;
   }
   const record = raw as Record<string, unknown>;
-  const knownKeys = new Set(['generated', 'integrations', 'citations', 'evidence']);
+  const knownKeys = new Set(['generated', 'integrations', 'citations', 'evidence', 'specs']);
   for (const key of Object.keys(record)) {
     if (!knownKeys.has(key)) {
       out.push({ path: appendPointerToken(nsPointer, key), message: `Unknown key '${ns}.${key}'` });
@@ -344,6 +352,20 @@ function parseProdshapeSettings(raw: unknown, out: Violation[]): ProdshapeSettin
         });
       }
     });
+  }
+
+  const specs = section('specs');
+  if (specs) {
+    // A misspelt key here would silently leave the guardrail off, so unknown keys are refused.
+    for (const key of Object.keys(specs)) {
+      if (key !== 'single-source') {
+        out.push({
+          path: appendPointerToken(appendPointerToken(nsPointer, 'specs'), key),
+          message: `Unknown key '${ns}.specs.${key}'`,
+        });
+      }
+    }
+    readBoolean(specs, 'specs', 'single-source', (v) => (settings.specs['single-source'] = v));
   }
 
   return settings;

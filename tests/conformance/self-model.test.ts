@@ -34,6 +34,7 @@ const expectedIds: Record<string, string[]> = {
     'UC-CHANGE',
     // Added by CHG-CLI-POLISH-001 (adoption improvements).
     'UC-SCHEMA',
+    'UC-SPECS-RETIRE',
     'UC-FIX',
     // Added by CHG-ID-NOSUFFIX (ID-suffix migration).
     'UC-ID-MIGRATE',
@@ -109,6 +110,8 @@ const expectedIds: Record<string, string[]> = {
     'FR-OPENSPEC',
     // Added by CHG-SPECKIT-001 (Spec Kit bridge and cited context projection).
     'FR-SPECKIT',
+    'FR-SPECS-RETIRE',
+    'FR-SPECS-SINGLE-SOURCE',
     'FR-CONTEXT',
     // Added by CHG-CLI-POLISH-001 (adoption improvements).
     'FR-SCHEMA',

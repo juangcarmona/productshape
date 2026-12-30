@@ -82,7 +82,7 @@ The specification SHALL define the lifecycle as accepted baseline → proposed P
 
 The specification SHALL define a citation as a machine-verifiable reference from a consumer document to canonical product text, carrying the target artifact `id`, a content `digest`, and an optional `anchor` (a verification scenario id). The specification SHALL define four citation statuses (current, stale, tampered, unresolved) and the diagnostics PRODUCT042, PRODUCT060, PRODUCT061, PRODUCT062 and PRODUCT063. Consumers MUST NOT write to the canonical product model; they cite it.
 
-{pdac:cite id="BR-SDD" digest="sha256:52ba27504d0ed29995581033537fd8d29b645fbb522ebbac5b358f1d023d805e"}
+{pdac:cite id="BR-SDD" digest="sha256:9649ad0415bc22915b4af3f1ec0cf3ae1d7716db7d6c40f580efc2d8da5770ef"}
 
 {pdac:cite id="TERM-CITATION" digest="sha256:3451ef0f31f948a5f3fe1a228e699cf5677aa7e6906ac48faaf48f97c1b00dcf"}
 

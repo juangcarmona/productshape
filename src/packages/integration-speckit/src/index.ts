@@ -54,7 +54,7 @@ export {
   startSpecKitRecovery,
   validateSpecKitProductChange,
 } from './product-workflow.js';
-export { enumerateSpecKitDocuments, specKitProvider } from './population.js';
+export { enumerateSpecKitDocuments, enumerateSpecKitSpecs, specKitProvider } from './population.js';
 export {
   MANAGED_TEMPLATES,
   PDAC_PLAN_TEMPLATE_BLOCK,
@@ -196,6 +196,26 @@ check the sidecars beside code and tests. For a stale sidecar, read the file aga
 artifact first, and run the cite command again only when they agree.
 `;
 
+const SINGLE_SOURCE_GUIDANCE = `
+## This repository keeps no permanent specs
+
+The product model is the only lasting description of behaviour. New or changed behaviour enters the
+model first, through a Product Change. A feature directory is a draft, and it is deleted when its
+work ends.
+
+The last task of every feature ends it. Move each decision made on the way to its permanent place:
+product behaviour to the model through a Product Change, technical decisions to the architecture,
+work not done to an issue. Then delete the feature directory, list in the pull request what went
+where, and run \`npx prodshape specs check\`.
+
+If a spec from before this decision disagrees with the product model, the model wins. Do not edit it.
+`;
+
+/** The guidance file for this repository's decision about permanent specs. */
+export function specKitGuidance(singleSource = false): string {
+  return singleSource ? `${PDAC_SPECKIT_GUIDANCE}${SINGLE_SOURCE_GUIDANCE}` : PDAC_SPECKIT_GUIDANCE;
+}
+
 /** Metadata recorded under .product/integrations/speckit.json. */
 export interface SpecKitIntegrationMeta {
   provider: 'speckit';
@@ -228,7 +248,10 @@ export interface SpecKitIntegrationMeta {
  * `.product/config.yaml`); the example never changes that policy, but it states explicitly what
  * the repository's current choice means and how to escalate it.
  */
-export function renderCiExample(options: { warningsAsErrors: boolean }): string {
+export function renderCiExample(options: {
+  warningsAsErrors: boolean;
+  singleSource?: boolean;
+}): string {
   const stalePolicy = options.warningsAsErrors
     ? [
         '# - stale citations BLOCK this gate: .product/config.yaml sets',
@@ -262,10 +285,19 @@ export function renderCiExample(options: { warningsAsErrors: boolean }): string 
     '    runs-on: ubuntu-latest',
     '    steps:',
     '      - uses: actions/checkout@v4',
+    ...(options.singleSource
+      ? ['        with:', '          fetch-depth: 0 # specs check compares with the target branch']
+      : []),
     '      - uses: actions/setup-node@v4',
     '        with:',
     "          node-version: '22'",
     `      - run: ${SPECKIT_VERIFY_COMMAND}`,
+    ...(options.singleSource
+      ? [
+          '      # The product model is the only permanent description of behaviour.',
+          '      - run: npx prodshape specs check --base origin/${{ github.base_ref }}',
+        ]
+      : []),
     '',
   ].join('\n');
 }
@@ -400,13 +432,16 @@ export async function addSpecKitIntegration(
      * the installed CI example so its blocking behaviour is stated, never silently changed.
      */
     warningsAsErrors?: boolean;
+    /** The product model is the only permanent description of behaviour. */
+    singleSource?: boolean;
   } = {},
 ): Promise<{ written: string[]; changes: string[]; meta: SpecKitIntegrationMeta }> {
   // `force` is accepted for signature compatibility with the other integrations and deliberately
   // ignored: every managed surface here is compared by content, so there is nothing a forced run
   // could regenerate that a normal one does not. It used to mean "rewrite even when identical",
   // which is exactly the byte-churn this integration must not produce.
-  const { dryRun = false, warningsAsErrors = false } = options;
+  const { dryRun = false, warningsAsErrors = false, singleSource = false } = options;
+  const guidance = specKitGuidance(singleSource);
 
   if (!(await isSpecKitWorkspace(root))) {
     throw new Error(
@@ -418,9 +453,9 @@ export async function addSpecKitIntegration(
   const memoryExisting = (await pathExists(memoryAbsolute))
     ? await readFile(memoryAbsolute, 'utf8')
     : null;
-  const memoryChanged = memoryExisting !== PDAC_SPECKIT_GUIDANCE;
+  const memoryChanged = memoryExisting !== guidance;
 
-  const ciDesired = renderCiExample({ warningsAsErrors });
+  const ciDesired = renderCiExample({ warningsAsErrors, singleSource });
   const ciAbsolute = ciExamplePath(root);
   const ciExisting = (await pathExists(ciAbsolute)) ? await readFile(ciAbsolute, 'utf8') : null;
   const ciChanged = ciExisting !== ciDesired;
@@ -488,7 +523,7 @@ export async function addSpecKitIntegration(
     // Git's stat cache, in file watchers, and in every build that keys off modification times.
     if (memoryChanged) {
       await mkdir(dirname(memoryAbsolute), { recursive: true });
-      await writeFile(memoryAbsolute, PDAC_SPECKIT_GUIDANCE, 'utf8');
+      await writeFile(memoryAbsolute, guidance, 'utf8');
       written.push(MEMORY_RELATIVE);
     }
     for (const merge of templateMerges) {
@@ -514,12 +549,18 @@ export async function addSpecKitIntegration(
  */
 export async function updateSpecKitIntegration(
   root: string,
-  options: { force?: boolean; dryRun?: boolean; warningsAsErrors?: boolean } = {},
+  options: {
+    force?: boolean;
+    dryRun?: boolean;
+    warningsAsErrors?: boolean;
+    singleSource?: boolean;
+  } = {},
 ): Promise<{ written: string[]; changes: string[] }> {
   const result = await addSpecKitIntegration(root, {
     force: true,
     dryRun: options.dryRun,
     warningsAsErrors: options.warningsAsErrors,
+    singleSource: options.singleSource,
   });
   return { written: result.written, changes: result.changes };
 }
@@ -531,7 +572,10 @@ export async function updateSpecKitIntegration(
  * - the CI-ready example is present;
  * - the `.product/integrations/speckit.json` metadata exists.
  */
-export async function checkSpecKitIntegration(root: string): Promise<{
+export async function checkSpecKitIntegration(
+  root: string,
+  options: { singleSource?: boolean } = {},
+): Promise<{
   ok: boolean;
   checks: { name: string; ok: boolean; detail: string }[];
 }> {
@@ -554,7 +598,7 @@ export async function checkSpecKitIntegration(root: string): Promise<{
       ok: false,
       detail: `PDaC guidance missing (${MEMORY_RELATIVE}). Run: prodshape integration add speckit`,
     });
-  } else if ((await readFile(memoryAbsolute, 'utf8')) !== PDAC_SPECKIT_GUIDANCE) {
+  } else if ((await readFile(memoryAbsolute, 'utf8')) !== specKitGuidance(options.singleSource)) {
     checks.push({
       name: 'guidance',
       ok: false,

@@ -6,6 +6,7 @@
 .github/prompts/product-impact.prompt.md
 .github/prompts/product-recover.prompt.md
 .github/prompts/product-refine.prompt.md
+.github/prompts/product-retire-spec.prompt.md
 .github/skills/analyze-product-change/references/change-template-guide.md
 .github/skills/analyze-product-change/references/operations-checklist.md
 .github/skills/analyze-product-change/SKILL.md
@@ -32,3 +33,6 @@
 .github/skills/refine-product/references/host-adapter.md
 .github/skills/refine-product/references/question-writing.md
 .github/skills/refine-product/SKILL.md
+.github/skills/retire-spec/references/frameworks.md
+.github/skills/retire-spec/references/many-specs.md
+.github/skills/retire-spec/SKILL.md

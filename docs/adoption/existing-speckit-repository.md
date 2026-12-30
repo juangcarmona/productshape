@@ -92,3 +92,7 @@ specify extension add pdac-product
 ```
 
 It requires Spec Kit 1.0.4 or newer and ProductShape 0.19.0 or newer. `specify extension update pdac-product` follows new releases; a checkout installs with `specify extension add /path/to/productshape/extensions/speckit-pdac-product --dev`. Presets, bundles and automated Spec Kit workflows are not part of the extension.
+
+## If you do not want to keep two descriptions
+
+Specs that stay in the repository describe the same behaviour as the product model, and with time they disagree. You can keep the model as the only permanent description and use specs only as drafts of unfinished work. See [One source of truth](single-source.md).

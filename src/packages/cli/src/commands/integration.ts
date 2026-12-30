@@ -36,6 +36,7 @@ import {
   type CliIo,
 } from '../context.js';
 import { runIdSuffixMigration } from './id-migration.js';
+import { specNotice } from './specs-repository.js';
 
 /**
  * An installation lock that exists but cannot be trusted is a refusal, not a crash: every
@@ -68,6 +69,7 @@ export async function runIntegrationAdd(
         force: options?.force,
         dryRun: options?.dryRun,
         warningsAsErrors: repo.config.validation['warnings-as-errors'],
+        singleSource: repo.config.prodshape.specs['single-source'],
       });
       if (options?.dryRun) {
         io.out('Dry run — no files written.');
@@ -102,6 +104,7 @@ export async function runIntegrationAdd(
         force: options?.force,
         dryRun: options?.dryRun,
         warningsAsErrors: repo.config.validation['warnings-as-errors'],
+        singleSource: repo.config.prodshape.specs['single-source'],
       });
       if (options?.dryRun) {
         io.out('Dry run — no files written.');
@@ -247,6 +250,7 @@ export async function runIntegrationUpdate(
       const osResult = await updateOpenSpecIntegration(repo.root, {
         force: options.force,
         warningsAsErrors: repo.config.validation['warnings-as-errors'],
+        singleSource: repo.config.prodshape.specs['single-source'],
       });
       if (osResult.written.length > 0) {
         io.out(`Updated OpenSpec integration (${osResult.written.length} file(s) written):`);
@@ -269,6 +273,7 @@ export async function runIntegrationUpdate(
       const skResult = await updateSpecKitIntegration(repo.root, {
         force: options.force,
         warningsAsErrors: repo.config.validation['warnings-as-errors'],
+        singleSource: repo.config.prodshape.specs['single-source'],
       });
       if (skResult.written.length > 0) {
         io.out(`Updated Spec Kit integration (${skResult.written.length} file(s) written):`);
@@ -287,6 +292,8 @@ export async function runIntegrationUpdate(
   if (results.length === 0 && !openspecInstalled && !speckitInstalled) {
     io.out('No integrations installed; add one with: prodshape integration add <provider>');
   }
+
+  for (const line of await specNotice(repo)) io.out(line);
 
   // Upgrade step: IDs ending in a numeric suffix (breaking change in 0.24). Shown on every
   // update, applied only with consent: asked in a terminal, otherwise only with the explicit flag.
@@ -325,7 +332,9 @@ export async function runIntegrationCheck(io: CliIo): Promise<number> {
 
   // Check OpenSpec integration if installed.
   if (await isOpenSpecIntegrationInstalled(repo.root)) {
-    const osResult = await checkOpenSpecIntegration(repo.root);
+    const osResult = await checkOpenSpecIntegration(repo.root, {
+      singleSource: repo.config.prodshape.specs['single-source'],
+    });
     for (const check of osResult.checks) {
       io.out(`${check.ok ? 'ok  ' : 'FAIL'} ${check.name}: ${check.detail}`);
     }
@@ -337,7 +346,9 @@ export async function runIntegrationCheck(io: CliIo): Promise<number> {
 
   // Check Spec Kit integration if installed.
   if (await isSpecKitIntegrationInstalled(repo.root)) {
-    const skResult = await checkSpecKitIntegration(repo.root);
+    const skResult = await checkSpecKitIntegration(repo.root, {
+      singleSource: repo.config.prodshape.specs['single-source'],
+    });
     for (const check of skResult.checks) {
       io.out(`${check.ok ? 'ok  ' : 'FAIL'} ${check.name}: ${check.detail}`);
     }
