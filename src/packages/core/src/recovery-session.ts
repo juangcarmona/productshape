@@ -1,3 +1,4 @@
+import { compareCodePoints } from './diagnostics.js';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { isAbsolute, join } from 'node:path';
 import fg from 'fast-glob';
@@ -253,7 +254,7 @@ async function snapshotModel(repo: ProductRepository): Promise<ModelSnapshotEntr
     const digest = await digestFile(file);
     if (digest !== undefined) entries.push({ file: relPosix(repo, file), digest });
   }
-  return entries.sort((a, b) => a.file.localeCompare(b.file));
+  return entries.sort((a, b) => compareCodePoints(a.file, b.file));
 }
 
 async function defaultSessionId(repo: ProductRepository): Promise<string> {

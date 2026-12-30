@@ -18,15 +18,25 @@ verification:
   - scenario: An explicit destructive request removes a hand-edited managed file and reports what it removed
   - scenario: An installation record that exists but cannot be trusted stops the operation instead of reading as nothing installed
   - scenario: An operation that reports no changes changes no byte
+  - scenario: A managed file that is missing is detected and reported, and checking changes no file
+  - scenario: One existing file that is not managed or was edited by hand blocks the whole operation, every such path is listed, and the installation record is unchanged
+  - scenario: The same operation with `--force` overwrites those files and records their new content
+  - scenario: Without opting in, the canonical commands are generated and no shorthand alias is
+  - scenario: Initializing with the shorthand option in a repository whose existing configuration does not declare it generates no alias
+  - scenario: Every local reference in an installed skill resolves inside that skill's own directory
 ---
 
 ## Requirement
 
-The product MUST generate every provider-specific AI integration — skills, commands and hooks — from a single set of canonical assets. Each generated file MUST carry a managed-file header identifying it as generated and recording version metadata. Generation MUST be reproducible: the same canonical assets, the same target and the same repository configuration produce identical files. The product MUST provide an update command that regenerates the installed integrations, and it MUST detect and report a managed file that has been modified by hand instead of silently overwriting or silently keeping the edit.
+The product MUST generate every provider-specific AI integration — skills, commands and hooks — from a single set of canonical assets, and those assets MUST NOT contain provider-specific content. Each generated file MUST carry a managed-file header identifying it as generated and recording version metadata. Generation MUST be reproducible: the same canonical assets, the same target and the same repository configuration produce identical files. The product MUST provide an update command that regenerates the installed integrations, and it MUST detect and report a managed file that has been modified by hand instead of silently overwriting or silently keeping the edit. It MUST likewise detect and report a managed file that is missing, and checking MUST NOT modify any file.
 
-Where a rendering choice is offered, it MUST be recorded in the repository configuration rather than supplied per invocation, so that regenerating the integrations cannot silently reverse a decision the repository has already made.
+Installed skills MUST be self-contained: they MUST reference only material bundled inside the skill, and MUST NOT depend on remote content that can change or on files that exist only in the product's own repository.
+
+Where a rendering choice is offered, it MUST be recorded in the repository configuration rather than supplied per invocation, so that regenerating the integrations cannot silently reverse a decision the repository has already made. In particular, the canonical `/product:*` commands MUST always be generated, while the `/ps:*` shorthand aliases MUST be generated only when the repository configuration opts in, and the default is off. An initialization option MAY set the choice and MUST then record it in the configuration; where a configuration already exists and `--force` is not given, the existing configuration MUST win over the option. A generated alias MUST have the same content as the canonical command it aliases.
 
 The product MUST remove a managed file that it previously generated and that the current canonical assets and configuration no longer produce. Removal MUST be conditional on the file still matching the content recorded for it: a file that has diverged MUST be left in place and reported, never deleted. Removal MUST be reported alongside what was written.
+
+Before installing or updating any provider file, the product MUST check every file it would write. A file that exists but is not recorded as managed, or that was modified by hand, MUST block the whole operation, which MUST list every such path and MUST leave both the files and the installation record unchanged. Passing `--force` MUST overwrite those files and record their new content.
 
 Installation, regeneration and removal are repository mutations and MUST satisfy `BR-MUTATION`. Concretely: the product MUST be able to report what installing or removing an integration would do — create, regenerate, overwrite, remove, preserve or refuse — without writing or deleting anything, and the report MUST agree with what performing it produces, including a refusal over files it will not overwrite. Removing an integration MUST preserve and report every managed file that has diverged from the content recorded for it, and MUST keep that file's record so it remains covered by drift detection; removing a diverged file MUST require an explicit destructive request, which MUST report exactly what it removed. An installation record that exists but cannot be read, parsed or validated MUST stop the operation and be reported, and MUST NOT be treated as an absent record. An operation that reports no changes MUST change no byte: it MUST NOT rewrite a managed file whose content already matches, and MUST NOT rewrite the installation record.
 

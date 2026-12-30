@@ -1,6 +1,6 @@
 # Adopting in an existing OpenSpec repository
 
-This guide is for repositories that already run OpenSpec. Product Definition as Code adds a product-definition layer above your existing workflow; OpenSpec keeps owning everything it owns today. This repository itself works exactly this way.
+This guide is for repositories that already run OpenSpec. Product Definition as Code adds a product-definition layer above your existing workflow; OpenSpec keeps owning everything it owns today. ProductShape itself worked this way until it [retired its permanent specs](retiring-our-specs.md).
 
 The order of adoption is: install the layer with one command, recover the product definition from the system you already have through an agent-driven session, accept it by merge, then let your OpenSpec documents cite it instead of restating it.
 

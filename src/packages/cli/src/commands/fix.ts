@@ -58,7 +58,11 @@ export async function runFix(io: CliIo, options: FixOptions): Promise<number> {
   // A recovered file lands at the name its ID requires, so it never produces a fix of its own.
   // Outside a dry run the renames happen first anyway, so the model below already includes them
   // and target collisions are detected against the real tree.
-  const recovered = dryRun ? [] : await applyFilenameRecovery(repo.root, recoveryPlan);
+  // Nothing is renamed while any file needs attention, recovered files included.
+  const before = await loadModel(repo.modelDir, repo.root, repo.registry);
+  const stopped =
+    recoveryPlan.blocked.length > 0 || planFilenameFixes(before.artifacts).blocked.length > 0;
+  const recovered = dryRun || stopped ? [] : await applyFilenameRecovery(repo.root, recoveryPlan);
 
   // loadModel, not validateBaseline: no graph is needed, and a file that fails to parse yields no
   // artifact and is correctly left alone.
@@ -66,7 +70,7 @@ export async function runFix(io: CliIo, options: FixOptions): Promise<number> {
   const plan = planFilenameFixes(model.artifacts);
 
   const blocked = [...recoveryPlan.blocked, ...plan.blocked];
-  const wouldRecover = dryRun ? recoveryPlan.recoverable.map((entry) => entry.to) : [];
+  const wouldRecover = dryRun || stopped ? recoveryPlan.recoverable.map((entry) => entry.to) : [];
   const pending = plan.fixes.length + wouldRecover.length;
 
   if (options.format === 'json') {

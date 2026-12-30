@@ -18,7 +18,7 @@ The product MUST let a user obtain the complete frontmatter contract of any arti
 
 The contract MUST be derived from the same definitions that validation enforces, so that it cannot describe a contract the product does not apply. A change to those definitions MUST be reflected in the answer without a separate authoring step, and a discrepancy between the two MUST be detectable automatically.
 
-Obtaining the contract MUST NOT require a product model to exist, because the need arises before one does. A request naming no kind MUST list the kinds that exist. A request naming an unrecognised kind MUST be reported as an invalid request, distinguishably from a valid question about a model that happens to have no answer.
+Obtaining the contract MUST NOT require a product model to exist, because the need arises before one does. The kind MAY be named by its name or by its ID prefix, in any letter case, and no other spelling is accepted. A request naming no kind MUST list the kinds that exist. A request naming an unrecognised kind MUST be reported as an invalid request, distinguishably from a valid question about a model that happens to have no answer.
 
 ## Rationale
 

@@ -1,4 +1,15 @@
-import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import {
+  access,
+  cp,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  unlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -474,6 +485,28 @@ describe('prodshape fix --filenames', () => {
 
     const validate = await run(['validate'], fixDir);
     expect(validate.code).toBe(0);
+  });
+
+  it('recovers nothing while another file needs attention', async () => {
+    const model = join(fixDir, 'docs', 'product', 'model');
+    const destination = join(model, 'use-cases', 'uc-shorten.md');
+    const recoverable = `${destination}.prodshape-fix-tmp`;
+    await rename(destination, recoverable);
+    // The place this one was going to is taken, so a person has to look at it.
+    const other = (await readdir(join(model, 'actors'))).find((name) => name.endsWith('.md'))!;
+    const stale = join(model, 'actors', `${other}.prodshape-fix-tmp`);
+    await writeFile(stale, 'stale');
+
+    const result = await run(['fix', '--filenames'], fixDir);
+    expect(result.code).toBe(1);
+    expect(result.out.join('\n')).toContain('need attention before any rename can run');
+    expect(result.out.join('\n')).not.toMatch(/^recovered/m);
+    await access(recoverable);
+    await expect(access(destination)).rejects.toThrow();
+
+    await unlink(stale);
+    expect((await run(['fix', '--filenames'], fixDir)).code).toBe(0);
+    await access(destination);
   });
 
   it('emits a machine-readable plan with --format json', async () => {

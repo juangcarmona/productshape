@@ -1,0 +1,5 @@
+citations:
+  - id: FR-DISTRIBUTION
+    digest: sha256:81a790a54c2fb18eaf3c4c76388a11ccfd9609780bfe9ea4a7412eb031eca617
+  - id: FR-DOCTOR
+    digest: sha256:0238bfe609cd70abe26b3a9370a37083db90fb1e813b0fab2c117df397df7792

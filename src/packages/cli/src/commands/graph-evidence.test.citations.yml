@@ -1,0 +1,5 @@
+citations:
+  - id: FR-EXPLORER-ORIENTATION
+    digest: sha256:9639b0ca8286a5f5a8fb3616bb2463261ae75b5471b0c9bc10dd08fae3aa0ebc
+  - id: FR-EXPLORER-PROJECTIONS
+    digest: sha256:d0502824c3f3c2603e73fbf27dd2d47ee0093e8f723b23f4cf3b9c69b1881c32

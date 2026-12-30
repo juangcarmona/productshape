@@ -519,7 +519,7 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
       [],
     )
     .option('--untested <reason>', 'with --as model: why no test applies')
-    .option('--reason <text>', 'why (required for dropped)')
+    .option('--reason <text>', 'why (required for dropped), or what the named test leaves out')
     .action(async (name: string, options: SpecsRecordOptions) => {
       capture.code = await runSpecsRecord(io, name, options);
     });

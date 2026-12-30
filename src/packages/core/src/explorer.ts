@@ -1,3 +1,4 @@
+import { compareCodePoints } from './diagnostics.js';
 import type { ProductGraph } from './graph.js';
 import { escapeHtml } from './markdown.js';
 import type { LoadedArtifact } from './model.js';
@@ -105,7 +106,7 @@ export function buildExplorerHtml(
   const unconnected = graph.nodes
     .filter((n) => (degree.get(n.id) ?? 0) === 0)
     .map((n) => n.id)
-    .sort((a, b) => a.localeCompare(b));
+    .sort((a, b) => compareCodePoints(a, b));
 
   const largest = Math.max(1, ...[...groups.values()].map((m) => m.length));
   const kindRows: string[] = [];

@@ -14,6 +14,7 @@
  * IDs are immutable (BR-IDENTITY). This is the single, explicitly consented exception, which is
  * why the plan is shown first and nothing is written without an explicit apply.
  */
+import { compareCodePoints } from './diagnostics.js';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import fg from 'fast-glob';
@@ -154,7 +155,7 @@ export function computeIdRenames(
     groups.set(base, list);
   }
   const renamedTargets = new Set(renames.map((r) => r.to));
-  for (const [base, members] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [base, members] of [...groups].sort(([a], [b]) => compareCodePoints(a, b))) {
     if (all.has(base) || renamedTargets.has(base)) {
       collisions.push({ base, ids: members, reason: 'base-exists' });
     } else if (members.length > 1) {
@@ -163,7 +164,7 @@ export function computeIdRenames(
       renames.push({ from: members[0] as string, to: base, kind: 'strip' });
     }
   }
-  renames.sort((a, b) => a.from.localeCompare(b.from));
+  renames.sort((a, b) => compareCodePoints(a.from, b.from));
   return { renames, collisions };
 }
 
@@ -322,7 +323,7 @@ async function prepare(
     targets.add(newPath);
     moves.push({ from: artifact.file, to: newPath, artifact: to });
   }
-  plan.fileMoves = moves.sort((a, b) => a.from.localeCompare(b.from));
+  plan.fileMoves = moves.sort((a, b) => compareCodePoints(a.from, b.from));
 
   // 3. Citations: re-pin only what was current. A stale or tampered citation is a finding the
   //    migration must not launder into a green one.
@@ -345,7 +346,7 @@ async function prepare(
   }
   plan.citationUpdates = [...perFile]
     .map(([file, count]) => ({ file, count }))
-    .sort((a, b) => a.file.localeCompare(b.file));
+    .sort((a, b) => compareCodePoints(a.file, b.file));
 
   return { plan, writes, moves, before };
 }

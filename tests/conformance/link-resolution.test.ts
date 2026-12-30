@@ -30,7 +30,7 @@ async function collectMarkdown(dir: string): Promise<string[]> {
 function extractLinks(content: string): { path: string; anchor?: string }[] {
   const links: { path: string; anchor?: string }[] = [];
   const pattern = /\[([^\]]*)\]\(([^)]+)\)/g;
-  for (const match of content.matchAll(pattern)) {
+  for (const match of content.replace(/```[\s\S]*?```|`[^`\n]*`/g, '').matchAll(pattern)) {
     const target = match[2];
     // Skip absolute URLs, mailto, and hash-only links.
     if (
@@ -48,9 +48,11 @@ function extractLinks(content: string): { path: string; anchor?: string }[] {
 }
 
 describe('Markdown link resolution', () => {
-  it('every relative link under docs/product/model/ resolves to an existing file', async () => {
-    const modelDir = join(repoRoot, 'docs', 'product', 'model');
-    const files = await collectMarkdown(modelDir);
+  it('every relative link in the documentation resolves to an existing file', async () => {
+    // Product Changes keep the text they were accepted with, so their links may be out of date.
+    const files = (await collectMarkdown(join(repoRoot, 'docs'))).filter(
+      (file) => !file.startsWith(join(repoRoot, 'docs', 'product', 'changes')),
+    );
     expect(files.length).toBeGreaterThan(0);
 
     const broken: string[] = [];

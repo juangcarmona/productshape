@@ -23,6 +23,12 @@ description: Architectural realization and evidence for product quality requirem
 
 <!-- pdac:cite id="QR-PRESENTATION" digest="sha256:d16a3c4eb8a38f0282d47a962ec3822bcd882f1910131d504ed0d2ed75352e88" -->
 
+## Verification Mechanisms
+
+The files under `tests/fixtures/valid` and `tests/fixtures/invalid` are the parsing conformance suite: every valid file must validate without diagnostics and each invalid file must produce its expected diagnostic code. A separate test validates every Markdown file in `templates/` and expects a fixed count, so adding a template kind means updating that count.
+
+Conformance with the external PDaC specification runs in `.github/workflows/pdac-conformance.yml` against the specification revision pinned in `PDAC_SPEC_SHA`. `docs/specification/.source.json` pins the revision of the diagnostic registry and must be moved together with that value.
+
 ## Quality Scenarios
 
 The model's quality requirements define their own measurable scenarios. This view records the architectural mechanisms and directs verification to the canonical requirements rather than restating their acceptance criteria.

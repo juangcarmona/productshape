@@ -10,7 +10,7 @@ description: Architectural orientation, drivers, quality goals, and documentatio
 
 ProductShape is the reference implementation of Product Definition as Code: a TypeScript command-line toolkit for defining product knowledge in versioned Markdown, validating its structure, and connecting accepted artifacts to delivery documents. The project does not own the normative methodology; that specification is maintained separately.
 
-The architecture supports a repository-first workflow. The model is authored as files, deterministic code checks structure and relationships, AI integrations assist with semantic drafting, and human review accepts changes. See the [ProductShape model](../product/model/README.md) for product intent and the [PDaC specification](https://github.com/product-definition-as-code/spec) for normative contracts.
+The architecture supports a repository-first workflow. The model is authored as files, deterministic code checks structure and relationships, AI integrations assist with semantic drafting, and human review accepts changes. See the [ProductShape model](../product/model/index.md) for product intent and the [PDaC specification](https://github.com/product-definition-as-code/spec) for normative contracts.
 
 ## Quality Goals
 

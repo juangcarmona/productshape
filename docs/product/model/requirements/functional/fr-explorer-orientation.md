@@ -18,8 +18,8 @@ verification:
   - scenario: The orientation view states the count of artifacts of each kind present in the model and offers an entry point into each canonical artifact family
   - scenario: The orientation view explains in plain language that the page is a generated, read-only projection that is never authoritative
   - scenario: The orientation view presents a kind-level aggregate of the relationships showing which kinds relate to which, by relationship type, with counts
-  - scenario: The orientation view may present the kind-level aggregate as a kind-by-kind grid of counts in which each non-empty combination is an entry point into the artifacts behind it, alongside the aggregate by relationship type
-  - scenario: The orientation view may offer derived entry points — journeys with their use cases in recorded step order, bounded contexts with the count of artifacts that reference them, and the artifacts holding the most relationships with each count shown — each labelled by the fact it reports
+  - scenario: Where the model records relationships, the orientation view presents the kind-level aggregate as a kind-by-kind grid of counts in which each non-empty combination is an entry point into the artifacts behind it, alongside the aggregate by relationship type
+  - scenario: The orientation view offers derived entry points — journeys with their use cases in recorded step order, bounded contexts with the count of artifacts that reference them, and the artifacts holding the most relationships with each count shown — each labelled by the fact it reports
   - scenario: Global search is permanently accessible from the orientation view
   - scenario: The orientation view may report artifacts holding no relationships as a neutral group with an exact count and the artifact identities, using no warning, severity, scoring or pejorative language
   - scenario: The orientation view asserts no importance, health, ownership, ranking or lifecycle conclusion that the compiled model does not record
@@ -43,9 +43,9 @@ The Overview MUST expose:
 
 The Overview map MUST be the first content under the page header: no summary of totals or explanation MAY stand between them. There is one exception, the **summary line** of a page generated with evidence or citations. It MUST take one line on a desktop viewport, MUST give only the count of verification entries in each state present and of covered artifacts in each citation state present, and each count MUST be an entry point into the Catalog narrowed to that state. It MUST also carry the switches of the overlays FR-EXPLORER-RECORDED-RESULTS and FR-EXPLORER-CITATIONS define, and their legend MUST have a line of its own beneath it. It MUST lead to the statements of what recorded results and citations do not show. A page generated with neither MUST NOT have it.
 
-The kind-level aggregate MAY additionally be presented as a grid of source kind against target kind, each cell stating the number of relationships in that combination and each non-empty cell an entry point into the artifacts of the source kind that hold them. The grid is a second view of the same aggregate: the aggregate by relationship type MUST remain available beside it.
+Where the model records relationships, the kind-level aggregate MUST additionally be presented as a grid of source kind against target kind, each cell stating the number of relationships in that combination and each non-empty cell an entry point into the artifacts of the source kind that hold them. The grid is a second view of the same aggregate: the aggregate by relationship type MUST remain available beside it.
 
-The Overview MAY offer derived entry points into the model, each labelled by the fact it reports and each entry opening its artifact:
+The Overview MUST offer derived entry points into the model, each labelled by the fact it reports and each entry opening its artifact, for each of the following the model has:
 
 - each journey with the use cases its steps reference, in the order the journey records them;
 - each bounded context with the number of artifacts that reference it;

@@ -24,7 +24,6 @@ const targets = [
   'src/packages/core/src/recovery-session.ts',
   'src/packages/integration-openspec/src/index.ts',
   'openspec/config.yaml',
-  'openspec/specs',
 ];
 
 const excluded = [

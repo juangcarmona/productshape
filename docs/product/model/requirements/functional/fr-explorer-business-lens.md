@@ -28,8 +28,8 @@ With the lens on, a selected use case MUST be presented as a **business card** s
 
 - its **Goal** and its **Trigger**, as the use case's own sections author them;
 - **who uses it**: its primary and supporting actors, and the journeys it is a step of;
-- **what it must obey**: each business rule governing it, by the rule's statement as authored;
-- **what illustrates that**: each structured behaviour illustrating one of those rules or verifying a requirement derived from the use case, with its given, when and then;
+- **what it must obey**: each business rule governing it or applying to it, by the rule's statement as authored;
+- **what illustrates that**: each structured behaviour illustrating the use case, illustrating one of those rules or verifying a requirement derived from the use case, with its given, when and then;
 - **what it must do**: each functional requirement derived from it, one line each by title;
 - **what it must also be**: each quality requirement and constraint that applies to it, one line each by title;
 - **what a change would put in question**: the artifacts the compiled graph's one-hop impact names for the use case, by title, grouped by kind.

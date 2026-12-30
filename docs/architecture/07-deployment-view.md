@@ -37,3 +37,9 @@ Static hosting avoids a runtime service for public documentation. The explorer f
 ## Infrastructure Level 2
 
 The engineering workflow installs workspace dependencies, builds the CLI packages, generates the Product Explorer from `docs/product/model`, assembles only engineering routes, uploads one Pages artifact, and deploys it. Cloudflare's native Git integration builds public-site commits using the root build command and publishes the configured output; GitHub Actions does not build or deploy the public site.
+
+## Release Pipeline
+
+The npm packages are published only from `.github/workflows/release.yml`, never from a developer machine. Changesets supplies the versions; merging the generated Version Packages commit to `main` starts the stable publish job, which runs the build, typecheck, tests and the packed release-contract smoke test before `changeset publish`. Alpha and beta trains are entered and left through manual workflow runs and pull requests, and the stable job refuses to run while `.changeset/pre.json` exists.
+
+The workflow sets `permissions: {}` at the top and each job widens only what it needs. Every publish job runs in the protected `npm-publish` environment, authenticates through npm Trusted Publishing with `NPM_TOKEN` as a fallback, and publishes with provenance. [RELEASING.md](../../RELEASING.md) holds the procedure, recovery tasks and rollback.

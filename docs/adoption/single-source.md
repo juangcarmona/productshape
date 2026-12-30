@@ -71,13 +71,13 @@ Without a name, it proposes one and asks. It never works on several, because nob
 
 The spec is divided into parts: one for each scenario, one for the text of each requirement, and one for the rest. Each part ends in one place.
 
-| Part of the spec                      | Where it goes                        |
-| ------------------------------------- | ------------------------------------ |
+| Part of the spec | Where it goes |
+| --- | --- |
 | Behaviour that the model already says | The model, with a test that cites it |
-| Behaviour that only the spec says     | The model, through a Product Change  |
-| A technical decision                  | The architecture                     |
-| Something not built, or a defect      | An issue                             |
-| Something outdated, or a repetition   | Nowhere, with the reason             |
+| Behaviour that only the spec says | The model, through a Product Change |
+| A technical decision, or a rule of an external standard | The architecture, or the document that owns it |
+| Something not built, or a defect | An issue |
+| Something outdated, or a repetition | Nowhere, with the reason |
 
 You can do it by hand with the same commands:
 
@@ -92,6 +92,8 @@ prodshape specs remove lists
 ```
 
 Progress is saved in `.product/spec-retirement/`, one file for each spec. Commit it, and another person can continue. If the text of a part changes, that part is pending again.
+
+If your repository checks the format of YAML files, leave `.product/spec-retirement/` out of that check.
 
 `remove` refuses while a part is pending or while Git does not hold the current text. It prints where each part went, so that a reviewer can read that list instead of the spec.
 
@@ -109,3 +111,5 @@ A spec sorted as engineering, duplicate or obsolete can be settled in one step w
 ## What to expect
 
 Comparing two texts finds few problems. Most defects appear when a test has to check every outcome of a behaviour, so plan time for tests and for fixes, not only for reading.
+
+ProductShape retired its own specs this way before it released the mode. [Retiring our specs](retiring-our-specs.md) shows the state before and after, what we found and what it cost.

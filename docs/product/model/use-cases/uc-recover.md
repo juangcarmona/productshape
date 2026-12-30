@@ -32,7 +32,7 @@ The Product Engineer starts recovery on a repository that has behaviour, users a
 
 1. The engineer and the assistant agree the recovery brief; ambiguity about scope is settled before extraction.
 2. The session is started; the tool inventories the authorised evidence population deterministically and records a content hash per source.
-3. The assistant processes evidence in bounded batches: reads each source in full, extracts candidate artifacts into the proposed overlay of `CHG-INITIAL` with provenance and confidence, and records how every relevant section was classified.
+3. The assistant processes evidence in bounded batches: reads each source in full, extracts candidate artifacts into the proposed overlay of `CHG-INITIAL` with provenance and confidence recorded in each candidate's frontmatter, keeps the reasoning the contract does not carry in its body, and records how every relevant section was classified.
 4. Mentions of unexamined material become persisted leads; each is followed or explicitly closed.
 5. Duplicates are merged with provenance preserved; contradictions are recorded and linked to questions; the overlay is revalidated after each batch.
 6. When meaning is uncertain, the assistant asks the engineer, presenting evidence, options and a recommendation, and persists the answer.

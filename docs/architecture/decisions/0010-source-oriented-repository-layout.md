@@ -23,6 +23,9 @@ Use Astro as the static build and route shell for both public and engineering pr
 - Astro provides the locale, component and static-route extension point without forcing a visual redesign.
 - The compatibility adapter is temporary implementation detail and must not become a second canonical content source.
 - Mermaid and Archify remain derived views; authored Markdown, product model artifacts and architecture sources remain authoritative.
+- Canonical assets stay at the repository root: `skills/`, `commands/`, `schemas/`, `templates/`, `extensions/`, `examples/` and `openspec/`, together with the committed `.product/` configuration. Only `.product/generated/` and `.product/cache/` are disposable output.
+- Locales are declared in `src/public-site/site.config.mjs`; a locale with a `fallback` is rendered from the fallback content where it has none.
+- The legacy content compiler remains the visual baseline of the engineering workflow and `tests/site-builder.test.ts` compares five public pages against it, so removing it means replacing both checks.
 - CI and local commands must use the `src/` paths, and the layout guard must prevent the old source directories from returning.
 
 ## Alternatives considered

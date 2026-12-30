@@ -32,6 +32,8 @@ export interface DoctorOptions {
   configValid: boolean;
   configDetail: string;
   modelPath: string;
+  /** AI integrations the configuration says this repository uses. */
+  configuredAi?: string[];
   /**
    * Model-validation verdict supplied by the caller. Injected rather than computed here: this
    * package depends on core only for the repository-relative path contract, never for the model.
@@ -161,6 +163,19 @@ export async function runDoctor(options: DoctorOptions): Promise<DoctorReport> {
       detail: lockError
         ? 'unknown: the installation lock could not be read'
         : 'no AI integration installed (no installation.lock.json)',
+    });
+  }
+
+  // The configuration says these are installed. Without them the repository looks healthy while
+  // its assistants have no commands or skills.
+  const absent = lockError
+    ? []
+    : (options.configuredAi ?? []).filter((provider) => !(provider in (lock?.providers ?? {})));
+  if (absent.length > 0) {
+    checks.push({
+      name: 'configured integrations',
+      ok: false,
+      detail: `${absent.join(', ')} configured in .product/config.yaml but not installed; run: prodshape integration add ${absent[0]}`,
     });
   }
 

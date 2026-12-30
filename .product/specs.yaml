@@ -1,0 +1,5 @@
+# The permanent specs this repository still keeps. The product model is the source of truth,
+# so this list only gets shorter: `prodshape specs check` refuses new specs and changed text.
+# Retire one with the retire-spec skill, or see `prodshape specs next`.
+schema: productshape/spec-list/v1
+specs: {}

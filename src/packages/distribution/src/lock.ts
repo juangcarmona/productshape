@@ -5,6 +5,7 @@
  * one; every filesystem access goes through the mutation module, so there is one place where a
  * lock is read, proven trustworthy and written.
  */
+import { compareCodePoints } from '@prodshape/core';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { isRepositoryRelativePath, rejectRepositoryRelativePath } from '@prodshape/core';
@@ -158,12 +159,12 @@ export function serializeLock(lock: InstallationLock): string {
     version: lock.version,
     providers: Object.fromEntries(
       Object.entries(lock.providers)
-        .sort(([a], [b]) => a.localeCompare(b))
+        .sort(([a], [b]) => compareCodePoints(a, b))
         .map(([provider, entry]) => [
           provider,
           {
             files: Object.fromEntries(
-              Object.entries(entry.files).sort(([a], [b]) => a.localeCompare(b)),
+              Object.entries(entry.files).sort(([a], [b]) => compareCodePoints(a, b)),
             ),
           },
         ]),

@@ -42,8 +42,8 @@ Not for a repository without a product model: recover one first with the `recove
 - `prodshape specs show <name> [--pending]`: the parts, the artifacts each one names, and other specs that use similar words.
 - `prodshape specs show <name> --part R3.*`: the text of a requirement with its scenarios.
 - `prodshape specs sort <name...> --as product|engineering|duplicate|obsolete [--reason <text>]`: what a person said a spec is.
-- `prodshape specs record <name> --part <ids> --as model --ref <ID> --test <file>`: the part is in the model, and that test cites it. Use `--untested <reason>` only when no test applies.
-- `prodshape specs record <name> --part <ids> --as architecture --ref <document>`, `--as issue --ref <url>` or `--as dropped --reason <text>`.
+- `prodshape specs record <name> --part <ids> --as model --ref <ID> --test <file>`: the part is in the model, and that test cites it. When a test checks only a part of it, name the test and say what it leaves out with `--reason <text>`. Use `--untested <reason>` only when no test applies or its issue exists.
+- `prodshape specs record <name> --part <ids> --as architecture --ref <document>` (the architecture or any other lasting document, such as a release guide or a reference of an external standard), `--as issue --ref <url>` or `--as dropped --reason <text>`.
 - `prodshape specs remove <name> [--dry-run]`: delete the spec when nothing is pending. It prints a table for the pull request.
 - `prodshape cite --id <ID> [--anchor <scenario>] --to <test file>`: record what a test checks.
 

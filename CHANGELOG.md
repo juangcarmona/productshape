@@ -14,6 +14,17 @@ The supported published CLI baseline is `@prodshape/cli@0.31.0`. Every stable pu
 - The `retire-spec` skill (`/product:retire-spec <name>`) retires one spec at a time. It records where each part went, and the CLI refuses to delete a spec while a part has no place. `specs status`, `specs next`, `specs show` and `specs sort` help with a repository that has hundreds.
 - `doctor` and `integration update` say how many permanent specs a repository keeps, until it sets `extensions.prodshape.specs.single-source`. The outcome of both commands does not change.
 
+### Changed
+
+- `doctor` fails when `integrations.ai` names an integration that is not installed. Before, it reported a healthy repository whose assistants had no commands or skills. Run the command it shows, or take the name out of the configuration.
+- The `explore-product` skill speaks in business language and ends every session with an offer to write a Product Change. The `analyze-product-change` skill recommends exploring first when a request is not clear.
+
+### Fixed
+
+- The order of the graph, impact and Product Explorer output no longer depends on the language of the machine. The order of some lists changes once, when you generate them again.
+- `fix --filenames` no longer completes interrupted renames while another file needs attention.
+- The frontmatter reference had 14 links to documents that moved to the PDaC specification.
+
 ### Upgrade notes
 
 - ProductShape before 0.32 rejects a configuration with `extensions.prodshape.specs`. Update every developer and CI job before you turn the mode on.

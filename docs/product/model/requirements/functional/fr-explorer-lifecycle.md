@@ -30,7 +30,7 @@ Each transition MUST carry a number that joins its line to its entry in the list
 
 The diagram and the list MUST show only what the lifecycle and the compiled graph record. A state or transition identifier is local to its lifecycle: it MAY be shown as a label, and MUST NOT be presented as an artifact, a link or a citation anchor. The Reader MUST NOT also repeat the states and transitions as unstructured metadata text. The lifecycle's authored sections, including its invariants, remain readable as FR-EXPLORER-READER defines.
 
-Attending to a transition or a state, by pointer or by keyboard, MAY light the lines and states it touches. Choosing a transition on the diagram MUST open its entry in the list. The diagram MUST be laid out by a deterministic rule from the authored lifecycle, the viewport and the wording alone. It MUST remain legible when transitions skip states, return to earlier states or overlap, and MUST NOT make the page scroll sideways on a phone.
+Attending to a transition or a state, by pointer or by keyboard, MAY light the lines and states it touches. Choosing a transition on the diagram MUST open its entry in the list, move focus onto the entry and light the lines of that transition alone. The diagram MUST be laid out by a deterministic rule from the authored lifecycle, the viewport and the wording alone. It MUST remain legible when transitions skip states, return to earlier states or overlap, and MUST NOT make the page scroll sideways on a phone. Lines of transitions between different pairs of states MUST NOT run on top of one another.
 
 ## Rationale
 
