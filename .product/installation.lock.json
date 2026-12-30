@@ -12,6 +12,7 @@
         ".claude/commands/product/impact.md": "sha256:aa5acc03858fbd7945438abd86b09873f39a2958291281f727451f690d13771c",
         ".claude/commands/product/recover.md": "sha256:e496e7b090a33d1e961201257447bb174fbf289440801f7ec845296940f527c3",
         ".claude/commands/product/refine.md": "sha256:de5bde329b780e63915c0c761302b63c8525f26f3bdf6bc0a441c52ca8dc9541",
+        ".claude/commands/product/retire-spec.md": "sha256:0528fe05d0c4d4aa17a90b9fb1dc658cca4dfda214118944ebce8cf2f7c43232",
         ".claude/commands/ps/audit.md": "sha256:c357eccc8e9c87a88cf9f4414b9982933e68e63690136c82d4469a6cacac89c1",
         ".claude/commands/ps/bind.md": "sha256:1b53e64db14dc9fc94fee4c11ebab1682b5ec28852ea676449ba57661377408a",
         ".claude/commands/ps/change.md": "sha256:b4b1e451ac6d3c17a3087085926c4b7a61434e5c956349628d9e9fae33eda98d",
@@ -20,6 +21,7 @@
         ".claude/commands/ps/impact.md": "sha256:aa5acc03858fbd7945438abd86b09873f39a2958291281f727451f690d13771c",
         ".claude/commands/ps/recover.md": "sha256:e496e7b090a33d1e961201257447bb174fbf289440801f7ec845296940f527c3",
         ".claude/commands/ps/refine.md": "sha256:de5bde329b780e63915c0c761302b63c8525f26f3bdf6bc0a441c52ca8dc9541",
+        ".claude/commands/ps/retire-spec.md": "sha256:0528fe05d0c4d4aa17a90b9fb1dc658cca4dfda214118944ebce8cf2f7c43232",
         ".claude/hooks/product-definition.json": "sha256:3fa84d05c3cab2dcef8f09fdbc1d424a524d1e9026b11b77ea9cc48925986b85",
         ".claude/skills/analyze-product-change/references/change-template-guide.md": "sha256:7950d34a9bfc9708465412705a55a2f3710e77c6552f6a93bcd2b702331ff79e",
         ".claude/skills/analyze-product-change/references/operations-checklist.md": "sha256:48ae687b2b2477fa7eb3f066e28055ea01234e135649202d910d7b7a77b62dc6",
@@ -46,7 +48,10 @@
         ".claude/skills/recover-product/SKILL.md": "sha256:e451bb429be0b3c689f7e99576ef38f413e85c0f54145d28d21b5ca48f9ae348",
         ".claude/skills/refine-product/references/host-adapter.md": "sha256:7f90f2b1db2593a03fe86b688433fb9dfe34829e905dfdee8a8805e18c698724",
         ".claude/skills/refine-product/references/question-writing.md": "sha256:b5c8a300a18c9ae5f4430661ec1ef96b129f677c5f25687bfea3a94dd78be3f5",
-        ".claude/skills/refine-product/SKILL.md": "sha256:de6f3721728e49b928b6adf88c59ac71a09886150921ef944471fd2b69a08fba"
+        ".claude/skills/refine-product/SKILL.md": "sha256:de6f3721728e49b928b6adf88c59ac71a09886150921ef944471fd2b69a08fba",
+        ".claude/skills/retire-spec/references/frameworks.md": "sha256:b753399ecf416132d5c48d76c0eb6761d0d77870e91e6dcb497dcbcb8d95510e",
+        ".claude/skills/retire-spec/references/many-specs.md": "sha256:5622d4afb4a190cc2f23240fe41e734a6c3f26ca754ce864069fa29a15cb23e0",
+        ".claude/skills/retire-spec/SKILL.md": "sha256:be4e51cb2aa91ca5e57c91038ae210194a8342a208ec1c649db7d6b654984af0"
       }
     },
     "copilot": {
@@ -59,6 +64,7 @@
         ".github/prompts/product-impact.prompt.md": "sha256:aa5acc03858fbd7945438abd86b09873f39a2958291281f727451f690d13771c",
         ".github/prompts/product-recover.prompt.md": "sha256:e496e7b090a33d1e961201257447bb174fbf289440801f7ec845296940f527c3",
         ".github/prompts/product-refine.prompt.md": "sha256:de5bde329b780e63915c0c761302b63c8525f26f3bdf6bc0a441c52ca8dc9541",
+        ".github/prompts/product-retire-spec.prompt.md": "sha256:0528fe05d0c4d4aa17a90b9fb1dc658cca4dfda214118944ebce8cf2f7c43232",
         ".github/prompts/ps-audit.prompt.md": "sha256:c357eccc8e9c87a88cf9f4414b9982933e68e63690136c82d4469a6cacac89c1",
         ".github/prompts/ps-bind.prompt.md": "sha256:1b53e64db14dc9fc94fee4c11ebab1682b5ec28852ea676449ba57661377408a",
         ".github/prompts/ps-change.prompt.md": "sha256:b4b1e451ac6d3c17a3087085926c4b7a61434e5c956349628d9e9fae33eda98d",
@@ -67,6 +73,7 @@
         ".github/prompts/ps-impact.prompt.md": "sha256:aa5acc03858fbd7945438abd86b09873f39a2958291281f727451f690d13771c",
         ".github/prompts/ps-recover.prompt.md": "sha256:e496e7b090a33d1e961201257447bb174fbf289440801f7ec845296940f527c3",
         ".github/prompts/ps-refine.prompt.md": "sha256:de5bde329b780e63915c0c761302b63c8525f26f3bdf6bc0a441c52ca8dc9541",
+        ".github/prompts/ps-retire-spec.prompt.md": "sha256:0528fe05d0c4d4aa17a90b9fb1dc658cca4dfda214118944ebce8cf2f7c43232",
         ".github/skills/analyze-product-change/references/change-template-guide.md": "sha256:7950d34a9bfc9708465412705a55a2f3710e77c6552f6a93bcd2b702331ff79e",
         ".github/skills/analyze-product-change/references/operations-checklist.md": "sha256:48ae687b2b2477fa7eb3f066e28055ea01234e135649202d910d7b7a77b62dc6",
         ".github/skills/analyze-product-change/SKILL.md": "sha256:330e83b2fa723423d9b4c480b0aca866a0bda91f61c7623636aa225f8519f66d",
@@ -92,7 +99,10 @@
         ".github/skills/recover-product/SKILL.md": "sha256:e451bb429be0b3c689f7e99576ef38f413e85c0f54145d28d21b5ca48f9ae348",
         ".github/skills/refine-product/references/host-adapter.md": "sha256:7f90f2b1db2593a03fe86b688433fb9dfe34829e905dfdee8a8805e18c698724",
         ".github/skills/refine-product/references/question-writing.md": "sha256:b5c8a300a18c9ae5f4430661ec1ef96b129f677c5f25687bfea3a94dd78be3f5",
-        ".github/skills/refine-product/SKILL.md": "sha256:de6f3721728e49b928b6adf88c59ac71a09886150921ef944471fd2b69a08fba"
+        ".github/skills/refine-product/SKILL.md": "sha256:de6f3721728e49b928b6adf88c59ac71a09886150921ef944471fd2b69a08fba",
+        ".github/skills/retire-spec/references/frameworks.md": "sha256:b753399ecf416132d5c48d76c0eb6761d0d77870e91e6dcb497dcbcb8d95510e",
+        ".github/skills/retire-spec/references/many-specs.md": "sha256:5622d4afb4a190cc2f23240fe41e734a6c3f26ca754ce864069fa29a15cb23e0",
+        ".github/skills/retire-spec/SKILL.md": "sha256:be4e51cb2aa91ca5e57c91038ae210194a8342a208ec1c649db7d6b654984af0"
       }
     }
   }

@@ -30,7 +30,7 @@ Repository scaffolding, managed provider assets, the installation lock and the d
 
 {pdac:cite id="UC-INIT" digest="sha256:4fd5fb47648dd648763ebaa7fdc0e78484a711b620451cb62b1352e8f72abed0"}
 
-{pdac:cite id="FR-OPENSPEC" digest="sha256:d4aad5fe07b09bcc9b658a4f675a91d0ae47fc1ee03e60a24f9b82996c6c1b90"}
+{pdac:cite id="FR-OPENSPEC" digest="sha256:18e705870d0a2611b9f5b62188ef9209d2b06d7124de21552ef0892fc731acd9"}
 
 #### Scenario: Existing workspace wired in one run
 

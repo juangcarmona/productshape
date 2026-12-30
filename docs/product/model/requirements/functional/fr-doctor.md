@@ -11,15 +11,18 @@ verification:
   - scenario: A healthy repository reports success; a broken one names the specific failure
   - scenario: Producing the report writes no file, including no generated output
   - scenario: A legitimately absent optional component is reported as informational, not as failure
+  - scenario: Permanent specs in a repository that has not decided about them are reported as a notice, and the outcome of the report does not change
 ---
 
 ## Requirement
 
-The product MUST provide a health report covering the state of an adopting repository: its configuration, the product structure, the authoring templates, the managed integration files, the framework version they were generated with, the configured SDD workspace, and the outcome of validating the current model. Each check MUST be reported individually, with an outcome and, when it fails, the command that repairs it. The report MUST exit non-zero when any check fails.
+The product MUST provide a health report covering the state of an adopting repository: its configuration, the product structure, the authoring templates, the managed integration files, the framework version they were generated with, the configured SDD workspace, the outcome of validating the current model, and the permanent specs of the repository. Each check MUST be reported individually, with an outcome and, when it fails, the command that repairs it. The report MUST exit non-zero when any check fails.
 
 Producing the report MUST NOT modify the repository. In particular it MUST NOT write generated outputs as a side effect of the validation it reports.
 
 A component that is optional MUST NOT be reported as a failure merely for being absent. A repository that authors artifacts without installed templates, or that has installed no AI integrations, is healthy; the report MUST distinguish "absent by choice" from "present but broken", and MUST report a partially present component as a failure because that state can only result from damage.
+
+Permanent specs are reported as `FR-SPECS-SINGLE-SOURCE` states: a notice while the repository has not decided, the outcome of the check when the mode is on, and nothing when it is off.
 
 ## Rationale
 

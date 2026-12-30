@@ -18,7 +18,10 @@ import type {
   ConsumerDocumentEnumeration,
   EnumerateConsumerDocumentsOptions,
   SddIntegrationProvider,
+  SpecLineReader,
+  SpecUnit,
 } from '@prodshape/core';
+import { compareCodePoints, isNotFound } from '@prodshape/core';
 import { isSpecKitWorkspace } from './workspace.js';
 
 /**
@@ -172,6 +175,75 @@ export async function enumerateSpecKitDocuments(
 }
 
 /**
+ * The specs of a Spec Kit workspace: one for each feature directory, with every Markdown document
+ * in it. Spec Kit has no accepted specs beside the features, so a feature is unfinished until it
+ * has tasks and all are done, and finished from then on.
+ */
+export async function enumerateSpecKitSpecs(repoRoot: string): Promise<SpecUnit[]> {
+  const paths = (await discoverFeatureDirectories(join(repoRoot, 'specs'))).map(
+    (name) => `specs/${name}`,
+  );
+  const recorded = await readRecordedFeatureDirectory(repoRoot);
+  if (recorded !== null && !`${recorded}/`.startsWith('specs/')) paths.push(recorded);
+
+  const units: SpecUnit[] = [];
+  for (const path of paths) {
+    const entries = await readdir(join(repoRoot, ...path.split('/')), {
+      recursive: true,
+      withFileTypes: true,
+    }).catch((error: unknown) => {
+      if (isNotFound(error)) return [];
+      throw error;
+    });
+    const files = entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+      .map((entry) => relative(repoRoot, join(entry.parentPath, entry.name)).split(sep).join('/'));
+    if (files.length === 0) continue;
+    let tasks = '';
+    try {
+      tasks = await readFile(join(repoRoot, ...path.split('/'), 'tasks.md'), 'utf8');
+    } catch (error) {
+      if (!isNotFound(error)) throw error;
+    }
+    const boxes = [...tasks.matchAll(/^\s*(?:[-*+]|\d+\.)\s+\[([ xX])\]/gm)];
+    units.push({
+      framework: 'speckit',
+      name: path.startsWith('specs/') ? path.slice('specs/'.length) : path,
+      path,
+      documents: files.sort(compareCodePoints),
+      state: boxes.length > 0 && boxes.every((box) => box[1] !== ' ') ? 'finished' : 'unfinished',
+    });
+  }
+  return units;
+}
+
+/**
+ * How Spec Kit marks a spec: a heading for each user story with numbered acceptance scenarios, a
+ * list of edge cases, and one bullet for each functional requirement or success criterion.
+ */
+export const readSpecKitLine: SpecLineReader = (line, section) => {
+  const heading = /^(#{1,3})\s+(.+?)\s*$/.exec(line);
+  if (heading) {
+    const title = heading[2]!;
+    if (heading[1] === '###' && /^(?:User Story\b|Edge Cases\b)/i.test(title)) {
+      return { kind: 'requirement', title };
+    }
+    return { kind: 'text' };
+  }
+  const coded = /^[-*]\s+\*\*((?:FR|SC|NFR)-\d+)\*\*:?\s*(.*)$/.exec(line);
+  if (coded) return { kind: 'requirement', title: `${coded[1]} ${coded[2]}`.trim().slice(0, 120) };
+  if (/^User Story\b/i.test(section)) {
+    const scenario = /^\d+\.\s+(.+)$/.exec(line);
+    if (scenario) return { kind: 'scenario', title: scenario[1]!.slice(0, 120) };
+  }
+  if (/^Edge Cases\b/i.test(section)) {
+    const edge = /^[-*]\s+(.+)$/.exec(line);
+    if (edge) return { kind: 'scenario', title: edge[1]!.slice(0, 120) };
+  }
+  return undefined;
+};
+
+/**
  * The Spec Kit implementation of the SDD integration-provider contract.
  * `prodshape citations verify --provider speckit` verifies the population this enumerates.
  */
@@ -187,4 +259,6 @@ export const specKitProvider: SddIntegrationProvider = {
   version: integrationVersion,
   detectWorkspace: isSpecKitWorkspace,
   enumerateDocuments: enumerateSpecKitDocuments,
+  enumerateSpecs: enumerateSpecKitSpecs,
+  readSpecLine: readSpecKitLine,
 };

@@ -133,3 +133,7 @@ By default `stale` reports without blocking. To make it block the merge, set `wa
 - **Consumers never write to the model.** An OpenSpec change that discovers a business rule is wrong reports it; it does not edit `docs/product/model`. The correction flows through a Product Change like any other evolution.
 - **Archiving never accepts anything.** Completing and archiving the OpenSpec change is OpenSpec's decision and only OpenSpec's. It cannot approve or apply a Product Change, accept a Product Definition or attest delivery.
 - **Applying is not accepting.** `prodshape change apply` materializes a change into the working tree and creates no commit. A pull-request merge accepts the resulting baseline.
+
+## If you do not want to keep two descriptions
+
+Specs that stay in the repository describe the same behaviour as the product model, and with time they disagree. You can keep the model as the only permanent description and use specs only as drafts of unfinished work. See [One source of truth](single-source.md).

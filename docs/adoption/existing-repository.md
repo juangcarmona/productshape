@@ -97,6 +97,8 @@ An invalid configuration (malformed YAML, a missing or unsupported `version`, an
 
 `extensions.prodshape.integrations.shorthand-commands` must be set in configuration rather than passed per command, because `integration update` re-renders from configuration; `init --shorthand` writes it for you. Turning it off removes the aliases the previous setting generated, provided they are unmodified — a hand-edited one is left in place and reported.
 
+`extensions.prodshape.specs.single-source` says whether the product model is the only permanent description of behaviour. Without it, `doctor` and `integration update` mention the permanent specs of the repository. `true` makes `prodshape specs check` refuse new ones, and `false` hides the notice. ProductShape before 0.32 rejects a configuration that contains it. See [One source of truth](single-source.md).
+
 ## Keep the installation lock healthy
 
 `.product/installation.lock.json` records the SHA-256 digest of every managed integration file that `init` or `integration add` generated, per provider:

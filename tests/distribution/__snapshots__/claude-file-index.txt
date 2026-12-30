@@ -6,6 +6,7 @@
 .claude/commands/product/impact.md
 .claude/commands/product/recover.md
 .claude/commands/product/refine.md
+.claude/commands/product/retire-spec.md
 .claude/hooks/product-definition.json
 .claude/skills/analyze-product-change/references/change-template-guide.md
 .claude/skills/analyze-product-change/references/operations-checklist.md
@@ -33,3 +34,6 @@
 .claude/skills/refine-product/references/host-adapter.md
 .claude/skills/refine-product/references/question-writing.md
 .claude/skills/refine-product/SKILL.md
+.claude/skills/retire-spec/references/frameworks.md
+.claude/skills/retire-spec/references/many-specs.md
+.claude/skills/retire-spec/SKILL.md

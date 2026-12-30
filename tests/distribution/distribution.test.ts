@@ -62,10 +62,10 @@ describe('bundled assets', () => {
     }
   });
 
-  it('loads seven skills, eight commands and eleven templates', async () => {
+  it('loads eight skills, nine commands and eleven templates', async () => {
     const assets = await loadBundledAssets();
-    expect(assets.skills).toHaveLength(7);
-    expect(assets.commands).toHaveLength(8);
+    expect(assets.skills).toHaveLength(8);
+    expect(assets.commands).toHaveLength(9);
     expect(assets.templates).toHaveLength(11);
     expect(assets.version).toMatch(packageVersionPattern);
   });
@@ -460,7 +460,7 @@ describe('shorthand command aliases', () => {
       const onPaths = (await listFilesRecursive(join(on, '.github', 'prompts'), '.md')).map((f) =>
         toPosix(f),
       );
-      expect(onPaths.filter((p) => p.includes('/ps-'))).toHaveLength(8);
+      expect(onPaths.filter((p) => p.includes('/ps-'))).toHaveLength(9);
       // Persisted, not just applied: `integration update` re-renders from configuration.
       expect(await readFile(join(on, '.product', 'config.yaml'), 'utf8')).toContain(
         'shorthand-commands: true',
@@ -471,7 +471,7 @@ describe('shorthand command aliases', () => {
         (await listFilesRecursive(join(on, '.github', 'prompts'), '.md')).filter((f) =>
           toPosix(f).includes('/ps-'),
         ),
-      ).toHaveLength(8);
+      ).toHaveLength(9);
     } finally {
       await rm(off, { recursive: true, force: true });
       await rm(on, { recursive: true, force: true });
@@ -487,7 +487,7 @@ describe('shorthand command aliases', () => {
       const prompts = join(scratch, '.github', 'prompts');
       expect(
         (await listFilesRecursive(prompts, '.md')).filter((f) => toPosix(f).includes('/ps-')),
-      ).toHaveLength(8);
+      ).toHaveLength(9);
 
       const config = join(scratch, '.product', 'config.yaml');
       const current = await readFile(config, 'utf8');
@@ -499,7 +499,7 @@ describe('shorthand command aliases', () => {
 
       const update = await run(['integration', 'update'], scratch);
       expect(update.code).toBe(0);
-      expect(update.out).toContain('Removed 8 managed file(s)');
+      expect(update.out).toContain('Removed 9 managed file(s)');
       expect(
         (await listFilesRecursive(prompts, '.md')).filter((f) => toPosix(f).includes('/ps-')),
       ).toEqual([]);
@@ -530,7 +530,7 @@ describe('shorthand command aliases', () => {
       expect(update.code).toBe(0);
       // Deletion is digest-guarded: we only remove what we can prove is ours and unmodified.
       expect(await readFile(edited, 'utf8')).toBe('my own version\n');
-      expect(update.out).toContain('Removed 7 managed file(s)');
+      expect(update.out).toContain('Removed 8 managed file(s)');
     } finally {
       await rm(scratch, { recursive: true, force: true });
     }

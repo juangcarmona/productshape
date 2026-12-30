@@ -6,6 +6,7 @@
 .opencode/commands/product-impact.md
 .opencode/commands/product-recover.md
 .opencode/commands/product-refine.md
+.opencode/commands/product-retire-spec.md
 .opencode/commands/ps-audit.md
 .opencode/commands/ps-bind.md
 .opencode/commands/ps-change.md
@@ -14,6 +15,7 @@
 .opencode/commands/ps-impact.md
 .opencode/commands/ps-recover.md
 .opencode/commands/ps-refine.md
+.opencode/commands/ps-retire-spec.md
 .opencode/skills/analyze-product-change/references/change-template-guide.md
 .opencode/skills/analyze-product-change/references/operations-checklist.md
 .opencode/skills/analyze-product-change/SKILL.md
@@ -40,3 +42,6 @@
 .opencode/skills/refine-product/references/host-adapter.md
 .opencode/skills/refine-product/references/question-writing.md
 .opencode/skills/refine-product/SKILL.md
+.opencode/skills/retire-spec/references/frameworks.md
+.opencode/skills/retire-spec/references/many-specs.md
+.opencode/skills/retire-spec/SKILL.md

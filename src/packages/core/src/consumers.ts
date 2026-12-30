@@ -24,6 +24,7 @@ import { readFile } from 'node:fs/promises';
 import { parseCitations } from './citations.js';
 import type { CitationRecord } from './citations.js';
 import type { Diagnostic } from './diagnostics.js';
+import type { SpecLineReader, SpecUnit } from './specs.js';
 import { codes } from './diagnostics.js';
 
 /** A consumer document enumerated by an SDD integration provider. */
@@ -82,6 +83,13 @@ export interface SddIntegrationProvider {
     repoRoot: string,
     options?: EnumerateConsumerDocumentsOptions,
   ): Promise<ConsumerDocumentEnumeration>;
+  /**
+   * Enumerate the specs of the workspace, from its files alone, and say whether each one is
+   * permanent, finished or unfinished. Hosted Product Changes and archived work are not specs.
+   */
+  enumerateSpecs(repoRoot: string): Promise<SpecUnit[]>;
+  /** How this framework marks requirements and scenarios in a document. */
+  readonly readSpecLine: SpecLineReader;
 }
 
 /** The three effective scope states of an enumerated consumer document. */

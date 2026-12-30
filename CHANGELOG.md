@@ -8,6 +8,16 @@ The supported published CLI baseline is `@prodshape/cli@0.31.0`. Every stable pu
 
 ## [Unreleased]
 
+### Added
+
+- A repository can keep the product model as its **only permanent description of behaviour**. `prodshape specs enable` turns the mode on and records the specs that exist. `prodshape specs check` then fails on a new permanent spec, on changed text in an old one, and on finished work that still has its spec. It works with OpenSpec and Spec Kit, and it is off until you turn it on. See [One source of truth](docs/adoption/single-source.md).
+- The `retire-spec` skill (`/product:retire-spec <name>`) retires one spec at a time. It records where each part went, and the CLI refuses to delete a spec while a part has no place. `specs status`, `specs next`, `specs show` and `specs sort` help with a repository that has hundreds.
+- `doctor` and `integration update` say how many permanent specs a repository keeps, until it sets `extensions.prodshape.specs.single-source`. The outcome of both commands does not change.
+
+### Upgrade notes
+
+- ProductShape before 0.32 rejects a configuration with `extensions.prodshape.specs`. Update every developer and CI job before you turn the mode on.
+
 ## [0.31.0]
 
 ### Added
