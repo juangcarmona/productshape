@@ -15,5 +15,3 @@ specs:
     openspec/specs/product-exploration/spec.md: sha256:4fb75631419bf28c8db63a01835ad081e0728b7c78ac9946f2319e8fdf6553ec
   openspec:release-publishing:
     openspec/specs/release-publishing/spec.md: sha256:11c01ffd1b95e4f946e68551d19c4ca615ca6dcd5cda5e226f5005b629d82854
-  openspec:structural-validation:
-    openspec/specs/structural-validation/spec.md: sha256:e8e16f1fa614b0155c25285d70f870d8294ed224124454b4288504f8529911f5
