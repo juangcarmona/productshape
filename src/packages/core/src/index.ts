@@ -104,7 +104,52 @@ export {
   renderKindText,
 } from './frontmatter-reference.js';
 export type { FieldDescriptor, FieldKind, KindDescriptor } from './frontmatter-reference.js';
-export { gitHead, gitRevisionExists, gitShow, gitShowBytes } from './git.js';
+export {
+  gitHead,
+  gitHolds,
+  gitMergeBase,
+  gitRevisionExists,
+  gitShow,
+  gitShowBytes,
+} from './git.js';
+export {
+  checkSpecs,
+  currentRecord,
+  divideSpecDocument,
+  listSpecs,
+  parseSpecKinds,
+  parseSpecList,
+  parseSpecProgress,
+  progressPath,
+  relatedSpecs,
+  renderSpecKinds,
+  renderSpecList,
+  renderSpecProgress,
+  SPEC_KINDS_PATH,
+  SPEC_LIST_PATH,
+  specAreas,
+  specDigest,
+  specKey,
+  specKinds,
+  specOutcomes,
+  specText,
+} from './specs.js';
+export type {
+  LoadedSpec,
+  PartRecord,
+  SpecKind,
+  SpecKinds,
+  SpecLineKind,
+  SpecLineReader,
+  SpecList,
+  SpecOutcome,
+  SpecPart,
+  SpecProblem,
+  SpecProblemKind,
+  SpecProgress,
+  SpecState,
+  SpecUnit,
+} from './specs.js';
 export { compileGraph, ownedTerms } from './graph.js';
 export type { GraphNode, ProductGraph } from './graph.js';
 export { analyzeImpact } from './impact.js';
@@ -240,6 +285,7 @@ export type {
   RecoveryIssue,
   StartRecoveryOptions,
 } from './recovery-session.js';
+export { mapInOrder } from './map-in-order.js';
 export { escapeHtml, renderMarkdown } from './markdown.js';
 export { buildExplorerHtml } from './explorer.js';
 export {

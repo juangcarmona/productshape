@@ -334,6 +334,7 @@ async function executeSddChoice(
       const result = await addSpecKitIntegration(io.cwd, {
         ...(options.force !== undefined ? { force: options.force } : {}),
         warningsAsErrors: config.config.validation['warnings-as-errors'],
+        singleSource: config.config.prodshape.specs['single-source'],
       });
       if (result.written.length === 0) {
         io.out('Spec Kit integration is already up to date.');
@@ -375,6 +376,7 @@ async function executeSddChoice(
       ...(options.force !== undefined ? { force: options.force } : {}),
       ...(cliVersion ? { cliVersion } : {}),
       warningsAsErrors: config.config.validation['warnings-as-errors'],
+      singleSource: config.config.prodshape.specs['single-source'],
     });
     if (result.written.length === 0) {
       io.out('OpenSpec integration is already up to date.');

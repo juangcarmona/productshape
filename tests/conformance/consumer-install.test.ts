@@ -139,6 +139,7 @@ describe('Claude-only installation', () => {
         'explore-product',
         'recover-product',
         'refine-product',
+        'retire-spec',
       ].sort(),
     );
     for (const name of entries) {
@@ -175,7 +176,17 @@ describe('Claude-only installation', () => {
     const commandsDir = join(claudeDir, '.claude', 'commands', 'product');
     const entries = await readdir(commandsDir);
     expect(entries.map((e) => e.replace('.md', '')).sort()).toEqual(
-      ['audit', 'bind', 'change', 'define', 'explore', 'impact', 'recover', 'refine'].sort(),
+      [
+        'audit',
+        'bind',
+        'change',
+        'define',
+        'explore',
+        'impact',
+        'recover',
+        'refine',
+        'retire-spec',
+      ].sort(),
     );
   });
 
@@ -249,6 +260,7 @@ describe('Copilot-only installation', () => {
         'explore-product',
         'recover-product',
         'refine-product',
+        'retire-spec',
       ].sort(),
     );
     for (const name of entries) {
@@ -296,6 +308,7 @@ describe('Codex-compatible installation', () => {
         'explore-product',
         'recover-product',
         'refine-product',
+        'retire-spec',
       ].sort(),
     );
     for (const name of entries) {
@@ -338,6 +351,7 @@ describe('OpenCode installation', () => {
         'explore-product',
         'recover-product',
         'refine-product',
+        'retire-spec',
       ].sort(),
     );
     for (const name of entries) {
@@ -367,6 +381,7 @@ describe('OpenCode installation', () => {
         'product-impact.md',
         'product-recover.md',
         'product-refine.md',
+        'product-retire-spec.md',
       ].sort(),
     );
   });

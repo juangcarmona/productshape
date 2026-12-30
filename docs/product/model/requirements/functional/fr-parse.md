@@ -14,7 +14,7 @@ verification:
 
 ## Requirement
 
-The product MUST parse every product artifact file into its structured frontmatter metadata and its Markdown body. Parsing MUST be deterministic: the same file content yields the same parsed result on every run and on every supported platform. When a file is malformed — invalid frontmatter, an unparseable document, an unknown artifact type — the product MUST emit a diagnostic that identifies the offending file and MUST continue processing the remaining files; a single malformed artifact MUST NOT abort the whole run.
+The product MUST parse every product artifact file into its structured frontmatter metadata and its Markdown body. Parsing MUST be deterministic: the same file content yields the same parsed result on every run and on every supported platform. When a file is malformed — invalid frontmatter, an unparseable document, an unknown artifact type — the product MUST emit a diagnostic that identifies the offending file, MUST name the type when it is unknown, and MUST continue processing the remaining files; a single malformed artifact MUST NOT abort the whole run. An artifact whose ID does not begin with the prefix its type requires MUST be reported as a diagnostic that names the required prefix.
 
 ## Rationale
 

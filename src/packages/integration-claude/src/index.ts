@@ -107,6 +107,6 @@ export const claudeRenderer = {
       )}\n`,
     });
 
-    return files.sort((a, b) => a.path.localeCompare(b.path));
+    return files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   },
 };

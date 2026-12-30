@@ -1,3 +1,4 @@
+import { compareCodePoints } from './diagnostics.js';
 import type { ProductGraph } from './graph.js';
 import { polarityOf, type Edge, type RelationshipPolarity } from './relationships.js';
 
@@ -99,7 +100,9 @@ export function analyzeImpact(
 
   entries.sort(
     (a, b) =>
-      a.distance - b.distance || a.direction.localeCompare(b.direction) || a.id.localeCompare(b.id),
+      a.distance - b.distance ||
+      compareCodePoints(a.direction, b.direction) ||
+      compareCodePoints(a.id, b.id),
   );
 
   return {
@@ -153,6 +156,8 @@ export function putInQuestionBy(graph: ProductGraph, changedId: string): Questio
     if (polarity === 'governance') consider(edge.to, edge, polarity);
   }
 
-  entries.sort((a, b) => a.id.localeCompare(b.id) || a.via.kind.localeCompare(b.via.kind));
+  entries.sort(
+    (a, b) => compareCodePoints(a.id, b.id) || compareCodePoints(a.via.kind, b.via.kind),
+  );
   return entries;
 }

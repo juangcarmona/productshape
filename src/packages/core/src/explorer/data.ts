@@ -1,3 +1,4 @@
+import { compareCodePoints } from '../diagnostics.js';
 import type { ProductGraph } from '../graph.js';
 import { putInQuestionBy } from '../impact.js';
 import { renderMarkdown } from '../markdown.js';
@@ -34,7 +35,7 @@ export function sortedByKind(artifacts: LoadedArtifact[]): Map<string, LoadedArt
   for (const kind of [...kindOrder, ...extraKinds]) {
     const members = known
       .filter((a) => a.type === kind)
-      .sort((a, b) => (a.id as string).localeCompare(b.id as string));
+      .sort((a, b) => compareCodePoints(a.id as string, b.id as string));
     if (members.length > 0) groups.set(kind, members);
   }
   return groups;

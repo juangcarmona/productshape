@@ -28,11 +28,13 @@ rules:
     - 'Every document of this change must end up bound or exempt, each with an explicit declaration: declare `pdac-scope: cited` on a line of its own and cite the canonical text the document depends on, or declare `pdac-scope: none` with a non-empty reason (`pdac-scope-reason: <why>` in frontmatter, or `<!-- pdac-scope: none reason="<why>" -->`) when a human judges the document has no product-semantic dependency. Citations alone never bind, and never declare an exemption just because citations are missing.'
     - If the change implements altered product behaviour, name the Product Change (CHG id) whose applied or accepted artifacts it implements. If no overlay-validated, apply-authorised Product Change exists yet, stop and ask for one instead of proceeding. A spec-driven OpenSpec change is not the Product Change; product intent travels through a Product Change, under docs/product/changes or hosted by a product-change OpenSpec change.
     - "Run `npx prodshape impact <ID> --consumers` on each artifact whose meaning changes, and use the code and tests it lists as the starting set to review. Read each one and say in the proposal whether it needs a change. Treat the list as leads, not as the full extent: search for uncited code too."
+    - "This repository keeps no permanent specs: the product model is the only lasting description of behaviour. New or changed behaviour enters the model first, through a Product Change. The documents of this change are drafts, and they are deleted when its work ends."
   specs:
     - Cite a specific verification scenario with an anchor when the requirement maps to one (anchor="<scenario id>").
     - Never paraphrase canonical text as if it were new; either cite it inline or embed it in a marker-block citation (<!-- pdac:cite ... --> canonical text <!-- /pdac:cite -->).
     - Never invent artifact ids or digests. Read them with `npx prodshape inspect <ID>`.
     - Every requirement derived from canonical product text MUST carry a citation to every PDaC artifact it derives from — not only the closest one — one citation per line, placed after the requirement text and before the first scenario. Never place citations between the requirement heading and the requirement text; OpenSpec reads the first paragraph as the requirement.
+    - Do not add or edit anything under openspec/specs/. `npx prodshape specs check` refuses it. If a spec there disagrees with the product model, the model wins.
   design:
     - When a design decision depends on canonical product text, cite the artifact it depends on.
   tasks:
@@ -40,6 +42,7 @@ rules:
     - Never infer implementation, verification, release or deployment from Product Change status; record that evidence in the delivery workflow.
     - "A task that depends on a business rule's parameter cites the rule itself, not only the requirement derived from it: staleness follows the cited artifact's own digest, never its relationships."
     - "A task that adds or changes a test of product behaviour, end-to-end tests included, also records what the test checks in its sidecar: `npx prodshape cite --id <ID> --to <test file>`, with `--anchor <scenario id>` when it checks one scenario. Do the same for a source file where a business rule or requirement is decided. Do not cite from plumbing, and do not add code comments for this."
+    - "The last task ends this change. Move each decision made on the way to its permanent place: product behaviour to the model through a Product Change, technical decisions to the architecture, work not done to an issue. Then delete the directory of the change, and list in the pull request what went where."
 operations:
   apply:
     guidance:
@@ -47,4 +50,4 @@ operations:
       - For every test of product behaviour you wrote or changed, and every source file where a business rule or requirement is decided, record the artifact in its sidecar with `npx prodshape cite --id <ID> --to <file>`. Cite only what the file really checks or decides. Then run `npx prodshape citations verify .`, which also covers the sidecars; `--provider openspec` covers only the OpenSpec documents. For a stale sidecar, read the file against the changed artifact first, and run the cite command again only when they agree.
   archive:
     guidance:
-      - Run `npx prodshape citations verify --provider openspec` one final time. Archive only when every document is bound or exempt and every citation is current.
+      - "Do not archive this change: archiving copies its specs into openspec/specs/, and this repository keeps no permanent specs. Check that each decision reached its permanent place, delete the directory of the change, and run `npx prodshape specs check`. Changes that host a Product Change are archived as usual."

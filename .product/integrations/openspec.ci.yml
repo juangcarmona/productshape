@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # specs check compares with the target branch
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -32,3 +34,5 @@ jobs:
       # `openspec list`, so the gate needs it installed.
       - run: npm install -g @fission-ai/openspec@1
       - run: npx prodshape citations verify --provider openspec
+      # The product model is the only permanent description of behaviour.
+      - run: npx prodshape specs check --base origin/${{ github.base_ref }}

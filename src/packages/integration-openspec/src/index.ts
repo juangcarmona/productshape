@@ -54,6 +54,7 @@ import { envWithLocalBin, isOpenSpecWorkspace, pathExists } from './workspace.js
 export { isOpenSpecWorkspace } from './workspace.js';
 export {
   enumerateOpenSpecDocuments,
+  enumerateOpenSpecSpecs,
   isOpenSpecCliAvailable,
   openSpecProvider,
 } from './population.js';
@@ -160,6 +161,45 @@ export const PDAC_OPERATIONS: {
 };
 
 /**
+ * What changes when the product model is the only permanent description of behaviour
+ * (`extensions.prodshape.specs.single-source`). OpenSpec's archive step merges the specs of a
+ * change into `openspec/specs/`, which is the second description this mode ends.
+ */
+const SINGLE_SOURCE_RULES: Record<string, string[]> = {
+  proposal: [
+    'This repository keeps no permanent specs: the product model is the only lasting description of behaviour. New or changed behaviour enters the model first, through a Product Change. The documents of this change are drafts, and they are deleted when its work ends.',
+  ],
+  specs: [
+    'Do not add or edit anything under openspec/specs/. `npx prodshape specs check` refuses it. If a spec there disagrees with the product model, the model wins.',
+  ],
+  tasks: [
+    'The last task ends this change. Move each decision made on the way to its permanent place: product behaviour to the model through a Product Change, technical decisions to the architecture, work not done to an issue. Then delete the directory of the change, and list in the pull request what went where.',
+  ],
+};
+
+const SINGLE_SOURCE_ARCHIVE = [
+  'Do not archive this change: archiving copies its specs into openspec/specs/, and this repository keeps no permanent specs. Check that each decision reached its permanent place, delete the directory of the change, and run `npx prodshape specs check`. Changes that host a Product Change are archived as usual.',
+];
+
+/** The PDaC rules for this repository's decision about permanent specs. */
+export function pdacRules(singleSource = false): Record<string, string[]> {
+  if (!singleSource) return PDAC_RULES;
+  return Object.fromEntries(
+    Object.entries(PDAC_RULES).map(([key, list]) => [
+      key,
+      [...list, ...(SINGLE_SOURCE_RULES[key] ?? [])],
+    ]),
+  );
+}
+
+/** The PDaC operation guidance for this repository's decision about permanent specs. */
+export function pdacOperations(singleSource = false): typeof PDAC_OPERATIONS {
+  return singleSource
+    ? { apply: PDAC_OPERATIONS.apply, archive: { guidance: SINGLE_SOURCE_ARCHIVE } }
+    : PDAC_OPERATIONS;
+}
+
+/**
  * The exact strings PDaC injected into openspec/config.yaml, recorded so a later update can
  * remove entries whose wording has since changed instead of appending duplicates alongside them.
  * The context block needs no record: its sentinels already identify it in place.
@@ -170,11 +210,13 @@ export interface ManagedStrings {
 }
 
 /** The managed strings the current PDaC guidance injects. */
-export function currentManagedStrings(): ManagedStrings {
+export function currentManagedStrings(singleSource = false): ManagedStrings {
   return {
-    rules: Object.fromEntries(Object.entries(PDAC_RULES).map(([key, list]) => [key, [...list]])),
+    rules: Object.fromEntries(
+      Object.entries(pdacRules(singleSource)).map(([key, list]) => [key, [...list]]),
+    ),
     operations: Object.fromEntries(
-      Object.entries(PDAC_OPERATIONS).map(([key, op]) => [key, [...op.guidance]]),
+      Object.entries(pdacOperations(singleSource)).map(([key, op]) => [key, [...op.guidance]]),
     ),
   };
 }
@@ -316,7 +358,10 @@ export const OPENSPEC_VERIFY_COMMAND = 'npx prodshape citations verify --provide
  * the repository's current choice means and how to escalate it, so the blocking behaviour is a
  * deliberate decision rather than a silent default.
  */
-export function renderCiExample(options: { warningsAsErrors: boolean }): string {
+export function renderCiExample(options: {
+  warningsAsErrors: boolean;
+  singleSource?: boolean;
+}): string {
   const stalePolicy = options.warningsAsErrors
     ? [
         '# - stale citations BLOCK this gate: .product/config.yaml sets',
@@ -354,6 +399,9 @@ export function renderCiExample(options: { warningsAsErrors: boolean }): string 
     '    runs-on: ubuntu-latest',
     '    steps:',
     '      - uses: actions/checkout@v4',
+    ...(options.singleSource
+      ? ['        with:', '          fetch-depth: 0 # specs check compares with the target branch']
+      : []),
     '      - uses: actions/setup-node@v4',
     '        with:',
     "          node-version: '22'",
@@ -361,6 +409,12 @@ export function renderCiExample(options: { warningsAsErrors: boolean }): string 
     '      # `openspec list`, so the gate needs it installed.',
     `      - run: npm install -g ${OPENSPEC_NPX_SPEC}`,
     `      - run: ${OPENSPEC_VERIFY_COMMAND}`,
+    ...(options.singleSource
+      ? [
+          '      # The product model is the only permanent description of behaviour.',
+          '      - run: npx prodshape specs check --base origin/${{ github.base_ref }}',
+        ]
+      : []),
     '',
   ].join('\n');
 }
@@ -527,12 +581,16 @@ function extractPdacContext(context: string | undefined): string | null {
 export function mergeConfig(
   existing: Record<string, unknown> | null,
   previouslyManaged?: ManagedStrings,
+  singleSource = false,
 ): {
   config: Record<string, unknown>;
   changes: string[];
 } {
   const config: Record<string, unknown> = { ...(existing ?? {}) };
   const changes: string[] = [];
+
+  const currentRules = pdacRules(singleSource);
+  const currentOperations = pdacOperations(singleSource);
 
   // Strings PDaC injected in the past but no longer injects verbatim: remove before appending.
   const staleManaged = (recorded: string[] | undefined, current: string[]): string[] =>
@@ -570,12 +628,12 @@ export function mergeConfig(
   let rulesChanged = false;
   let staleRulesRemoved = false;
   const ruleArtifacts = new Set([
-    ...Object.keys(PDAC_RULES),
+    ...Object.keys(currentRules),
     ...Object.keys(previouslyManaged?.rules ?? {}),
   ]);
   for (const artifact of ruleArtifacts) {
-    const pdacRules = PDAC_RULES[artifact] ?? [];
-    const stale = staleManaged(previouslyManaged?.rules[artifact], pdacRules);
+    const artifactRules = currentRules[artifact] ?? [];
+    const stale = staleManaged(previouslyManaged?.rules[artifact], artifactRules);
     const existingList = Array.isArray(existingRules[artifact])
       ? [...(existingRules[artifact] as string[])]
       : [];
@@ -584,7 +642,7 @@ export function mergeConfig(
       staleRulesRemoved = true;
       rulesChanged = true;
     }
-    for (const rule of pdacRules) {
+    for (const rule of artifactRules) {
       if (!merged.includes(rule)) {
         merged.push(rule);
         rulesChanged = true;
@@ -619,7 +677,7 @@ export function mergeConfig(
   let opsChanged = false;
   let staleOpsRemoved = false;
   for (const opKey of ['apply', 'archive'] as const) {
-    const pdacGuidance = PDAC_OPERATIONS[opKey].guidance;
+    const pdacGuidance = currentOperations[opKey].guidance;
     const stale = staleManaged(previouslyManaged?.operations[opKey], pdacGuidance);
     const existingOp =
       existingOperations[opKey] &&
@@ -796,13 +854,15 @@ export async function addOpenSpecIntegration(
      * the installed CI example so its blocking behaviour is stated, never silently changed.
      */
     warningsAsErrors?: boolean;
+    /** The product model is the only permanent description of behaviour. */
+    singleSource?: boolean;
   } = {},
 ): Promise<{ written: string[]; changes: string[]; meta: OpenSpecIntegrationMeta }> {
   // `force` is accepted for signature compatibility with the other integrations and deliberately
   // ignored: every managed surface here is compared by content, so there is nothing a forced run
   // could regenerate that a normal one does not. It used to mean "rewrite even when identical",
   // which is exactly the byte-churn this integration must not produce.
-  const { dryRun = false, warningsAsErrors = false } = options;
+  const { dryRun = false, warningsAsErrors = false, singleSource = false } = options;
 
   let openspecVersion = options.cliVersion;
   if (!openspecVersion) {
@@ -825,9 +885,13 @@ export async function addOpenSpecIntegration(
   const existing = await readOpenSpecConfig(root);
   const previousMeta = await readMeta(root);
 
-  const { config, changes: configChanges } = mergeConfig(existing, previousMeta?.managed);
+  const { config, changes: configChanges } = mergeConfig(
+    existing,
+    previousMeta?.managed,
+    singleSource,
+  );
 
-  const ciDesired = renderCiExample({ warningsAsErrors });
+  const ciDesired = renderCiExample({ warningsAsErrors, singleSource });
   const ciAbsolute = ciExamplePath(root);
   const ciExisting = (await pathExists(ciAbsolute)) ? await readFile(ciAbsolute, 'utf8') : null;
   const ciChanged = ciExisting !== ciDesired;
@@ -996,7 +1060,7 @@ export async function addOpenSpecIntegration(
     installedAt: previousMeta?.installedAt ?? now,
     configPath: CONFIG_RELATIVE,
     ciExamplePath: CI_EXAMPLE_RELATIVE,
-    managed: currentManagedStrings(),
+    managed: currentManagedStrings(singleSource),
     productSchema: {
       name: OPENSPEC_PRODUCT_CHANGE_SCHEMA_NAME,
       requiresOpenspec: PRODUCT_CHANGE_SCHEMA_MIN_OPENSPEC,
@@ -1137,7 +1201,12 @@ async function readMeta(root: string): Promise<OpenSpecIntegrationMeta | null> {
  */
 export async function updateOpenSpecIntegration(
   root: string,
-  options: { force?: boolean; dryRun?: boolean; warningsAsErrors?: boolean } = {},
+  options: {
+    force?: boolean;
+    dryRun?: boolean;
+    warningsAsErrors?: boolean;
+    singleSource?: boolean;
+  } = {},
 ): Promise<{ written: string[]; changes: string[] }> {
   // An existing metadata record is the compatibility verdict established during installation.
   // Managed file reconciliation must remain usable in release jobs and repositories that no
@@ -1147,6 +1216,7 @@ export async function updateOpenSpecIntegration(
     force: true,
     dryRun: options.dryRun,
     warningsAsErrors: options.warningsAsErrors,
+    singleSource: options.singleSource,
     ...(previousMeta?.openspecVersion ? { cliVersion: previousMeta.openspecVersion } : {}),
   });
   return { written: result.written, changes: result.changes };
@@ -1162,7 +1232,10 @@ export async function updateOpenSpecIntegration(
  *   availability reported per capability: an OpenSpec CLI below the product floor leaves the
  *   citation lane usable and states the product workflow UNAVAILABLE instead of failing it.
  */
-export async function checkOpenSpecIntegration(root: string): Promise<{
+export async function checkOpenSpecIntegration(
+  root: string,
+  options: { singleSource?: boolean } = {},
+): Promise<{
   ok: boolean;
   checks: { name: string; ok: boolean; detail: string }[];
 }> {
@@ -1263,9 +1336,9 @@ export async function checkOpenSpecIntegration(root: string): Promise<{
         ? (config['rules'] as Record<string, unknown>)
         : {};
     const missingRules: string[] = [];
-    for (const [artifact, pdacRules] of Object.entries(PDAC_RULES)) {
+    for (const [artifact, artifactRules] of Object.entries(pdacRules(options.singleSource))) {
       const list = Array.isArray(rules[artifact]) ? (rules[artifact] as string[]) : [];
-      for (const rule of pdacRules) {
+      for (const rule of artifactRules) {
         if (!list.includes(rule)) missingRules.push(artifact);
       }
     }

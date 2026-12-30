@@ -1,3 +1,4 @@
+import { compareCodePoints } from './diagnostics.js';
 import { access, mkdir, readFile, rename, rm, rmdir, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { modelSubdirByType } from './artifact.js';
@@ -79,7 +80,7 @@ function computeDiff(
 ): ProductDiff {
   const diff: ProductDiff = { added: [], modified: [], removed: [] };
 
-  for (const [to, { id, digest }] of [...writes].sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [to, { id, digest }] of [...writes].sort((a, b) => compareCodePoints(a[0], b[0]))) {
     const existing = baselineById.get(id);
     if (!existing) {
       diff.added.push({ id, file: to, kind: 'added', digest });
@@ -195,7 +196,7 @@ export async function planApply(options: PlanApplyOptions): Promise<ApplyPlan> {
   // Plan: writes for additions and modifications.
   const writes = new Map<string, { id: string; digest: string }>();
   for (const artifact of [...change.proposed].sort((a, b) =>
-    (a.id ?? '').localeCompare(b.id ?? ''),
+    compareCodePoints(a.id ?? '', b.id ?? ''),
   )) {
     if (!artifact.id || !artifact.type) continue;
     const subdir = modelSubdirByType[artifact.type];

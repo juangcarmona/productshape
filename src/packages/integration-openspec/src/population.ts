@@ -12,14 +12,21 @@ import { readFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import fg from 'fast-glob';
-import { codes } from '@prodshape/core';
+import { codes, compareCodePoints, isNotFound } from '@prodshape/core';
+import { parse } from 'yaml';
 import type {
   ConsumerDocument,
   ConsumerDocumentEnumeration,
   Diagnostic,
   EnumerateConsumerDocumentsOptions,
   SddIntegrationProvider,
+  SpecLineReader,
+  SpecUnit,
 } from '@prodshape/core';
+import {
+  OPENSPEC_PRODUCT_CHANGE_SCHEMA_NAME,
+  OPENSPEC_PRODUCT_RECOVERY_SCHEMA_NAME,
+} from './product-change-schema.js';
 import { runCommand } from './process.js';
 import { envWithLocalBin, isOpenSpecWorkspace, pathExists } from './workspace.js';
 
@@ -265,6 +272,105 @@ export async function enumerateOpenSpecDocuments(
   };
 }
 
+/** The schema a change is pinned to, or undefined when its metadata does not say. */
+async function changeSchema(changeDir: string): Promise<string | undefined> {
+  try {
+    const data = parse(await readFile(join(changeDir, '.openspec.yaml'), 'utf8')) as unknown;
+    return (data as { schema?: string } | null)?.schema;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Whether a task list has tasks and none is open. */
+async function allTasksDone(tasksFile: string): Promise<boolean> {
+  let content: string;
+  try {
+    content = await readFile(tasksFile, 'utf8');
+  } catch (error) {
+    if (isNotFound(error)) return false;
+    throw error;
+  }
+  const boxes = [...content.matchAll(/^\s*(?:[-*+]|\d+\.)\s+\[([ xX])\]/gm)];
+  return boxes.length > 0 && boxes.every((box) => box[1] !== ' ');
+}
+
+/**
+ * The specs of an OpenSpec workspace, read from its files alone so the check needs no OpenSpec
+ * CLI. Every Markdown document under `openspec/specs/` belongs to a permanent spec, whatever its
+ * file name: a guardrail that only looked for `spec.md` would miss a spec under another name. A
+ * delivery change is a spec too, named `changes/<name>`. Changes that host a Product Change or a
+ * recovery, and archived changes, are not.
+ */
+export async function enumerateOpenSpecSpecs(repoRoot: string): Promise<SpecUnit[]> {
+  const relativePath = (path: string): string => relative(repoRoot, path).split(sep).join('/');
+  const units: SpecUnit[] = [];
+
+  const byName = new Map<string, SpecUnit>();
+  for (const file of await discoverMarkdownFiles(join(repoRoot, 'openspec', 'specs'))) {
+    const path = relativePath(file);
+    const inSpecs = path.slice('openspec/specs/'.length);
+    const slash = inSpecs.lastIndexOf('/');
+    // A document directly under specs/ is a spec of its own, named after the file.
+    const name = slash === -1 ? inSpecs.replace(/\.md$/, '') : inSpecs.slice(0, slash);
+    const unitPath = slash === -1 ? path : `openspec/specs/${name}`;
+    const key = slash === -1 ? path : name;
+    const unit = byName.get(key) ?? {
+      framework: 'openspec',
+      name: slash === -1 ? `${name}.md` : name,
+      path: unitPath,
+      documents: [],
+      state: 'permanent' as const,
+    };
+    unit.documents.push(path);
+    byName.set(key, unit);
+  }
+  units.push(...byName.values());
+
+  const changesDir = join(repoRoot, 'openspec', 'changes');
+  const entries = await readdir(changesDir, { withFileTypes: true }).catch((error: unknown) => {
+    if (isNotFound(error)) return [];
+    throw error;
+  });
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name === 'archive') continue;
+    const dir = join(changesDir, entry.name);
+    const schema = await changeSchema(dir);
+    if (
+      schema === OPENSPEC_PRODUCT_CHANGE_SCHEMA_NAME ||
+      schema === OPENSPEC_PRODUCT_RECOVERY_SCHEMA_NAME
+    ) {
+      continue;
+    }
+    const documents = (await discoverMarkdownFiles(dir)).map(relativePath);
+    if (documents.length === 0) continue;
+    units.push({
+      framework: 'openspec',
+      name: `changes/${entry.name}`,
+      path: `openspec/changes/${entry.name}`,
+      documents,
+      state: (await allTasksDone(join(dir, 'tasks.md'))) ? 'finished' : 'unfinished',
+    });
+  }
+  return units.sort((a, b) => compareCodePoints(a.name, b.name));
+}
+
+/** `### Requirement:` and `#### Scenario:`; any other heading of that level leaves both. */
+export const readOpenSpecLine: SpecLineReader = (line) => {
+  const heading = /^(#{1,4})\s+(.+?)\s*$/.exec(line);
+  if (!heading) return undefined;
+  const title = heading[2]!;
+  const requirement = /^Requirement:\s*(.*)$/i.exec(title);
+  if (heading[1] === '###' && requirement) {
+    return { kind: 'requirement', title: requirement[1]! };
+  }
+  const scenario = /^Scenario:\s*(.*)$/i.exec(title);
+  if (heading[1] === '####') {
+    return scenario ? { kind: 'scenario', title: scenario[1]! } : undefined;
+  }
+  return { kind: 'text' };
+};
+
 /** The integration version, read once from this package's own manifest. */
 const integrationVersion = (
   JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
@@ -281,4 +387,6 @@ export const openSpecProvider: SddIntegrationProvider = {
   version: integrationVersion,
   detectWorkspace: isOpenSpecWorkspace,
   enumerateDocuments: enumerateOpenSpecDocuments,
+  enumerateSpecs: enumerateOpenSpecSpecs,
+  readSpecLine: readOpenSpecLine,
 };

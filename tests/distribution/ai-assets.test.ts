@@ -12,6 +12,7 @@ const skillNames = [
   'audit-product-model',
   'bind-consumers',
   'refine-product',
+  'retire-spec',
 ];
 
 const mandatorySections = [
@@ -37,6 +38,7 @@ const commandNames = [
   'audit',
   'bind',
   'refine',
+  'retire-spec',
 ];
 const hookNames: string[] = [];
 

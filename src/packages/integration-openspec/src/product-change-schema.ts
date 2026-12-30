@@ -9,6 +9,7 @@
  * The assets are data. Loading them performs no repository writes; installation, verification and
  * removal live in `index.ts` beside the rest of the managed-surface lifecycle.
  */
+import { compareCodePoints } from '@prodshape/core';
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -48,7 +49,7 @@ function assetsDir(): string {
 async function collectFiles(dir: string, prefix: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
   const files: string[] = [];
-  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const entry of entries.sort((a, b) => compareCodePoints(a.name, b.name))) {
     const relative = prefix === '' ? entry.name : `${prefix}/${entry.name}`;
     if (entry.isDirectory()) {
       files.push(...(await collectFiles(join(dir, entry.name), relative)));

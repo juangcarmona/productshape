@@ -4,9 +4,34 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The supported published CLI baseline is `@prodshape/cli@0.30.0`. Every stable public CLI release from `0.1.0` through that baseline is recorded below; package-specific dependency changes remain in each package's changelog.
+The supported published CLI baseline is `@prodshape/cli@0.32.0`. Every stable public CLI release from `0.1.0` through that baseline is recorded below; package-specific dependency changes remain in each package's changelog.
 
 ## [Unreleased]
+
+## [0.32.0]
+
+### Added
+
+- A repository can keep the product model as its **only permanent description of behaviour**. `prodshape specs enable` turns the mode on and records the specs that exist. `prodshape specs check` then fails on a new permanent spec, on changed text in an old one, and on finished work that still has its spec. It works with OpenSpec and Spec Kit, and it is off until you turn it on. See [One source of truth](docs/adoption/single-source.md).
+- The `retire-spec` skill (`/product:retire-spec <name>`) retires one spec at a time. It records where each part went, and the CLI refuses to delete a spec while a part has no place. `specs status`, `specs next`, `specs show` and `specs sort` help with a repository that has hundreds.
+- `doctor` and `integration update` say how many permanent specs a repository keeps, until it sets `extensions.prodshape.specs.single-source`. The outcome of both commands does not change.
+
+### Changed
+
+- `doctor` fails when `integrations.ai` names an integration that is not installed. Before, it reported a healthy repository whose assistants had no commands or skills. Run the command it shows, or take the name out of the configuration.
+- The `explore-product` skill speaks in business language and ends every session with an offer to write a Product Change. The `analyze-product-change` skill recommends exploring first when a request is not clear.
+
+### Fixed
+
+- The order of the graph, impact and Product Explorer output no longer depends on the language of the machine. The order of some lists changes once, when you generate them again.
+- `fix --filenames` no longer completes interrupted renames while another file needs attention.
+- The frontmatter reference had 14 links to documents that moved to the PDaC specification.
+
+### Upgrade notes
+
+- ProductShape before 0.32 rejects a configuration with `extensions.prodshape.specs`. Update every developer and CI job before you turn the mode on.
+
+## [0.31.0]
 
 ### Added
 
@@ -513,7 +538,9 @@ Published as `@prodshape/cli` 0.2.0, `core` and `distribution` 0.3.0, `integrati
 - Promotion applies its plan in two phases (preflight, then execute with the change-directory move last), so a failed promotion no longer leaves a partially promoted baseline.
 - `validation.warnings-as-errors` is enforced uniformly across baseline validate, change validate, handoff generation, graph generation and promotion.
 
-[unreleased]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.30.0...HEAD
+[unreleased]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.32.0...HEAD
+[0.32.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.31.0...@prodshape/cli@0.32.0
+[0.31.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.30.0...@prodshape/cli@0.31.0
 [0.30.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.29.0...@prodshape/cli@0.30.0
 [0.29.0]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.28.1...@prodshape/cli@0.29.0
 [0.28.1]: https://github.com/juangcarmona/productshape/compare/@prodshape/cli@0.28.0...@prodshape/cli@0.28.1

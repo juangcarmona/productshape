@@ -11,7 +11,15 @@ ProductShape keeps maintained implementation and publication source beneath `src
 | `tests/` | Unit, integration, conformance, release and publication checks | Maintained verification source; tests may use checked-in fixtures |
 | `.archify/` | Archify candidate inputs and workflow receipts | Maintained diagram inputs and generation provenance; outputs remain derived |
 | `docs/assets/` | Canonical visual baselines and documentation media | Maintained documentation assets; not a runtime output directory |
-| `.product/`, `_site/`, `dist/`, `coverage/` | Generated local or CI output | Disposable; never canonical source and normally ignored |
+| `skills/`, `commands/` | Canonical assistant skills and commands | Maintained source; the CLI stages copies into its package at build time and renders provider files from them |
+| `schemas/`, `templates/` | JSON Schemas per artifact kind and conformant Markdown templates | Maintained contract and examples; the schemas are the single canonical contract |
+| `extensions/` | Spec Kit extensions and their catalog | Maintained source; released by tag, independently of the npm packages |
+| `examples/` | Runnable example product repositories (`minimal`, `shop`, `invalid`) | Maintained fixtures for documentation and checks |
+| `openspec/` | OpenSpec configuration and the `product-change` and `product-recovery` schemas | Maintained source; it holds no permanent specs, and `prodshape specs check` refuses new ones |
+| `assets/` | Images used by the README and the methodology pages | Maintained media at the root |
+| `.product/` | Repository configuration (`config.yaml`, `specs.yaml`), `spec-retirement/`, `integrations/` and `installation.lock.json` | Committed and authored; the one disposable part is `.product/generated/` |
+| `.changeset/`, `.github/` | Pending release notes and CI workflows | Maintained release and automation configuration |
+| `.product/generated/`, `.product/cache/`, `_site/`, `dist/`, `coverage/` | Generated local or CI output | Disposable; never canonical source and ignored by Git |
 
 ## Publication boundaries
 
@@ -23,4 +31,4 @@ Mermaid is an authored convenience view. Markdown documents with fenced `mermaid
 
 ## Root-level boundaries
 
-The repository root is reserved for project metadata and lifecycle tooling (`package.json`, lockfiles, workspace configuration, CI configuration, contribution guidance and generated-output policy). New maintained source belongs under `src/`, `docs/` or `tests/` according to the table above. A layout test prevents the former root-level `packages/`, `site/` and `scripts/` directories from returning.
+The repository root is reserved for project metadata and lifecycle tooling (`package.json`, lockfiles, workspace configuration, CI configuration, contribution guidance and generated-output policy). The canonical assets listed in the table (`skills/`, `commands/`, `schemas/`, `templates/`, `extensions/`, `examples/`, `openspec/`) deliberately stay at the root. New maintained source belongs under `src/`, `docs/` or `tests/` according to the table above. A layout test prevents the former root-level `packages/`, `site/` and `scripts/` directories from returning.

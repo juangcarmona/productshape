@@ -39,6 +39,20 @@ export async function gitRevisionExists(root: string, revision: string): Promise
   return result !== undefined;
 }
 
+/** The commit where HEAD and a revision separated, or undefined when either cannot be resolved. */
+export async function gitMergeBase(root: string, revision: string): Promise<string | undefined> {
+  return (await git(root, ['merge-base', revision, 'HEAD']))?.trim();
+}
+
+/**
+ * Whether version control holds the current bytes of everything under a path: nothing modified,
+ * untracked or ignored. False outside a Git repository, where a deletion could not be undone.
+ */
+export async function gitHolds(root: string, path: string): Promise<boolean> {
+  const status = await git(root, ['status', '--porcelain', '--ignored', '--', path]);
+  return status !== undefined && status.trim() === '';
+}
+
 /**
  * File content at a specific revision (repository-relative POSIX path),
  * or undefined when the revision or path cannot be resolved.

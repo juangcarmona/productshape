@@ -1,3 +1,4 @@
+import { compareCodePoints } from './diagnostics.js';
 import type { LoadedArtifact } from './model.js';
 import type { Edge } from './relationships.js';
 import { extractEdges } from './relationships.js';
@@ -23,7 +24,11 @@ export interface ProductGraph {
 }
 
 function compareEdges(a: Edge, b: Edge): number {
-  return a.from.localeCompare(b.from) || a.kind.localeCompare(b.kind) || a.to.localeCompare(b.to);
+  return (
+    compareCodePoints(a.from, b.from) ||
+    compareCodePoints(a.kind, b.kind) ||
+    compareCodePoints(a.to, b.to)
+  );
 }
 
 /**
@@ -51,7 +56,7 @@ export function compileGraph(
     edges.push(...extractEdges(artifact.id, artifact.type, artifact.frontmatter, version));
   }
 
-  nodes.sort((a, b) => a.id.localeCompare(b.id));
+  nodes.sort((a, b) => compareCodePoints(a.id, b.id));
   edges.sort(compareEdges);
 
   const nodeById = new Map(nodes.map((n) => [n.id, n]));

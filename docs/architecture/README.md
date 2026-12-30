@@ -5,7 +5,7 @@ description: Navigation for the twelve arc42 views of the ProductShape reference
 
 # ProductShape Architecture
 
-This is the implementation architecture of the ProductShape reference implementation. Product intent belongs to [`docs/product/model`](../product/model/README.md); normative Product Definition as Code contracts belong to the [specification repository](https://github.com/product-definition-as-code/spec).
+This is the implementation architecture of the ProductShape reference implementation. Product intent belongs to [`docs/product/model`](../product/model/index.md); normative Product Definition as Code contracts belong to the [specification repository](https://github.com/product-definition-as-code/spec).
 
 The twelve arc42 views below describe how the toolkit realizes that intent. The self-contained [public architecture site](https://juangcarmona.github.io/productshape/en/engineering/) is generated from these Markdown sources.
 

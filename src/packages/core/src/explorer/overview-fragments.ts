@@ -1,3 +1,4 @@
+import { compareCodePoints } from '../diagnostics.js';
 import type { ProductGraph } from '../graph.js';
 import { escapeHtml } from '../markdown.js';
 import { kindLabels, kindTokens } from './theme.js';
@@ -34,7 +35,7 @@ export function kindAggregate(graph: ProductGraph): AggregateRow[] {
     if (entry) entry.count += 1;
     else counts.set(key, { from, relKind: edge.kind, to, count: 1 });
   }
-  return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([, row]) => row);
+  return [...counts.entries()].sort((a, b) => compareCodePoints(a[0], b[0])).map(([, row]) => row);
 }
 
 export function kindAggregateRows(rows: AggregateRow[]): string[] {

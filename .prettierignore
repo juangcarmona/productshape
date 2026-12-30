@@ -27,3 +27,6 @@ openspec/config.yaml
 .github/hooks/
 # A template exactly as an earlier release shipped it; its digest must stay byte-exact.
 tests/fixtures/shipped-templates/
+
+# Written by `prodshape specs record`
+.product/spec-retirement/

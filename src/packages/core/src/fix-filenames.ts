@@ -5,6 +5,7 @@
  * renaming `ACT-ADMIN.md` to `act-admin.md` is a silent no-op, so the warning is unfixable by hand
  * there and persists on Windows CI runners. Every rename therefore goes through a temporary name.
  */
+import { compareCodePoints } from './diagnostics.js';
 import { rename as fsRename, stat as fsStat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import fg from 'fast-glob';
@@ -85,7 +86,7 @@ export function planFilenameFixes(artifacts: LoadedArtifact[]): FilenamePlan {
     fixes.push(fix);
   }
 
-  const byPath = (a: FilenameFix, b: FilenameFix) => a.from.localeCompare(b.from);
+  const byPath = (a: FilenameFix, b: FilenameFix) => compareCodePoints(a.from, b.from);
   return { fixes: fixes.sort(byPath), blocked: blocked.sort(byPath) };
 }
 

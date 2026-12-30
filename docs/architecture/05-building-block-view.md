@@ -36,7 +36,7 @@ Internal package edges are acyclic. Provider renderers are consumed through stru
 
 ### Whitebox: CLI operation
 
-The CLI resolves the working repository, delegates model behavior to `core`, and delegates managed-file or provider configuration work to `distribution` and SDD integration packages. It formats results but does not make semantic product decisions.
+The CLI resolves the working repository, delegates model behavior to `core`, and delegates managed-file or provider configuration work to `distribution` and SDD integration packages. It formats results but does not make semantic product decisions. `prodshape graph` writes `product-graph.json`, `product-index.json`, `traceability.json`, `product-graph.mmd` and `diagnostics.json` under `.product/generated/`; when the model has blocking diagnostics it writes nothing and exits with the validation-errors code.
 
 ### Whitebox: Publication assembly
 

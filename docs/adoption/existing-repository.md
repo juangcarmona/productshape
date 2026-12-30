@@ -2,7 +2,7 @@
 
 Use this guide to see what ProductShape adds to an existing repository, what it leaves untouched, and how to configure the files it owns. To build the product model, continue with [starting a new product](greenfield.md) or [recovering a model for an existing product](brownfield.md). If you use OpenSpec or Spec Kit, read the matching integration guide too.
 
-> These commands target the supported published baseline, [`@prodshape/cli@0.30.0`](https://www.npmjs.com/package/@prodshape/cli/v/0.30.0). They use `prodshape`; the `product-definition` alias is equivalent through v0.x. The layout and configuration below are a fixed contract and can also be created by hand. See [Limitations](../limitations.md).
+> These commands target the supported published baseline, [`@prodshape/cli@0.32.0`](https://www.npmjs.com/package/@prodshape/cli/v/0.32.0). They use `prodshape`; the `product-definition` alias is equivalent through v0.x. The layout and configuration below are a fixed contract and can also be created by hand. See [Limitations](../limitations.md).
 
 ## What the installer will change
 
@@ -96,6 +96,8 @@ An invalid configuration (malformed YAML, a missing or unsupported `version`, an
 `extensions.prodshape.citations.consumer-roots` names the directories `prodshape citations verify` scans when you do not pass a target. Where consumer documents live is your repository's decision: the default is `openspec`, and a repository that keeps its consumers under `specs/` sets that instead. A configured root that does not exist is an error rather than an empty result, so a misconfigured gate cannot report success for having verified nothing.
 
 `extensions.prodshape.integrations.shorthand-commands` must be set in configuration rather than passed per command, because `integration update` re-renders from configuration; `init --shorthand` writes it for you. Turning it off removes the aliases the previous setting generated, provided they are unmodified — a hand-edited one is left in place and reported.
+
+`extensions.prodshape.specs.single-source` says whether the product model is the only permanent description of behaviour. Without it, `doctor` and `integration update` mention the permanent specs of the repository. `true` makes `prodshape specs check` refuse new ones, and `false` hides the notice. ProductShape before 0.32 rejects a configuration that contains it. See [One source of truth](single-source.md).
 
 ## Keep the installation lock healthy
 

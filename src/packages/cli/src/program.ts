@@ -61,6 +61,17 @@ import { runSchema } from './commands/schema.js';
 import { runSpecKitProduct } from './commands/speckit-product.js';
 import { runTemplate } from './commands/template.js';
 import { runValidate } from './commands/validate.js';
+import {
+  runSpecsCheck,
+  runSpecsEnable,
+  runSpecsNext,
+  runSpecsRecord,
+  runSpecsRemove,
+  runSpecsShow,
+  runSpecsSort,
+  runSpecsStatus,
+  type SpecsRecordOptions,
+} from './commands/specs.js';
 import { CliError, exitCodes, type CliIo } from './context.js';
 
 const cliPackage = createRequire(import.meta.url)('../package.json') as { version: string };
@@ -444,6 +455,97 @@ export function buildProgram(io: CliIo, capture: { code: number }): Command {
         capture.code = await runContext(io, ids, options);
       },
     );
+
+  const specs = program
+    .command('specs')
+    .description('Keep the product model as the only permanent description of behaviour');
+  const specFormat = ['--format <format>', 'output format: text or json', 'text'] as const;
+  specs
+    .command('status')
+    .description('Show the permanent specs this repository keeps, by area')
+    .option('--all', 'list every spec')
+    .option(...specFormat)
+    .action(async (options: { all?: boolean; format: 'text' | 'json' }) => {
+      capture.code = await runSpecsStatus(io, options);
+    });
+  specs
+    .command('next')
+    .description('Propose one spec to retire and say why')
+    .option(...specFormat)
+    .action(async (options: { format: 'text' | 'json' }) => {
+      capture.code = await runSpecsNext(io, options);
+    });
+  specs
+    .command('show')
+    .description('Show the parts of one spec and where each one went')
+    .argument('<name>', 'spec name, e.g. lists or openspec:lists')
+    .option('--pending', 'only the parts without a place')
+    .option('--part <ids>', 'show the text of these parts, e.g. R1.S2 or R3.* (comma-separated)')
+    .option(...specFormat)
+    .action(
+      async (
+        name: string,
+        options: { pending?: boolean; part?: string; format: 'text' | 'json' },
+      ) => {
+        capture.code = await runSpecsShow(io, name, options);
+      },
+    );
+  specs
+    .command('sort')
+    .description('Record what a person said a spec is, before the detailed work')
+    .argument('<names...>', 'spec names')
+    .requiredOption('--as <kind>', 'product, engineering, duplicate or obsolete')
+    .option('--reason <text>', 'why (required for duplicate and obsolete)')
+    .action(async (names: string[], options: { as: string; reason?: string }) => {
+      capture.code = await runSpecsSort(io, names, options);
+    });
+  specs
+    .command('record')
+    .description('Record where parts of one spec went')
+    .argument('<name>', 'spec name')
+    .option('--part <ids>', 'parts, e.g. R1.S2 or R3.* (comma-separated)')
+    .option('--all-pending', 'every pending part of a spec that is not sorted as product')
+    .requiredOption('--as <outcome>', 'model, architecture, issue or dropped')
+    .option(
+      '--ref <ref>',
+      'artifact ID, architecture document or issue (repeatable)',
+      (value: string, previous: string[]) => [...previous, value],
+      [],
+    )
+    .option(
+      '--test <file>',
+      'with --as model: a test that cites the artifact (repeatable)',
+      (value: string, previous: string[]) => [...previous, value],
+      [],
+    )
+    .option('--untested <reason>', 'with --as model: why no test applies')
+    .option('--reason <text>', 'why (required for dropped), or what the named test leaves out')
+    .action(async (name: string, options: SpecsRecordOptions) => {
+      capture.code = await runSpecsRecord(io, name, options);
+    });
+  specs
+    .command('remove')
+    .description('Delete one spec whose every part has a place')
+    .argument('<name>', 'spec name')
+    .option('--dry-run', 'show what would be deleted without deleting it')
+    .action(async (name: string, options: { dryRun?: boolean }) => {
+      capture.code = await runSpecsRemove(io, name, options);
+    });
+  specs
+    .command('enable')
+    .description('Turn the single-source mode on and record the specs that exist')
+    .option('--dry-run', 'show what would be written without writing it')
+    .action(async (options: { dryRun?: boolean }) => {
+      capture.code = await runSpecsEnable(io, options);
+    });
+  specs
+    .command('check')
+    .description('Fail on new or changed permanent specs, when the single-source mode is on')
+    .option('--base <ref>', 'also fail when the list grew compared with this branch')
+    .option(...specFormat)
+    .action(async (options: { base?: string; format: 'text' | 'json' }) => {
+      capture.code = await runSpecsCheck(io, options);
+    });
 
   const citations = program
     .command('citations')

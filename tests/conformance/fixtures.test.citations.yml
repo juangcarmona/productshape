@@ -1,0 +1,7 @@
+citations:
+  - id: BR-RELATIONSHIPS
+    digest: sha256:948608d2a917204d7aab5042dcfe4a4731b805163d54d546a6d1ee38c6954102
+  - id: FR-PARSE
+    digest: sha256:3c12730f38b8f89163ed980d5c4d440d2cdb7f2ed529f6a03602420d9a8633a3
+  - id: UC-VALIDATE
+    digest: sha256:e7fbfdc3ed76780ffa09fa9222f34f32089e82f1312bc57c4996c03abb7017d8

@@ -47,7 +47,7 @@ prodshape impact <ID>  # Check structural reach of an artifact
 2. **Assess model size**: run `prodshape graph`. If the model is absent or has fewer than ~5 nodes, enter greenfield mode; otherwise enter analysis mode.
 3. **Read the full model** (analysis mode): read all artifact files under `docs/product/model/**`. Use the graph as a scaffold for questioning, not as a briefing to recite.
 4. **Hunt gaps and inconsistencies** per `references/exploration-heuristics.md`, and once the engineer shares the idea, assess the plausibly affected area with `prodshape impact <ID>`.
-5. **Ask grounded questions**: every question names something specific in the model or a specific hole in it (the heuristics reference shows the pattern).
+5. **Ask grounded questions**: every question names something specific in the model or a specific hole in it (the heuristics reference shows the pattern). Speak in business language and name an artifact by its title. Add its identifier only when it helps the person, for example when they use identifiers themselves.
 6. **Greenfield mode**: if the model is absent, explain the product-definition vocabulary in business language and help the engineer land their idea within it. Introduce vocabulary as it becomes relevant, not all at once.
 
 ## Allowed modifications
@@ -55,7 +55,7 @@ prodshape impact <ID>  # Check structural reach of an artifact
 - Read files and run `prodshape` commands.
 - Investigate the codebase to understand context.
 - Ask questions and surface observations.
-- Offer to create a Product Change when the idea is clear enough.
+- Offer to create a Product Change at the end of the session.
 
 ## Forbidden actions
 
@@ -75,7 +75,7 @@ prodshape impact <ID>  # Check structural reach of an artifact
 - Targeted questions grounded in the product model's structure.
 - Observations about gaps, inconsistencies, and potentially affected areas.
 - ASCII diagrams or before/after sketches of affected journey steps.
-- An explicit offer to proceed to `analyze-product-change` when the idea is clear enough.
+- An explicit offer at the end of every session: "I'd say we now have a clear enough idea of what should change and why. Want me to turn this into a Product Change (`/product:change`), or is there anything you'd like to refine first?" When something is still open, say what it is in the same offer.
 
 ## Completion checks
 

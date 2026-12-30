@@ -1,0 +1,5 @@
+citations:
+  - id: FR-ID-MIGRATION
+    digest: sha256:5f924fe6ead9447c9c201891cc924d75a7aa1803dcaaaa0b006598c5f0912ca1
+  - id: UC-ID-MIGRATE
+    digest: sha256:675d83563d6005a99bdb5bafa4715438bf185a0a1074bf7e321eb43a5d525138

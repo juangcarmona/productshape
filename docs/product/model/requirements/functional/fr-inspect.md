@@ -14,7 +14,7 @@ verification:
 
 ## Requirement
 
-The product MUST let a user inspect any product artifact by its stable ID. Inspection MUST present the artifact's metadata (type, title, status), its canonical repository-relative path, its content digest, its outgoing authored relationships and its derived incoming relationships. Inspecting an ID that does not resolve MUST produce a clear diagnostic and MUST NOT return partial or guessed information.
+The product MUST let a user inspect any product artifact by its stable ID. Inspection MUST present the artifact's metadata (type, title, status), its canonical repository-relative path, its content digest, its outgoing authored relationships and its derived incoming relationships. Inspecting an ID that does not resolve MUST produce a clear diagnostic and MUST NOT return partial or guessed information. Inspection describes the accepted model only and MUST NOT present a Product Change that is still in flight as part of it.
 
 ## Rationale
 

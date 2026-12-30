@@ -39,12 +39,12 @@ Deterministic tools check structure and references, never truth; people decide w
 
 ## Install
 
-Requires Node.js >= 22. The supported published baseline is **`@prodshape/cli@0.30.0`**.
+Requires Node.js >= 22. The supported published baseline is **`@prodshape/cli@0.32.0`**.
 
 ```bash
-npm install -g @prodshape/cli@0.30.0
+npm install -g @prodshape/cli@0.32.0
 # or run it once, without installing
-pnpm dlx @prodshape/cli@0.30.0 --help
+pnpm dlx @prodshape/cli@0.32.0 --help
 ```
 
 `prodshape` is the canonical binary; `product-definition` is an identical v0.x compatibility alias scheduled for removal before v1.
@@ -75,7 +75,7 @@ Your model, rendered, in a couple of minutes:
 
 ```bash
 mkdir my-product && cd my-product
-npm init -y && npm install --save-dev --save-exact @prodshape/cli@0.30.0
+npm init -y && npm install --save-dev --save-exact @prodshape/cli@0.32.0
 npx --no-install prodshape init
 
 mkdir -p docs/product/model/business-rules
@@ -119,7 +119,7 @@ One business rule, one citation, one detected drift. CI runs this exact block ag
 
 ```bash
 set -eu
-PRODSHAPE_PACKAGE="${PRODSHAPE_PACKAGE:-@prodshape/cli@0.30.0}"
+PRODSHAPE_PACKAGE="${PRODSHAPE_PACKAGE:-@prodshape/cli@0.32.0}"
 
 mkdir productshape-quickstart
 cd productshape-quickstart
@@ -191,11 +191,11 @@ What to read next:
 - [The methodology overview](docs/methodology/overview.md): a five-minute read covering the artifact families, the product graph, the operations and the citation contract.
 - [The specification](https://github.com/product-definition-as-code/spec) is normative. Read [its manifesto](https://github.com/product-definition-as-code/spec/blob/main/MANIFESTO.md) for the authoritative founding position. The [frontmatter reference](docs/specification/frontmatter-reference.md) enumerates what you may write in every artifact kind; `prodshape schema <kind>` prints the same contract without a repository.
 - The self-hosted model under [`docs/product/model`](docs/product/model): this repository defines itself with its own methodology, so every artifact kind has a real example. `schemas/` and `templates/` hold the machine contracts the CLI validates against and a conformant starting point for each kind.
-- Adoption guides for the entry paths: [greenfield](docs/adoption/greenfield.md), [brownfield](docs/adoption/brownfield.md), [existing repository](docs/adoption/existing-repository.md), [existing OpenSpec repository](docs/adoption/existing-openspec-repository.md) and [existing Spec Kit repository](docs/adoption/existing-speckit-repository.md).
+- Adoption guides for the entry paths: [greenfield](docs/adoption/greenfield.md), [brownfield](docs/adoption/brownfield.md), [existing repository](docs/adoption/existing-repository.md), [existing OpenSpec repository](docs/adoption/existing-openspec-repository.md) and [existing Spec Kit repository](docs/adoption/existing-speckit-repository.md). If you do not want to keep specs beside the model, see [one source of truth](docs/adoption/single-source.md).
 
 ## Agent skills
 
-`prodshape init --ai claude,codex,copilot,opencode` installs generated commands and skills for the chosen providers, so an AI agent works the model through the same operations you do: explore, define, change, audit, impact, recover, bind (backfill citations into existing SDD documents) and refine (interview-driven model improvement). The assets are canonical to the CLI. Run `prodshape integration update` to refresh them after an upgrade. [The methodology overview](docs/methodology/overview.md) explains what each operation does.
+`prodshape init --ai claude,codex,copilot,opencode` installs generated commands and skills for the chosen providers, so an AI agent works the model through the same operations you do: explore, define, change, audit, impact, recover, bind (backfill citations into existing SDD documents) and refine (interview-driven model improvement). The assets are canonical to the CLI. Run `prodshape integration update` to refresh them after an upgrade. [The methodology overview](docs/methodology/overview.md) explains what each operation does. Start with `/product:explore` when an idea is not clear yet: it questions the idea against the model before anybody writes a change.
 
 Install the CLI as above, then pick one provider or several. Every provider gets the same commands and skills, rendered where that tool looks for them:
 
@@ -216,7 +216,7 @@ The pinned conformance workflow builds and packs ProductShape, installs that tar
 
 ## Current status
 
-`@prodshape/cli@0.30.0` is the supported published baseline. It includes deterministic brownfield recovery sessions, Product Change overlay validation and apply with the affected-citation report, citation emission and verification (including provider-aware OpenSpec population verification), Product Explorer generation, schema discovery, filename repair, SDD-aware initialization, `prodshape change create`, `prodshape drift`, `prodshape --version`, and generated AI/OpenSpec integrations. The [root changelog](CHANGELOG.md) records every stable CLI release; version `0.10.0` was prepared but never published, and its changes shipped in `0.11.0`.
+`@prodshape/cli@0.32.0` is the supported published baseline. It includes deterministic brownfield recovery sessions, Product Change overlay validation and apply with the affected-citation report, citation emission and verification (including provider-aware OpenSpec population verification), Product Explorer generation, schema discovery, filename repair, SDD-aware initialization, `prodshape change create`, `prodshape drift`, `prodshape --version`, and generated AI/OpenSpec integrations. The [root changelog](CHANGELOG.md) records every stable CLI release; version `0.10.0` was prepared but never published, and its changes shipped in `0.11.0`.
 
 Remaining open decisions are in [OPEN-DECISIONS.md](OPEN-DECISIONS.md). Deliberately out of scope, among others, are graph databases, web UIs, MCP servers, Jira integration, multi-repository graphs, automatic brownfield recovery, roadmaps and OKRs, hosted services and telemetry. The full list, plus known design limitations, is in [Limitations](docs/limitations.md).
 

@@ -1,10 +1,10 @@
 # Adopting in an existing OpenSpec repository
 
-This guide is for repositories that already run OpenSpec. Product Definition as Code adds a product-definition layer above your existing workflow; OpenSpec keeps owning everything it owns today. This repository itself works exactly this way.
+This guide is for repositories that already run OpenSpec. Product Definition as Code adds a product-definition layer above your existing workflow; OpenSpec keeps owning everything it owns today. ProductShape itself worked this way until it [retired its permanent specs](retiring-our-specs.md).
 
 The order of adoption is: install the layer with one command, recover the product definition from the system you already have through an agent-driven session, accept it by merge, then let your OpenSpec documents cite it instead of restating it.
 
-> These commands target the supported published baseline, [`@prodshape/cli@0.30.0`](https://www.npmjs.com/package/@prodshape/cli/v/0.30.0), which includes the OpenSpec integration. They use `prodshape`; the `product-definition` alias is equivalent through v0.x. The contracts are fixed in the [specification](https://github.com/product-definition-as-code/spec). See [Limitations](../limitations.md).
+> These commands target the supported published baseline, [`@prodshape/cli@0.32.0`](https://www.npmjs.com/package/@prodshape/cli/v/0.32.0), which includes the OpenSpec integration. They use `prodshape`; the `product-definition` alias is equivalent through v0.x. The contracts are fixed in the [specification](https://github.com/product-definition-as-code/spec). See [Limitations](../limitations.md).
 
 ## What Product Definition adds
 
@@ -133,3 +133,7 @@ By default `stale` reports without blocking. To make it block the merge, set `wa
 - **Consumers never write to the model.** An OpenSpec change that discovers a business rule is wrong reports it; it does not edit `docs/product/model`. The correction flows through a Product Change like any other evolution.
 - **Archiving never accepts anything.** Completing and archiving the OpenSpec change is OpenSpec's decision and only OpenSpec's. It cannot approve or apply a Product Change, accept a Product Definition or attest delivery.
 - **Applying is not accepting.** `prodshape change apply` materializes a change into the working tree and creates no commit. A pull-request merge accepts the resulting baseline.
+
+## If you do not want to keep two descriptions
+
+Specs that stay in the repository describe the same behaviour as the product model, and with time they disagree. You can keep the model as the only permanent description and use specs only as drafts of unfinished work. See [One source of truth](single-source.md).

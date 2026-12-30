@@ -1,5 +1,25 @@
 # @prodshape/cli
 
+## 0.32.0
+
+### Minor Changes
+
+- 3acbaf4: A repository can keep the product model as its only permanent description of behaviour. `prodshape specs enable` records the OpenSpec and Spec Kit specs that exist, `prodshape specs check` refuses new or changed ones, and the `retire-spec` skill retires them one at a time. Until a repository decides, `doctor` and `integration update` mention its permanent specs.
+
+### Patch Changes
+
+- 944d4e8: The order of generated output no longer depends on the language of the machine. `doctor` fails when the configuration names an AI integration that is not installed. `fix --filenames` renames nothing while a file needs attention.
+
+## 0.31.0
+
+### Minor Changes
+
+- be7e80d: Add a context map, a status filter and Overview marks to the Product Explorer. Deprecated and retired artifacts are hidden when the page opens, with their number stated, until the reader turns them on.
+
+### Patch Changes
+
+- e07d92c: Flush complete CLI output before exiting so large JSON reports remain parseable when a consumer reads them through a pipe.
+
 ## 0.30.0
 
 ### Minor Changes
