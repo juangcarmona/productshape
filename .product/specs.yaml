@@ -23,7 +23,5 @@ specs:
     openspec/specs/public-product-site/spec.md: sha256:aad6f512ff4f218cadeea008e4ffee70b26cfbcf94f73675cffc786bb17fa77e
   openspec:release-publishing:
     openspec/specs/release-publishing/spec.md: sha256:11c01ffd1b95e4f946e68551d19c4ca615ca6dcd5cda5e226f5005b629d82854
-  openspec:self-hosted-product-model:
-    openspec/specs/self-hosted-product-model/spec.md: sha256:cca353d420c561c76e7dc3295d3a88954a19148f61580ff4f2d5b6651cb11b47
   openspec:structural-validation:
     openspec/specs/structural-validation/spec.md: sha256:e8e16f1fa614b0155c25285d70f870d8294ed224124454b4288504f8529911f5
