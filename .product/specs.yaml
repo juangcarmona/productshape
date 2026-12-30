@@ -3,8 +3,6 @@
 # Retire one with the retire-spec skill, or see `prodshape specs next`.
 schema: productshape/spec-list/v1
 specs:
-  openspec:ai-skills:
-    openspec/specs/ai-skills/spec.md: sha256:70f16b5c6d7c311e5de3ea862500f0a4bb70c0bde4c86f0f69622291356873f0
   openspec:artifact-parsing:
     openspec/specs/artifact-parsing/spec.md: sha256:4d2697426f0cc0246c4d6125bc85ff7afd79d83cecc5667740c76be3bcc9ec48
   openspec:artifact-schemas:
