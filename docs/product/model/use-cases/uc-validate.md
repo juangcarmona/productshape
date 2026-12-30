@@ -28,11 +28,12 @@ The Product Engineer runs `prodshape validate` — directly, from a repository h
 ## Preconditions
 
 - The repository is initialized and contains product artifacts.
+- The command may run from any directory inside the repository. It looks for the repository configuration in the current directory and then in each parent, and falls back to the enclosing Git repository when there is none.
 
 ## Main Flow
 
 1. The actor runs `prodshape validate`.
-2. All product artifacts are discovered from their canonical locations.
+2. All product artifacts are discovered from their canonical locations: every Markdown file in the model other than the navigation index at its root is a product artifact, and each is named by its repository-relative path with forward slashes on every platform.
 3. Each artifact is checked for structural conformance: frontmatter contract, required body sections, identity rules.
 4. Every declared relationship is checked: the referenced ID must exist and its type must be allowed for that relationship.
 5. Lifecycle rules are checked, including references from active artifacts to retired or deprecated ones.

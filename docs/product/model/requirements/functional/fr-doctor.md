@@ -12,6 +12,8 @@ verification:
   - scenario: Producing the report writes no file, including no generated output
   - scenario: A legitimately absent optional component is reported as informational, not as failure
   - scenario: Permanent specs in a repository that has not decided about them are reported as a notice, and the outcome of the report does not change
+  - scenario: An AI integration named in the configuration but not installed is reported as a failure
+  - scenario: A recorded OpenSpec integration whose command-line tool or configuration is missing is reported as a failure
 ---
 
 ## Requirement
@@ -20,7 +22,7 @@ The product MUST provide a health report covering the state of an adopting repos
 
 Producing the report MUST NOT modify the repository. In particular it MUST NOT write generated outputs as a side effect of the validation it reports.
 
-A component that is optional MUST NOT be reported as a failure merely for being absent. A repository that authors artifacts without installed templates, or that has installed no AI integrations, is healthy; the report MUST distinguish "absent by choice" from "present but broken", and MUST report a partially present component as a failure because that state can only result from damage.
+A component that is optional MUST NOT be reported as a failure merely for being absent. A repository that authors artifacts without installed templates, or that has installed no AI integrations, is healthy; the report MUST distinguish "absent by choice" from "present but broken", and MUST report a partially present component as a failure because that state can only result from damage. An AI integration that the configuration names but the repository does not have installed MUST be reported as a failure, because the repository would otherwise look healthy while its assistants have no commands or skills. A recorded OpenSpec integration whose command-line tool or configuration is missing MUST likewise be reported as a failure.
 
 Permanent specs are reported as `FR-SPECS-SINGLE-SOURCE` states: a notice while the repository has not decided, the outcome of the check when the mode is on, and nothing when it is off.
 

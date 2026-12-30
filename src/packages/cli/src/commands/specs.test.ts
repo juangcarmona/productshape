@@ -407,3 +407,17 @@ describe('many specs', () => {
     expect((await json('specs', 'next')).next.spec).toBe('speckit:001-shorten');
   }, 60_000);
 });
+
+describe('doctor', () => {
+  it('fails when the configuration names an integration that is not installed', async () => {
+    await put(
+      '.product/config.yaml',
+      'version: v1alpha2\nproduct-root: product\nextensions:\n  prodshape:\n    integrations:\n      ai:\n        - claude\n',
+    );
+    const missing = await run('doctor');
+    expect(missing.code).toBe(1);
+    expect(missing.out).toContain('FAIL configured integrations: claude configured');
+    expect((await run('integration', 'add', 'claude')).code).toBe(0);
+    expect((await run('doctor')).out).not.toContain('configured integrations');
+  });
+});

@@ -58,6 +58,7 @@ export async function runDoctorCommand(io: CliIo): Promise<number> {
         ? '.product/config.yaml valid (or defaults in effect)'
         : `${configErrors.length} configuration error(s)`,
     modelPath: repo.config.product.model,
+    configuredAi: repo.config.prodshape.integrations.ai,
     // The health verdict gates on the blocking set, so warnings-as-errors fails the check while
     // the emitted diagnostics keep their severity.
     validation: {

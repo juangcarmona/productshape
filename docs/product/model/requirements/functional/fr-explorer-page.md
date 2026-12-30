@@ -14,6 +14,7 @@ verification:
   - scenario: Generation reports parse diagnostics and never emits a Product Explorer that silently omits artifacts
   - scenario: Generation writes `explorer.html` and removes a `snapshot.html` that an earlier release left in the generated-output area
   - scenario: Generating without evidence yields a page that carries no evidence data; generating with the same model and the same evidence documents yields a byte-identical file
+  - scenario: Generation creates, changes and deletes no authored file
 ---
 
 ## Requirement

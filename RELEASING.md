@@ -16,7 +16,7 @@ The `@prodshape/*` packages are published to npm **only from GitHub Actions** ([
 | `@prodshape/integration-codex`    | library                                                      |
 | `@prodshape/integration-opencode` | library                                                      |
 
-Each sets `publishConfig.access: "public"` and `publishConfig.provenance: true`. Only packages that receive a changeset are versioned and published, in dependency order. The `release drift` CI job (`pnpm release-drift:check`) compares every package's shipped source with the tag of its current version and fails when they differ without a changeset naming the package, so a library never silently keeps serving code its published dependents no longer compile against.
+Each sets `publishConfig.access: "public"` and `publishConfig.provenance: true`. Only packages that receive a changeset are versioned and published, in dependency order, and `updateInternalDependencies: patch` in `.changeset/config.json` bumps their dependents. The `release drift` CI job (`pnpm release-drift:check`) compares every package's shipped source with the tag of its current version and fails when they differ without a changeset naming the package, so a library never silently keeps serving code its published dependents no longer compile against.
 
 `@prodshape/integration-openspec` is the current OpenSpec package. `@prodshape/adapter-openspec` was published by older releases and remains only for those consumers; do not add it to the current package set or new documentation.
 
@@ -24,7 +24,7 @@ Each sets `publishConfig.access: "public"` and `publishConfig.provenance: true`.
 
 **Secrets**
 
-- `NPM_TOKEN` — a **granular** npm access token, write-scoped to `@prodshape/*`, short expiry. Used only as a fallback during bootstrap and recovery; removed from steady-state use once every package has a trusted publisher. Exposed to the workflow as `NODE_AUTH_TOKEN`.
+- `NPM_TOKEN` — a **granular** npm access token, write-scoped to `@prodshape/*`, short expiry. Used only as a fallback during bootstrap and recovery; removed from steady-state use once every package has a trusted publisher. Exposed to the workflow as `NODE_AUTH_TOKEN`; every publish step in `release.yml` still sets it, and npm ignores it where a trusted publisher is configured.
 - `GITHUB_TOKEN` — provided automatically by Actions; used to open the Version Packages PR and push tags.
 
 **Repository settings**
@@ -56,6 +56,10 @@ Step 3 is not optional housekeeping. Until it is done the package depends on a t
 2. On merge to `main`, the workflow opens/updates a **"Version Packages"** PR that applies the bumps and writes `CHANGELOG.md` entries.
 3. In the Version Packages PR, update the exact supported CLI version in the primary README, package README and limitations file. The release-contract check must agree with `src/packages/cli/package.json`; it does not follow an npm dist-tag.
 4. Review and merge that PR. The resulting release commit triggers the `publish-stable` job, which (after environment approval) builds, tests, runs the packed release-contract smoke test and then runs `pnpm changeset publish` — publishing only the changed packages to the `latest` dist-tag, with provenance, and pushing git tags.
+
+The `publish-stable` job fails if `.changeset/pre.json` exists, so a stable release never goes out during a pre-release train. After publishing, it runs `npm audit signatures`, which is advisory: a missing attestation does not fail the job.
+
+The workflow sets `permissions: {}` at the top and each job declares only the permissions it needs.
 
 If a stable Version Packages commit is already on `main` but its push did not reach `publish-stable`, use **Actions → Release → Run workflow → `publish-current-stable`**. This recovery path reads the committed stable versions, runs the same build, typecheck, test, conformance and release-contract gates, and then waits for the protected `npm-publish` approval before publishing. Use it only for a committed release that has not been published.
 
