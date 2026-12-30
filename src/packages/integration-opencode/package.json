@@ -1,6 +1,6 @@
 {
   "name": "@prodshape/integration-opencode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "OpenCode renderer for Product Definition as Code canonical assets.",
   "license": "Apache-2.0",
   "type": "module",
