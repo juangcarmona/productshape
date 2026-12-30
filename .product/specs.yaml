@@ -2,6 +2,4 @@
 # so this list only gets shorter: `prodshape specs check` refuses new specs and changed text.
 # Retire one with the retire-spec skill, or see `prodshape specs next`.
 schema: productshape/spec-list/v1
-specs:
-  openspec:explorer-generation:
-    openspec/specs/explorer-generation/spec.md: sha256:dd6c42618e94a8b7abf0877721a69c8204d5659722fc7d29524e206e5ea04c8f
+specs: {}
