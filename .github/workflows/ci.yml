@@ -77,6 +77,9 @@ jobs:
       # and every citation must verify against the self-hosted model.
       - name: prodshape citations verify
         run: node src/packages/cli/dist/bin.js citations verify --provider openspec
+      # The citations that tests carry in their sidecars (extensions.prodshape.citations).
+      - name: prodshape citations verify, code and tests
+        run: node src/packages/cli/dist/bin.js citations verify
       - name: managed integrations up to date
         run: node src/packages/cli/dist/bin.js integration update --check
 

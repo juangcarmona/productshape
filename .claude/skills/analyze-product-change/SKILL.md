@@ -20,7 +20,7 @@ Provide a structured, AI-assisted elaboration workflow that reads the product gr
 
 - A stakeholder requests a product modification and no Product Change exists for it yet.
 - The engineer wants AI assistance to identify affected artifacts and draft them.
-- Do NOT use when the idea is still fuzzy: `explore-product` sharpens it against the model first.
+- Do NOT use when the idea is still fuzzy: `explore-product` sharpens it against the model first. If the request does not say what should be different or why, name what is unclear, recommend `/product:explore`, and let the engineer choose: explore first, or continue and record the gaps as open questions.
 - Do NOT use when the change is already drafted: run `prodshape change validate <chg-id>` to check it instead.
 
 ## Required inputs

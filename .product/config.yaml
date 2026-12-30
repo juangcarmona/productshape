@@ -17,7 +17,10 @@ extensions:
       shorthand-commands: true
     citations:
       # Directories `prodshape citations verify` scans when no target is given.
+      # tests/conformance is left out: its cases hold broken citations on purpose.
       consumer-roots:
-        - openspec
+        - src
+        - tests/distribution
+        - tests/graph
     specs:
       single-source: true

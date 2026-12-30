@@ -15,7 +15,7 @@ ProductShape keeps maintained implementation and publication source beneath `src
 | `schemas/`, `templates/` | JSON Schemas per artifact kind and conformant Markdown templates | Maintained contract and examples; the schemas are the single canonical contract |
 | `extensions/` | Spec Kit extensions and their catalog | Maintained source; released by tag, independently of the npm packages |
 | `examples/` | Runnable example product repositories (`minimal`, `shop`, `invalid`) | Maintained fixtures for documentation and checks |
-| `openspec/` | OpenSpec configuration and the `product-change` and `product-recovery` schemas | Maintained source; the permanent specs under `openspec/specs/` are being retired |
+| `openspec/` | OpenSpec configuration and the `product-change` and `product-recovery` schemas | Maintained source; it holds no permanent specs, and `prodshape specs check` refuses new ones |
 | `assets/` | Images used by the README and the methodology pages | Maintained media at the root |
 | `.product/` | Repository configuration (`config.yaml`, `specs.yaml`), `spec-retirement/`, `integrations/` and `installation.lock.json` | Committed and authored; the one disposable part is `.product/generated/` |
 | `.changeset/`, `.github/` | Pending release notes and CI workflows | Maintained release and automation configuration |
