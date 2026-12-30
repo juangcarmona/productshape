@@ -19,8 +19,6 @@ specs:
     openspec/specs/distribution/spec.md: sha256:64fd4385f85254f91ec8c127b054cf90e63d9ea7277af97b2e9cb3fb1ebcf5fa
   openspec:explorer-generation:
     openspec/specs/explorer-generation/spec.md: sha256:dd6c42618e94a8b7abf0877721a69c8204d5659722fc7d29524e206e5ea04c8f
-  openspec:impact-analysis:
-    openspec/specs/impact-analysis/spec.md: sha256:683d696b6718f8ebdadb144ab993a413c23ff844ffc5635d555df367463c0c5b
   openspec:methodology-docs:
     openspec/specs/methodology-docs/spec.md: sha256:a8a4599f3c6e3140a2431a24ebd3f29adb41f716ddc12ac19f380819394aed2a
   openspec:normative-specification:
