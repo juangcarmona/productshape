@@ -1,0 +1,46 @@
+---
+id: CHG-CHANGE-BEHAVIOUR-IMPACT
+type: product-change
+title: Make every Product Change account for the Structured Behaviours it touches
+status: draft
+base-revision: 'ef05aa9'
+operations:
+  add:
+    - FR-CHANGE-BEHAVIOURS
+    - SB-CHANGE-NAMES-AFFECTED-BEHAVIOURS
+  modify:
+    - UC-CHANGE
+  remove: []
+---
+
+## Problem
+
+The change workflow asks the AI assistant to find the artifacts an outcome requires added, modified or removed, and says nothing about Structured Behaviours. The assistant therefore treats them like any other artifact and usually leaves them out: it writes the requirement and forgets the example. The examples are what end-to-end tests are written from and what recorded evidence supports, so a change that leaves them behind leaves its tests checking the old meaning. In a pilot, 9 of the 24 use cases one pull request touched had no Structured Behaviour at all.
+
+## Intended Product Outcome
+
+Every Product Change the AI assistant elaborates says which Structured Behaviours illustrate what it touches and what happens to each. A new or changed observable outcome arrives with its example, or with an open question that says why it has none. Variants get one example each. The tests that cite the affected examples are named as leads. A case an example leaves undecided becomes an open question of a change, never drift. Nothing of this is a validation rule: a change without an example still validates.
+
+## Rationale
+
+Structured Behaviours are the part of the definition that is checkable outcome by outcome, which makes them the shared ground between the product model and its end-to-end tests. The place to keep them current is the moment the change is elaborated, when the meaning is being decided anyway.
+
+It stays guidance because whether an outcome needs an example is a judgement about meaning, and a warning on every change without one would be noise on the changes that rightly have none. If the guidance proves too weak in practice, a later change can propose a diagnostic with that evidence.
+
+The modified `UC-CHANGE` changes only steps 2 and 3 of its main flow; the rest of the flow, the gates and the lifecycle are unchanged.
+
+## Affected Product Areas
+
+Elaborating a Product Change with the AI assistant, and the change skill it executes.
+
+## Open Questions
+
+- Should the same accounting apply to `refine-product`, which edits a live change through an interview, or only to the first elaboration?
+
+## Product Acceptance
+
+A reader of the accepted definition can tell that a change elaborated with the AI assistant lists the Structured Behaviours of what it touches, proposes one per new or changed outcome or records why not, splits variants, names the tests as leads, keeps undecided cases out of drift, and that none of this blocks validation.
+
+## Out of Scope
+
+A validation diagnostic for changes without Structured Behaviours, generating tests or `.feature` files from Structured Behaviours, the pull request report, and the format of test citations, which belong to other changes.
