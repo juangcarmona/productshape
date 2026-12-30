@@ -13,7 +13,7 @@ ProductShape kept permanent OpenSpec specs beside its own product model. In Dece
 | Artifacts that a test cites                                    |      0 |    44 |
 | Differences between specs and model that somebody had recorded |      0 |     – |
 
-The first row of the last column matters less than the last row. Every spec cited the model, every citation was valid, and nobody had recorded a single difference.
+The last row is the warning. Every permanent spec cited the model, every citation was valid, and nobody had recorded a single difference.
 
 ## Where the content went
 
