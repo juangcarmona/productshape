@@ -3,10 +3,6 @@
 # Retire one with the retire-spec skill, or see `prodshape specs next`.
 schema: productshape/spec-list/v1
 specs:
-  openspec:changes/source-oriented-repository-layout:
-    openspec/changes/source-oriented-repository-layout/design.md: sha256:1ad7f3383ec48fd6154fd8d92c3141301d0be43e500a10cf77d6f6e4ab241ab9
-    openspec/changes/source-oriented-repository-layout/proposal.md: sha256:be89cb3634482a8d5f45616bda9d9c84eb9bd2d4a555a7b87ff73df04fd735e2
-    openspec/changes/source-oriented-repository-layout/tasks.md: sha256:610e4e0dbb6e2af4cfd1139d29e0771166218602a36c38fbae2234629d67254c
   openspec:cli:
     openspec/specs/cli/spec.md: sha256:461e218848bf0d53601490748ee754452e78174dc8410a61055eea5410a6b671
   openspec:distribution:
