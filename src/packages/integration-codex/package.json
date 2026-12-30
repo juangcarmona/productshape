@@ -1,6 +1,6 @@
 {
   "name": "@prodshape/integration-codex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Codex-compatible (Agent Skills standard) renderer for Product Definition as Code canonical assets.",
   "license": "Apache-2.0",
   "type": "module",

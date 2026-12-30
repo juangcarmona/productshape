@@ -1,5 +1,17 @@
 # @prodshape/integration-speckit
 
+## 0.6.0
+
+### Minor Changes
+
+- 3acbaf4: A repository can keep the product model as its only permanent description of behaviour. `prodshape specs enable` records the OpenSpec and Spec Kit specs that exist, `prodshape specs check` refuses new or changed ones, and the `retire-spec` skill retires them one at a time. Until a repository decides, `doctor` and `integration update` mention its permanent specs.
+
+### Patch Changes
+
+- Updated dependencies [3acbaf4]
+- Updated dependencies [944d4e8]
+  - @prodshape/core@0.34.0
+
 ## 0.5.2
 
 ### Patch Changes
