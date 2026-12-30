@@ -15,7 +15,7 @@ operations:
 
 ## Problem
 
-The change workflow asks the AI assistant to find the artifacts an outcome requires added, modified or removed, and says nothing about Structured Behaviours. The assistant therefore treats them like any other artifact and usually leaves them out: it writes the requirement and forgets the example. The examples are what end-to-end tests are written from and what recorded evidence supports, so a change that leaves them behind leaves its tests checking the old meaning. In a pilot, 9 of the 24 use cases one pull request touched had no Structured Behaviour at all.
+The change workflow asks the AI assistant to find the artifacts an outcome requires added, modified or removed, and says nothing about Structured Behaviours. The assistant therefore treats them like any other artifact and usually leaves them out: it writes the requirement and forgets the example. The examples are what end-to-end tests are written from and what recorded evidence supports, so a change that leaves them behind leaves its tests checking the old meaning. In a pilot, more than a third of the use cases one pull request touched had no Structured Behaviour at all.
 
 ## Intended Product Outcome
 

@@ -16,7 +16,7 @@ operations:
 
 ## Problem
 
-The evidence coverage view reads verification evidence, and nothing in ProductShape produces it: each team writes its own converter from its test framework's results. Those converters can only copy the citations of a test file's sidecar to every test of the file, because the sidecar speaks for the whole file, so one failing test marks every Structured Behaviour of the file as failing. Skipped tests have no place in the evidence contract, so a skipped test and a deleted one look the same. In a pilot, tests cited 6 of 241 Structured Behaviours, and the team had to build converters for Playwright and Visual Studio results before the view showed anything.
+The evidence coverage view reads verification evidence, and nothing in ProductShape produces it: each team writes its own converter from its test framework's results. Those converters can only copy the citations of a test file's sidecar to every test of the file, because the sidecar speaks for the whole file, so one failing test marks every Structured Behaviour of the file as failing. Skipped tests have no place in the evidence contract, so a skipped test and a deleted one look the same. In a pilot, tests cited only a few percent of the Structured Behaviours, and the team had to build converters for Playwright and Visual Studio results before the view showed anything.
 
 ## Intended Product Outcome
 

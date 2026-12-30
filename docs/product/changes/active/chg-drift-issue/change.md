@@ -14,7 +14,7 @@ operations:
 
 ## Problem
 
-A consumer records product-definition drift with a marker, and the drift listing shows every marker to the product owner. Nothing says who will act on it. In a pilot with about 850 artifacts, 47 drift markers were recorded and one of them described a real defect that no ticket carried; it was found again by reading the code. Recording drift reaches a reader, but it does not reach anyone's work.
+A consumer records product-definition drift with a marker, and the drift listing shows every marker to the product owner. Nothing says who will act on it. In a pilot, one recorded drift marker described a real defect that no ticket carried; it was found again later by reading the code. Recording drift reaches a reader, but it does not reach anyone's work.
 
 ## Intended Product Outcome
 

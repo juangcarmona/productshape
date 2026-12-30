@@ -38,7 +38,7 @@ The reasoning the contract does not carry stays in the body, as `UC-RECOVER` alr
 
 ## Rationale
 
-A citation pins an artifact by a digest of the whole file. A label in the body therefore ties every citation of the artifact to bookkeeping about where a claim came from: correcting a source, or removing a label once its claim is confirmed, makes every citation stale although the meaning did not change. In a pilot, inline notes naming one retired spec were found in 89 model files, so retiring that spec would have sent the citations of all 89 stale for no change of meaning.
+A citation pins an artifact by a digest of the whole file. A label in the body therefore ties every citation of the artifact to bookkeeping about where a claim came from: correcting a source, or removing a label once its claim is confirmed, makes every citation stale although the meaning did not change. In a pilot, inline notes naming one spec were found in dozens of model files, so retiring that spec would have sent all their citations stale for no change of meaning.
 
 The labels are still worth writing during recovery. The engineer reviewing the initial change needs to see which claims were observed and which inferred, and nobody cites a candidate before it is accepted, so the labels cost nothing there. Classifying them at handover is the point where they stop being free.
 

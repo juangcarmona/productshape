@@ -51,13 +51,13 @@ Conversion is read-only for the repository except for the two files it writes, M
 
 ## Rationale
 
-The PDaC evidence contract already carries one result per test, each with its own citations. What was missing was a way to say which test checks which artifact: a citation sidecar speaks for a whole file, so a converter could only copy every citation of the file to every test, and one failing test then marked every Structured Behaviour of the file as failing. In a pilot, tests cited 6 of 241 Structured Behaviours.
+The PDaC evidence contract already carries one result per test, each with its own citations. What was missing was a way to say which test checks which artifact: a citation sidecar speaks for a whole file, so a converter could only copy every citation of the file to every test, and one failing test then marked every Structured Behaviour of the file as failing. In a pilot, tests cited only a few percent of the Structured Behaviours.
 
 Splitting the work keeps both contracts as they are. The sidecar keeps the digest, which only the author can pin; the test's own metadata names the artifacts by identifier, which the framework writes into its result file. Neither contract changes, and a test that declares nothing behaves as before.
 
 The identity rules come from what breaks in practice: display names change and carry argument values, a class can span several files, and one test can run in several browser projects. Failing a parameterised method on any case keeps one failing case from hiding behind passing ones.
 
-The run summary is separate because the PDaC evidence contract is closed: it has no place for skipped tests, the environment or the tests found, and this change does not touch the specification. Without it, a skipped test and a deleted test look the same, and skipping a failing test would turn a failure into silence. In the pilot, 267 of 469 infrastructure tests were skipped when no database was available; the environment is what tells that apart from untested behaviour. If the summary proves useful, its content is evidence for a later proposal to the specification.
+The run summary is separate because the PDaC evidence contract is closed: it has no place for skipped tests, the environment or the tests found, and this change does not touch the specification. Without it, a skipped test and a deleted test look the same, and skipping a failing test would turn a failure into silence. In the pilot, more than half of one suite's tests were skipped when no database was available; the environment is what tells that apart from untested behaviour. If the summary proves useful, its content is evidence for a later proposal to the specification.
 
 ## Acceptance Scenarios
 

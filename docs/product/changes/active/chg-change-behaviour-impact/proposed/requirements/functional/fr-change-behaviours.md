@@ -37,7 +37,7 @@ This is guidance for the assistant. A change without a Structured Behaviour MUST
 
 Structured Behaviours are the part of the definition a test can check outcome by outcome, so they are where end-to-end tests come from and where recorded evidence lands. A change that alters behaviour and leaves its examples untouched leaves the tests that cite them checking the old meaning, and the citations going stale is the only signal. Asking the assistant to account for them while it elaborates the change puts the question where the decision is made.
 
-In a pilot, 9 of 24 use cases a pull request touched had no Structured Behaviour at all, and a defect hid in a behaviour whose example said nothing about which day a monthly rule falls on while its weekly test passed. One example per variant lets a test cite exactly what it checks, and an uncited variant then shows as untested.
+In a pilot, more than a third of the use cases a pull request touched had no Structured Behaviour at all, and a defect hid in a behaviour whose example said nothing about which day a monthly rule falls on while its weekly test passed. One example per variant lets a test cite exactly what it checks, and an uncited variant then shows as untested.
 
 The rule is guidance and not a diagnostic because whether an outcome deserves an example is a judgement about meaning. Deterministic tools enforce structure, the assistant does the understanding, humans decide; a warning on every change without an example would be noise on the changes that rightly have none.
 
