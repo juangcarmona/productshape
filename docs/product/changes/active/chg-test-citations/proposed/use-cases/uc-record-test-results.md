@@ -1,0 +1,57 @@
+---
+id: UC-RECORD-TEST-RESULTS
+type: use-case
+title: Record test results as verification evidence, one result per test
+status: draft
+primary-actor: ACT-PRODUCT-ENGINEER
+supporting-actors:
+  - ACT-REPOSITORY-MAINTAINER
+bounded-context: BC-DELIVERY-INTEGRATION
+governed-by:
+  - BR-SDD
+  - BR-CANONICAL
+  - BR-MUTATION
+uses-terms:
+  - TERM-CITATION
+  - TERM-PRODUCT-ARTIFACT
+---
+
+## Goal
+
+Verification evidence in which each test result supports exactly the product artifacts that test checks, taken from the result files a test framework already writes, together with a record of the tests that were found, skipped or not run, so a reader can tell a test that did not run from a test that is gone.
+
+## Trigger
+
+A test suite has run, usually in continuous integration, and the Product Engineer wants its results to count as evidence for the Structured Behaviours and requirements its tests cite.
+
+## Preconditions
+
+- The product model is loaded and valid.
+- The test files cite product artifacts from their citation sidecars, at digests read from the model.
+- The test framework wrote its result file: a JUnit XML file, a Visual Studio test results (`.trx`) file or a Playwright report.
+
+## Main Flow
+
+1. Where a test file holds tests of different behaviours, each test declares which of its file's cited artifacts it checks, by identifier, in its framework's own test metadata.
+2. The engineer converts the result file into evidence, naming the framework and where the citation sidecars are.
+3. For each test, the product takes the test's identity from the result file, its outcome, and the citations of its file that the test declares; a test that declares none receives every citation of its file, marked as a file-level citation.
+4. The product writes a verification evidence document that conforms to the PDaC contract, and beside it a run summary with the tests found, the tests skipped or not run with their reason, and the environment of the run.
+5. The engineer passes the evidence and the run summary to the evidence coverage view or to the pull request report.
+
+## Alternative Flows
+
+- No test declares its artifacts: every result is a file-level citation, as before this use case existed, and the evidence says so.
+- A cited artifact is no longer in any test's declaration and no test of the file ran: the run summary reports the citation and no result supports it.
+- No run summary is passed to a view: the view says it cannot tell a skipped test from a missing one.
+
+## Failure Conditions
+
+- The result file cannot be read or is not of the named framework: nothing is written and the reason is reported.
+- A test declares an artifact its file does not cite: nothing is written for that test's declaration and the mismatch is reported, because the digest belongs to the sidecar.
+- Two results share one identity: nothing is written and both are reported.
+
+## Postconditions
+
+- The evidence document conforms to the PDaC verification evidence contract, which this use case does not change.
+- No test file, sidecar or product artifact was modified.
+- The evidence and the run summary record what ran, not that the behaviour is implemented.

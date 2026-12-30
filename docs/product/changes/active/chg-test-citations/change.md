@@ -1,0 +1,50 @@
+---
+id: CHG-TEST-CITATIONS
+type: product-change
+title: Record test results per test, with the artifacts each test checks
+status: draft
+base-revision: 'ef05aa9'
+operations:
+  add:
+    - UC-RECORD-TEST-RESULTS
+    - FR-TEST-RESULTS
+    - SB-FAILING-TEST-AFFECTS-ITS-OWN
+    - SB-SKIPPED-TEST-NO-RESULT
+  modify: []
+  remove: []
+---
+
+## Problem
+
+The evidence coverage view reads verification evidence, and nothing in ProductShape produces it: each team writes its own converter from its test framework's results. Those converters can only copy the citations of a test file's sidecar to every test of the file, because the sidecar speaks for the whole file, so one failing test marks every Structured Behaviour of the file as failing. Skipped tests have no place in the evidence contract, so a skipped test and a deleted one look the same. In a pilot, tests cited 6 of 241 Structured Behaviours, and the team had to build converters for Playwright and Visual Studio results before the view showed anything.
+
+## Intended Product Outcome
+
+ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and only a clean first pass counts as passed. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported apart from one that did not run.
+
+## Rationale
+
+The PDaC evidence contract already allows one result per test with its own citations, so per-test evidence needs no specification change; only the way to say which test checks what was missing. Splitting it keeps both contracts: the author pins the digest in the sidecar, and the test names the artifact in metadata its framework already writes into the result file. A test that declares nothing behaves exactly as before.
+
+The run summary is a ProductShape file and not part of the evidence because the evidence contract is closed and this change leaves the specification alone. If the summary proves its value, it is the data for a later proposal to PDaC.
+
+Converters are part of the product, not of each team, because every team was building the same ones, with the same mistakes: reading display names as identities, counting retried tests as passes and copying file citations to every test.
+
+## Affected Product Areas
+
+Delivery integration: turning test results into verification evidence, the guidance the OpenSpec and Spec Kit integrations and the binding skill give about citing from tests, and the evidence coverage view, which reads the evidence without any change to its states.
+
+## Open Questions
+
+- What is the command called, and does it belong under `evidence` with the coverage view?
+- What is the name of the state for a citation whose test is gone?
+- Is a declaration in test metadata enough for teams whose framework has no tags or traits, or do they need another carrier?
+- Should the run summary also record which tests were found but carry no citation, as leads for binding?
+
+## Product Acceptance
+
+A reader of the accepted definition can tell which frameworks are converted, where a citation's digest comes from, how a test narrows its file's citations, how identity is formed per framework, how each outcome maps, that skipped tests produce no result and appear in the run summary, and that the evidence contract is unchanged.
+
+## Out of Scope
+
+Any change to the PDaC verification evidence contract or the sidecar contract, running tests, a score or merge gate, mutation testing, and the pull request report, which reads this change's output and belongs to another change.
