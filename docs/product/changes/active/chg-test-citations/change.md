@@ -20,13 +20,15 @@ The evidence coverage view reads verification evidence, and nothing in ProductSh
 
 ## Intended Product Outcome
 
-ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and only a clean first pass counts as passed. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported apart from one that did not run.
+ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and only a clean first pass counts as passed. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported apart from one that did not run.
 
 ## Rationale
 
 The PDaC evidence contract already allows one result per test with its own citations, so per-test evidence needs no specification change; only the way to say which test checks what was missing. Splitting it keeps both contracts: the author pins the digest in the sidecar, and the test names the artifact in metadata its framework already writes into the result file. A test that declares nothing behaves exactly as before.
 
 The run summary is a ProductShape file and not part of the evidence because the evidence contract is closed and this change leaves the specification alone. If the summary proves its value, it is the data for a later proposal to PDaC.
+
+Decided in review: the command is `prodshape evidence record`, beside `evidence coverage`, because the product already calls what it reads recorded test results; `import` would suggest that evidence enters the model.
 
 Converters are part of the product, not of each team, because every team was building the same ones, with the same mistakes: reading display names as identities, counting retried tests as passes and copying file citations to every test.
 
@@ -36,7 +38,6 @@ Delivery integration: turning test results into verification evidence, the guida
 
 ## Open Questions
 
-- What is the command called, and does it belong under `evidence` with the coverage view?
 - What is the name of the state for a citation whose test is gone?
 - Is a declaration in test metadata enough for teams whose framework has no tags or traits, or do they need another carrier?
 - Should the run summary also record which tests were found but carry no citation, as leads for binding?

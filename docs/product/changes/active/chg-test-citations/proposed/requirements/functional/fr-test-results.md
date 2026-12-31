@@ -35,7 +35,7 @@ verification:
 
 ## Requirement
 
-The product MUST convert the result files of common test frameworks into verification evidence: at least JUnit XML, Visual Studio test results (`.trx`) and Playwright reports. The evidence document MUST conform to the PDaC verification evidence contract without additions.
+The product MUST provide `prodshape evidence record`, which converts the result files of common test frameworks into verification evidence: at least JUnit XML, Visual Studio test results (`.trx`) and Playwright reports. The evidence document MUST conform to the PDaC verification evidence contract without additions.
 
 **Which artifacts a result cites.** The digest of a citation MUST come from the citation sidecar beside the test file, because the author pins it when they decide what the test checks; the product MUST NOT read the digest from the model when it converts results, or a citation could never go stale. A test MAY declare which artifacts of its file's sidecar it checks, by identifier only, in its framework's own test metadata, such as a trait or a tag. A result MUST then cite exactly the sidecar entries its test declares. A test that declares nothing MUST cite every entry of its file's sidecar, and the evidence MUST mark those citations as file-level. A declaration of an artifact the sidecar does not cite MUST be reported and MUST NOT produce a citation.
 

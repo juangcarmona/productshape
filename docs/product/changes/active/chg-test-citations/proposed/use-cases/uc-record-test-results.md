@@ -33,7 +33,7 @@ A test suite has run, usually in continuous integration, and the Product Enginee
 ## Main Flow
 
 1. Where a test file holds tests of different behaviours, each test declares which of its file's cited artifacts it checks, by identifier, in its framework's own test metadata.
-2. The engineer converts the result file into evidence, naming the framework and where the citation sidecars are.
+2. The engineer runs `prodshape evidence record` on the result file, naming the framework and where the citation sidecars are.
 3. For each test, the product takes the test's identity from the result file, its outcome, and the citations of its file that the test declares; a test that declares none receives every citation of its file, marked as a file-level citation.
 4. The product writes a verification evidence document that conforms to the PDaC contract, and beside it a run summary with the tests found, the tests skipped or not run with their reason, and the environment of the run.
 5. The engineer passes the evidence and the run summary to the evidence coverage view or to the pull request report.
