@@ -19,7 +19,7 @@ The change workflow asks the AI assistant to find the artifacts an outcome requi
 
 ## Intended Product Outcome
 
-Every Product Change the AI assistant elaborates says which Structured Behaviours illustrate what it touches and what happens to each. A new or changed observable outcome arrives with its example, or with an open question that says why it has none. Variants get one example each. The tests that cite the affected examples are named as leads. A case an example leaves undecided becomes an open question of a change, never drift. Nothing of this is a validation rule: a change without an example still validates.
+Every Product Change the AI assistant elaborates or refines says which Structured Behaviours illustrate what it touches and what happens to each. A new or changed observable outcome arrives with its example, or with an open question that says why it has none. Variants get one example each. The tests that cite the affected examples are named as leads. A case an example leaves undecided becomes an open question of a change, never drift. Nothing of this is a validation rule: a change without an example still validates.
 
 ## Rationale
 
@@ -27,15 +27,17 @@ Structured Behaviours are the part of the definition that is checkable outcome b
 
 It stays guidance because whether an outcome needs an example is a judgement about meaning, and a warning on every change without one would be noise on the changes that rightly have none. If the guidance proves too weak in practice, a later change can propose a diagnostic with that evidence.
 
+Decided in review: the accounting also applies when `refine-product` edits a live change, because an interview answer can alter an outcome as much as the first draft can.
+
 The modified `UC-CHANGE` changes only steps 2 and 3 of its main flow; the rest of the flow, the gates and the lifecycle are unchanged.
 
 ## Affected Product Areas
 
-Elaborating a Product Change with the AI assistant, and the change skill it executes.
+Elaborating and refining a Product Change with the AI assistant, and the change and refine skills it executes.
 
 ## Open Questions
 
-- Should the same accounting apply to `refine-product`, which edits a live change through an interview, or only to the first elaboration?
+None.
 
 ## Product Acceptance
 

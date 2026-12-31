@@ -1,7 +1,7 @@
 ---
 id: FR-CHANGE-BEHAVIOURS
 type: functional-requirement
-title: Account for Structured Behaviours in every Product Change the AI assistant elaborates
+title: Account for Structured Behaviours in every Product Change the AI assistant elaborates or refines
 status: draft
 derived-from:
   - UC-CHANGE
@@ -19,11 +19,13 @@ verification:
     scenario: A case an existing Structured Behaviour leaves undecided is recorded as an open question of the change that modifies it, and never as drift
   - id: S6
     scenario: A change without any Structured Behaviour still validates, and no diagnostic reports it
+  - id: S7
+    scenario: When an answer given while refining a live change alters an observable outcome, the AI assistant updates or proposes the Structured Behaviour for it in the same change
 ---
 
 ## Requirement
 
-When the AI assistant elaborates a Product Change, it MUST account for the Structured Behaviours of what the change touches. For each artifact the change adds, modifies or removes, the assistant MUST list the Structured Behaviours that illustrate it, using the product graph, and MUST say for each one whether it stays as it is, is modified by the change, is removed by the change, or no longer holds and needs a decision. A Structured Behaviour the change modifies or removes MUST be under the matching operation, with its complete proposed artifact for a modification.
+When the AI assistant elaborates a Product Change, or refines a live one through an interview, it MUST account for the Structured Behaviours of what the change touches. In a refinement, this applies to every answer that adds or alters an observable outcome or the set of artifacts the change touches. For each artifact the change adds, modifies or removes, the assistant MUST list the Structured Behaviours that illustrate it, using the product graph, and MUST say for each one whether it stays as it is, is modified by the change, is removed by the change, or no longer holds and needs a decision. A Structured Behaviour the change modifies or removes MUST be under the matching operation, with its complete proposed artifact for a modification.
 
 For each observable outcome the change adds or alters, the change MUST carry a proposed Structured Behaviour that makes it concrete, or an open question that names the outcome and says why it has no example yet. Where a behaviour differs by variant, such as a rule that applies daily, weekly, monthly or yearly, the assistant MUST propose one Structured Behaviour per variant rather than one that covers them all.
 
@@ -47,4 +49,5 @@ An undecided case is kept out of drift because drift counts disagreements betwee
 
 - A change modifies a business rule that two Structured Behaviours illustrate. The assistant lists both, proposes a modified version of the one the new rule contradicts and says the other stays as it is.
 - A change adds a monthly variant to a repeating rule. The assistant proposes one Structured Behaviour for the monthly case, next to the existing weekly one.
+- While a live change is refined, the engineer answers that a refund window is 14 days instead of 30. The assistant modifies the Structured Behaviour that stated 30 days in the same change.
 - A change adds an outcome nobody can state an example for yet. The change carries an open question naming the outcome, and it validates.
