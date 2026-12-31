@@ -28,7 +28,7 @@ A test suite has run, usually in continuous integration, and the Product Enginee
 
 - The product model is loaded and valid.
 - The test files cite product artifacts from their citation sidecars, at digests read from the model.
-- The test framework wrote its result file: a JUnit XML file, a Visual Studio test results (`.trx`) file or a Playwright report.
+- The test framework wrote its result file in one of the converted formats. Per-test declarations are read only from a format that carries test metadata.
 
 ## Main Flow
 
@@ -40,6 +40,7 @@ A test suite has run, usually in continuous integration, and the Product Enginee
 
 ## Alternative Flows
 
+- The result file does not carry test metadata: every result cites its whole file, and the run summary says that declarations could not be read.
 - No test declares its artifacts: every result cites its whole file, as before this use case existed, and the run summary says so.
 - A cited artifact is no longer in any test's declaration and no test of the file ran: the run summary reports the citation and no result supports it.
 - No run summary is passed to a view: the view says it cannot tell a skipped test from a missing one.

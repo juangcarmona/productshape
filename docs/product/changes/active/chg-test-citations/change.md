@@ -20,7 +20,7 @@ The evidence coverage view reads verification evidence, and nothing in ProductSh
 
 ## Intended Product Outcome
 
-ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and a pass after a retry is inconclusive. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported as Test not found, apart from one that did not run.
+ProductShape converts JUnit XML, JUnit Open Test Reporting, Visual Studio results, xUnit XML and Playwright JSON reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and where the result format carries that metadata its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and a pass after a retry is inconclusive. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported as Test not found, apart from one that did not run.
 
 ## Rationale
 
@@ -38,6 +38,8 @@ Decided in review: the run summary also marks the tests found that carry no cita
 
 Decided in review: where a result file cannot show retries, its passes stay `passed` and the run summary says that retries could not be detected there. Marking every pass inconclusive would paint a healthy suite as failing, and refusing the file would leave its users without evidence.
 
+Decided in review: per-test declarations are read only from result formats that carry test metadata. Sources suggest that xUnit traits do not reach Visual Studio results and JUnit tags do not reach classic JUnit XML, while the xUnit XML format, JUnit Open Test Reporting and Playwright's JSON report carry them. From the others, results cite their whole file and the run summary says so.
+
 Converters are part of the product, not of each team, because every team was building the same ones, with the same mistakes: reading display names as identities, counting retried tests as passes and copying file citations to every test.
 
 ## Affected Product Areas
@@ -46,7 +48,7 @@ Delivery integration: turning test results into verification evidence, the guida
 
 ## Open Questions
 
-None.
+- Which formats carry test metadata in practice must be confirmed with real output from current versions of each framework before approval: xUnit v3 with Visual Studio results and with its own XML format, JUnit 5 with classic XML and with Open Test Reporting, and Playwright's JSON report.
 
 ## Product Acceptance
 
