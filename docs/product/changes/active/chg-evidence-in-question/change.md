@@ -26,6 +26,8 @@ A recorded pass and an undecided meaning can both be true, and a reader needs bo
 
 Decided in review: the note appears in the evidence coverage view only. The Product Explorer, which shows the same results, stays as it is for now, because carrying the note there touches several of its requirements.
 
+The note shows only what a live change records. In the pilot case, nobody had opened a change, so the note would have shown nothing. It works together with `CHG-CHANGE-BEHAVIOUR-IMPACT`, under which whoever finds a case a Structured Behaviour leaves undecided opens a draft change for it; without that rule, the gap stays invisible here.
+
 Every live change that modifies an entry gets the note, not only those with open questions, because the meaning is about to change either way; the open question is marked because it is the more urgent case. This matches what the pull request report lists as put in question.
 
 ## Affected Product Areas
