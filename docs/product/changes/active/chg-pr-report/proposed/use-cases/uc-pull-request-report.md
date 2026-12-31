@@ -36,9 +36,10 @@ A pull request is opened or updated. Continuous integration, the Product Enginee
 2. The product finds the declared reach: the artifacts that a Product Change in the pull request adds, modifies or removes, and the use cases they derive from.
 3. The product finds the cited reach: the artifacts cited by the code and test files the pull request changes.
 4. For both reaches, reported apart, the product lists the use cases that no Structured Behaviour illustrates, the Structured Behaviours that no test cites, and the Structured Behaviours that a live Product Change modifies, with those whose change has open questions marked apart.
-5. Given evidence for both revisions, the product lists the Structured Behaviours whose evidence changed, including those whose test had a result at the base and is skipped or missing at the head.
-6. The product writes the report as Markdown, as JSON and as a self-contained HTML page, each saying what it cannot see.
-7. The reviewer reads the report beside the pull request, and opens the files and artifacts it names.
+5. For each artifact of the declared reach, the product lists the tests that cite it, as leads to review.
+6. Given evidence for both revisions, the product lists the Structured Behaviours whose evidence changed, including those whose test had a result at the base and is skipped or missing at the head.
+7. The product writes the report as Markdown, as JSON and as a self-contained HTML page, each saying what it cannot see.
+8. The reviewer reads the report beside the pull request, and opens the files and artifacts it names.
 
 ## Alternative Flows
 

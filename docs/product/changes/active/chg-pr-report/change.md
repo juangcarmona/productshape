@@ -21,7 +21,7 @@ A reviewer of a pull request cannot see what it does to the product. `impact --c
 
 ## Intended Product Outcome
 
-One read-only report per pull request, for its base and head. It lists the declared reach, from the Product Changes in the pull request, and the cited reach, from the citations of the changed files, apart. For each it lists the three gaps and the recorded drift without an issue. Given evidence and run summaries for both revisions, it lists what changed, including tests that had a result at the base and are skipped or gone at the head. It comes as Markdown for a comment, JSON for machines and one self-contained HTML page, attachable to the pull request's commit where a hosting service supports it. It gives no state, score or verdict and is never a merge gate.
+One read-only report per pull request, for its base and head. It lists the declared reach, from the Product Changes in the pull request, and the cited reach, from the citations of the changed files, apart. For each it lists the three gaps and the recorded drift without an issue, and for the declared reach the tests to review. Given evidence and run summaries for both revisions, it lists what changed, including tests that had a result at the base and are skipped or gone at the head. It comes as Markdown for a comment, JSON for machines and one self-contained HTML page, attachable to the pull request's commit where a hosting service supports it. It gives no state, score or verdict and is never a merge gate.
 
 ## Rationale
 
@@ -33,6 +33,8 @@ Decided in review: the command is `prodshape review --base <revision> --head <re
 
 Decided in review: a Structured Behaviour is put in question by any live Product Change that modifies it, because its meaning is about to change and its tests may lag behind; those whose change still has open questions are marked apart as the most urgent.
 
+Decided in review: the report includes the tests to review for each artifact of the declared reach, from the same logic as `impact --consumers`, so the reviewer does not run the command per artifact.
+
 Pull request artifacts, now offered by at least one hosting service as files attached to a commit, are a natural place for the HTML page. The product writes files and depends on no service; publishing is documented, not built in.
 
 The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, and the drift list on the issue attribute of `CHG-DRIFT-ISSUE`. Without them, the report says what it cannot see.
@@ -43,7 +45,7 @@ Delivery integration: a new derived report over the product model, its citations
 
 ## Open Questions
 
-- Should the report list the tests a reviewer should read, from `impact --consumers`, or only point to that command?
+None.
 
 ## Product Acceptance
 

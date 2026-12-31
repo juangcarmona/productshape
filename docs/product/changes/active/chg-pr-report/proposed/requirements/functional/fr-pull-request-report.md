@@ -27,6 +27,8 @@ verification:
     scenario: The HTML page opens without a server or a network request, and carries no state, score, percentage or verdict for the pull request
   - id: S9
     scenario: Recorded drift without an issue that the reach touches is listed
+  - id: S10
+    scenario: For each artifact of the declared reach, the tests that cite it are listed as leads to review, with the same reasons as the consumer impact of that artifact
 ---
 
 ## Requirement
@@ -36,6 +38,8 @@ The product MUST provide `prodshape review --base <revision> --head <revision>`,
 **Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach is the artifacts that a Product Change in the pull request adds, modifies or removes, with the use cases they derive from. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
 
 **Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. It MUST also list the recorded drift without an issue on the artifacts of either reach.
+
+**Tests to review.** For each artifact of the declared reach, the report MUST list the tests that cite it or an artifact its change puts in question, with the same grouping and reasons as `prodshape impact <ID> --consumers`. The list MUST present itself as leads: a listed test may need no change, and a test without citations is not listed.
 
 **Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head as Test not found, apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
 
