@@ -21,6 +21,8 @@ verification:
     scenario: A change without any Structured Behaviour still validates, and no diagnostic reports it
   - id: S7
     scenario: When an answer given while refining a live change alters an observable outcome, the AI assistant updates or proposes the Structured Behaviour for it in the same change
+  - id: S8
+    scenario: A case a Structured Behaviour leaves undecided, found while writing a test outside any change, leads to a draft Product Change that modifies that Structured Behaviour and lists the case as an open question
 ---
 
 ## Requirement
@@ -31,7 +33,7 @@ For each observable outcome the change adds or alters, the change MUST carry a p
 
 The assistant MUST report, outside the change, the tests that cite each affected Structured Behaviour, as leads to review and not as the extent of the work.
 
-A case that an existing Structured Behaviour leaves undecided is a gap inside the product model, not a difference between a consumer and the model. The assistant MUST record it as an open question of the change that modifies that Structured Behaviour, and MUST NOT record it as drift.
+A case that an existing Structured Behaviour leaves undecided is a gap inside the product model, not a difference between a consumer and the model. The assistant MUST record it as an open question of the change that modifies that Structured Behaviour, and MUST NOT record it as drift. When the gap is found outside any change, such as while reading code, writing a test or binding consumer documents, the assistant MUST open a draft Product Change that modifies that Structured Behaviour and lists the case under its open questions, linking the ticket that tracks it when one exists. The OpenSpec and Spec Kit integrations and the binding skill MUST direct the consumer to do the same. A draft change decides nothing: it makes the gap visible to every report that shows Structured Behaviours put in question by a live change.
 
 This is guidance for the assistant. A change without a Structured Behaviour MUST still validate, and no diagnostic reports the absence: whether an outcome needs an example is a product decision.
 
@@ -50,4 +52,5 @@ An undecided case is kept out of drift because drift counts disagreements betwee
 - A change modifies a business rule that two Structured Behaviours illustrate. The assistant lists both, proposes a modified version of the one the new rule contradicts and says the other stays as it is.
 - A change adds a monthly variant to a repeating rule. The assistant proposes one Structured Behaviour for the monthly case, next to the existing weekly one.
 - While a live change is refined, the engineer answers that a refund window is 14 days instead of 30. The assistant modifies the Structured Behaviour that stated 30 days in the same change.
+- While writing a test, the author finds that a Structured Behaviour does not say which day a monthly rule falls on. A draft Product Change that modifies that Structured Behaviour is opened with the question, and the behaviour shows as put in question until the change is decided.
 - A change adds an outcome nobody can state an example for yet. The change carries an open question naming the outcome, and it validates.

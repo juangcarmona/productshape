@@ -19,7 +19,7 @@ The change workflow asks the AI assistant to find the artifacts an outcome requi
 
 ## Intended Product Outcome
 
-Every Product Change the AI assistant elaborates or refines says which Structured Behaviours illustrate what it touches and what happens to each. A new or changed observable outcome arrives with its example, or with an open question that says why it has none. Variants get one example each. The tests that cite the affected examples are named as leads. A case an example leaves undecided becomes an open question of a change, never drift. Nothing of this is a validation rule: a change without an example still validates.
+Every Product Change the AI assistant elaborates or refines says which Structured Behaviours illustrate what it touches and what happens to each. A new or changed observable outcome arrives with its example, or with an open question that says why it has none. Variants get one example each. The tests that cite the affected examples are named as leads. A case an example leaves undecided becomes an open question of a change, never drift; when it is found outside any change, while reading code or writing a test, whoever finds it opens a draft change for it. Nothing of this is a validation rule: a change without an example still validates.
 
 ## Rationale
 
@@ -29,11 +29,13 @@ It stays guidance because whether an outcome needs an example is a judgement abo
 
 Decided in review: the accounting also applies when `refine-product` edits a live change, because an interview answer can alter an outcome as much as the first draft can.
 
+Decided in review: an undecided case found outside any change leads to a draft Product Change that modifies the Structured Behaviour and lists the case as an open question. An issue alone would leave the model looking settled, and a new marker would be one more format outside the model.
+
 The modified `UC-CHANGE` changes only steps 2 and 3 of its main flow; the rest of the flow, the gates and the lifecycle are unchanged.
 
 ## Affected Product Areas
 
-Elaborating and refining a Product Change with the AI assistant, and the change and refine skills it executes.
+Elaborating and refining a Product Change with the AI assistant, the change and refine skills it executes, and the guidance the OpenSpec and Spec Kit integrations and the binding skill give when a Structured Behaviour turns out to leave a case undecided.
 
 ## Open Questions
 
