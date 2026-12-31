@@ -23,7 +23,7 @@ A drift marker can name the issue that tracks it, as a URL, an `owner/repo#numbe
 
 ## Rationale
 
-A ticketing system is where a team decides who does what, so the marker points there instead of tracking work itself. The attribute is optional because a marker written before it existed must keep its meaning, and because a check that failed on drift without an issue would teach consumers to record less drift. A request in an agent session is not an issue: if nobody opened a ticket, the drift has no owner, and saying so is the point. Decided in review: a value that matches none of the recognised forms is listed apart rather than accepted, so that a note such as a name or a conversation cannot pass for a ticket; it still never blocks.
+A ticketing system is where a team decides who does what, so the marker points there instead of tracking work itself. The attribute is optional because a marker written before it existed must keep its meaning, and because a check that failed on drift without an issue would teach consumers to record less drift. A request in an agent session is not an issue: if nobody opened a ticket, the drift has no owner, and saying so is the point. Decided in review: a value that matches none of the recognised forms is listed apart rather than accepted, so that a note such as a name or a conversation cannot pass for a ticket; it still never blocks. The name "unrecognised issue" was confirmed in review: it says what the tool knows, without calling the value wrong.
 
 The marker grammar is ProductShape's own, defined in `FR-OPENSPEC`, so this change needs no change to the PDaC specification. The Spec Kit guidance refers to the same marker and listing, so `FR-SPECKIT` gains only the obligation to ask for the issue in its guidance; the marker and the listing stay defined once, in `FR-OPENSPEC`.
 
@@ -37,7 +37,7 @@ None.
 
 ## Product Acceptance
 
-A reader of the accepted definition can tell that a drift marker may name an issue, which forms an issue takes, that a request in an agent session is not one, that the listing shows the drift without an issue apart and that the listing never blocks on it.
+A reader of the accepted definition can tell that a drift marker may name an issue, which forms an issue takes, that a request in an agent session is not one, that the listing shows the drift without an issue apart, that a value in none of the recognised forms is listed apart as an unrecognised issue, and that the listing never blocks on either.
 
 ## Out of Scope
 
