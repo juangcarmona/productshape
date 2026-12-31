@@ -20,13 +20,15 @@ verification:
     scenario: A label that records a decision becomes plain reasoning in the candidate body, without the label
   - id: S6
     scenario: The assistant never moves a label by itself; the engineer confirms each class before the initial change is approved
+  - id: S7
+    scenario: A note the assistant cannot tell apart from a label is listed at handover as a doubt for the engineer
 ---
 
 ## Requirement
 
 During recovery, the AI assistant MAY label each claim in a candidate's body as observed or inferred, so that the engineer reviewing the initial change sees which claim rests on what. These labels are a review aid for the initial change and MUST NOT reach the accepted model.
 
-At handover, the assistant MUST list every per-claim label still in a candidate body and MUST propose one class for each:
+Labels use a fixed vocabulary: `observed`, `inferred` and `decided`. At handover, the assistant MUST search every candidate body for them and MUST list every per-claim label it finds, and MUST also list, as doubts for the engineer, any note it cannot tell apart from a label. The search is the assistant's job, not a deterministic check, because notes are written in prose. For each label it MUST propose one class:
 
 - **Evidence**: the label says where a claim came from. The detail stays in the recovery session record, which already maps evidence to candidates, and the candidate's `provenance` carries its summary. The label leaves the body.
 - **Defect**: the label says the existing system does not do what the claim says. It is proposed as an issue for the engineer to open, and leaves the body.

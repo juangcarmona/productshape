@@ -25,6 +25,8 @@ Per-claim labels are a review aid that lives only while the initial change is un
 
 The labels help the engineer judge a recovered candidate, and nobody cites a candidate before it is accepted, so they cost nothing during review. They become a cost only in the accepted model, where the whole-file digest ties them to every citation. Classifying them at handover keeps their value and removes the cost, without any change to the PDaC specification or to the digest.
 
+Decided in review: finding the labels is the assistant's job, using the fixed vocabulary `observed`, `inferred` and `decided`, and any note it cannot tell apart from a label is listed as a doubt. Labels are written in prose, so a deterministic search would need a fixed syntax that recovered models do not have.
+
 Three classes instead of one move because a defect and a decision are not evidence: moving them into `provenance.source` would lose the defect and flatten the support of many sentences into one string. `UC-RECOVER` already keeps in the body the reasoning the contract does not carry; this change keeps that and only takes the labels out.
 
 ## Affected Product Areas
@@ -33,7 +35,6 @@ Brownfield recovery: the handover of the initial change and what a recovered mod
 
 ## Open Questions
 
-- Should labels follow a fixed form that the tool can list deterministically at handover, or is listing them the assistant's job?
 - A model already accepted with labels in it needs an ordinary Product Change to clean them up, and every citation of the cleaned artifacts goes stale. Should that cleanup wait for a re-pin that can prove only labels changed?
 
 ## Product Acceptance
