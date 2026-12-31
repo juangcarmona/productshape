@@ -31,6 +31,8 @@ Decided in review: `CON-NO-WEB-UI` is widened to permit generated reports under 
 
 Decided in review: the command is `prodshape review --base <revision> --head <revision>`, with evidence and run summaries for each revision as options. It reads the model at both revisions from version control, because the declared and cited reaches need both; it is not named after pull requests, because the product depends on no hosting service.
 
+Decided in review: a Structured Behaviour is put in question by any live Product Change that modifies it, because its meaning is about to change and its tests may lag behind; those whose change still has open questions are marked apart as the most urgent.
+
 Pull request artifacts, now offered by at least one hosting service as files attached to a commit, are a natural place for the HTML page. The product writes files and depends on no service; publishing is documented, not built in.
 
 The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, and the drift list on the issue attribute of `CHG-DRIFT-ISSUE`. Without them, the report says what it cannot see.
@@ -41,7 +43,6 @@ Delivery integration: a new derived report over the product model, its citations
 
 ## Open Questions
 
-- Should Structured Behaviours a live Product Change modifies count as put in question only when the change has open questions, or always?
 - Should the report list the tests a reviewer should read, from `impact --consumers`, or only point to that command?
 
 ## Product Acceptance

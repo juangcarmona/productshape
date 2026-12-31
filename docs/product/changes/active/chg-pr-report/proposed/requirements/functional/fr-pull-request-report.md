@@ -14,7 +14,7 @@ verification:
   - id: S2
     scenario: An artifact in both reaches is listed in each, and no count adds the two reaches together
   - id: S3
-    scenario: Three gaps are listed apart for each reach - use cases without a Structured Behaviour, Structured Behaviours no test cites, and Structured Behaviours a live Product Change with open questions modifies
+    scenario: Three gaps are listed apart for each reach - use cases without a Structured Behaviour, Structured Behaviours no test cites, and Structured Behaviours a live Product Change modifies, with those whose change has an open question marked apart
   - id: S4
     scenario: Given evidence and run summaries for base and head, a Structured Behaviour whose test had a result at the base and is skipped at the head is listed, with the reason the run summary gives
   - id: S5
@@ -35,7 +35,7 @@ The product MUST provide `prodshape review --base <revision> --head <revision>`,
 
 **Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach is the artifacts that a Product Change in the pull request adds, modifies or removes, with the use cases they derive from. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
 
-**Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change with an open question modifies. It MUST also list the recorded drift without an issue on the artifacts of either reach.
+**Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. It MUST also list the recorded drift without an issue on the artifacts of either reach.
 
 **Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head as Test not found, apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
 
