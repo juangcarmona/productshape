@@ -29,6 +29,8 @@ verification:
     scenario: Recorded drift without an issue that the reach touches is listed
   - id: S10
     scenario: For each artifact of the declared reach, the tests that cite it are listed as leads to review, with the same reasons as the consumer impact of that artifact
+  - id: S11
+    scenario: Evidence whose recorded revision is not the base or head it was given for is reported as such, and the environment of each run is shown
 ---
 
 ## Requirement
@@ -41,7 +43,7 @@ The product MUST provide `prodshape review --base <revision> --head <revision>`,
 
 **Tests to review.** For each artifact of the declared reach, the report MUST list the tests that cite it or an artifact its change puts in question, with the same grouping and reasons as `prodshape impact <ID> --consumers`. The list MUST present itself as leads: a listed test may need no change, and a test without citations is not listed.
 
-**Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head as Test not found, apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
+**Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head as Test not found, apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart. The report MUST compare the revision each evidence document records with the base or head it was given for, and MUST say so when they differ rather than compare results of other revisions silently. Given run summaries, it MUST show the environment of each run, so that tests skipped for lack of an environment read as such.
 
 **Formats.** The report MUST be produced as Markdown, short enough for a pull request comment; as deterministic JSON; and as one self-contained HTML page under the rules `CON-NO-WEB-UI` sets for generated reports: no server, no network request, no storage, no input that becomes product knowledge. The same inputs MUST give byte-identical output.
 
