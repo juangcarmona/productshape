@@ -7,6 +7,7 @@ derived-from:
   - UC-PULL-REQUEST-REPORT
   - BR-SDD
   - BR-CANONICAL
+  - BR-MUTATION
   - CON-NO-WEB-UI
 verification:
   - id: S1
@@ -31,15 +32,17 @@ verification:
     scenario: For each artifact of the declared reach, the tests that cite it are listed as leads to review, with the same reasons as the consumer impact of that artifact
   - id: S11
     scenario: Evidence whose recorded revision is not the base or head it was given for is reported as such, and the environment of each run is shown
+  - id: S12
+    scenario: Without named test paths the report lists no Structured Behaviours as uncited by tests and says why, and it writes a file only when the caller names one
 ---
 
 ## Requirement
 
-The product MUST provide `prodshape review --base <revision> --head <revision>`, a read-only report for a pull request or any pair of revisions. It reads the product model at both revisions from version control and accepts verification evidence and run summaries for each revision as options. It MUST NOT change any file of the repository.
+The product MUST provide `prodshape review --base <revision> --head <revision>`, a read-only report for a pull request or any pair of revisions. It reads the product model at both revisions from version control and accepts verification evidence and run summaries for each revision, and the code and test paths, as options. It writes the report to standard output, or to a file only when the caller names one; the HTML page always needs a named file. Writing that file is a repository mutation under `BR-MUTATION`, and the report MUST NOT change any other file.
 
 **Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach has two parts, each marked: the artifacts the product diff between the base and the head model changes, which is what the pull request effectively changes, including a change it applies; and the artifacts that a live Product Change the pull request adds or edits would add, modify or remove, which is what it intends without having applied it yet. Both include the use cases the artifacts relate to. The product diff is computed from the two models and never read off a change's operations, because the two can legitimately differ. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
 
-**Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. It MUST also list the recorded drift without an issue on the artifacts of either reach.
+**Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. Which citing files are tests comes from the test paths the caller names, as for `prodshape impact <ID> --consumers`; without them the report MUST NOT list Structured Behaviours that no test cites, and MUST say that it could not tell tests from other code. It MUST also list the recorded drift without an issue on the artifacts of either reach.
 
 **Tests to review.** For each artifact of the declared reach, the report MUST list the tests that cite it or an artifact its change puts in question, with the same grouping and reasons as `prodshape impact <ID> --consumers`. The list MUST present itself as leads: a listed test may need no change, and a test without citations is not listed.
 
