@@ -10,7 +10,7 @@ derived-from:
   - CON-NO-WEB-UI
 verification:
   - id: S1
-    scenario: The declared reach lists the artifacts a Product Change in the pull request adds, modifies or removes and the use cases they derive from, and the cited reach lists the artifacts cited by the changed code and test files, each in its own section
+    scenario: The declared reach lists the artifacts the model diff between base and head changes, and the artifacts that a live Product Change the pull request adds or edits would add, modify or remove, each marked as changed or intended, with the use cases they relate to; and the cited reach lists the artifacts cited by the changed code and test files, each in its own section
   - id: S2
     scenario: An artifact in both reaches is listed in each, and no count adds the two reaches together
   - id: S3
@@ -35,7 +35,7 @@ verification:
 
 The product MUST provide `prodshape review --base <revision> --head <revision>`, a read-only report for a pull request or any pair of revisions. It reads the product model at both revisions from version control and accepts verification evidence and run summaries for each revision as options. It MUST NOT change any file of the repository.
 
-**Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach is the artifacts that a Product Change in the pull request adds, modifies or removes, with the use cases they derive from. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
+**Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach has two parts, each marked: the artifacts the product diff between the base and the head model changes, which is what the pull request effectively changes, including a change it applies; and the artifacts that a live Product Change the pull request adds or edits would add, modify or remove, which is what it intends without having applied it yet. Both include the use cases the artifacts relate to. The product diff is computed from the two models and never read off a change's operations, because the two can legitimately differ. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
 
 **Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. It MUST also list the recorded drift without an issue on the artifacts of either reach.
 
@@ -53,7 +53,7 @@ Publishing the report where a hosting service shows it, such as an artifact atta
 
 A reviewer of a pull request asks what it does to the product, and the answer is spread across the Product Change, the citations of the changed files and the evidence of two runs. Collecting it in one report, attached to the commit it describes, puts it where the review happens.
 
-Two reaches are kept apart because they are different kinds of fact. The declared reach is certain, because a Product Change states its operations; the cited reach is a lead, because a citation is a claim somebody recorded and uncited code is invisible to it. Most pull requests carry no Product Change, so without the cited reach the report would usually be empty; without the declared reach, a definition-only change would show nothing. Adding them together would make a lead look as certain as a declaration.
+Two reaches are kept apart because they are different kinds of fact. The declared reach is certain, because it comes from the model diff or from a change's stated operations; the cited reach is a lead, because a citation is a claim somebody recorded and uncited code is invisible to it. Most pull requests carry no Product Change, so without the cited reach the report would usually be empty; without the declared reach, a definition-only change would show nothing. Adding them together would make a lead look as certain as a declaration.
 
 The three gaps are the ones a pilot found in practice: use cases a pull request touched with no example at all, examples with no test, and examples whose meaning was still undecided while their tests passed. They are listed apart because each calls for different work: writing an example, writing a test, deciding a question.
 
