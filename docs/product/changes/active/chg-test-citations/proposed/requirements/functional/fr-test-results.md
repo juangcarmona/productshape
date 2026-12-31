@@ -39,6 +39,8 @@ verification:
     scenario: From a result file that does not carry test metadata, every result cites its whole file, and the run summary says that declarations could not be read
   - id: S15
     scenario: A test that declares an artifact identifier with a scenario anchor produces a result that cites only that anchored entry of its file's sidecar
+  - id: S16
+    scenario: Conversion can report the two files it would write without writing them, and refuses to overwrite an existing file unless asked explicitly
 ---
 
 ## Requirement
@@ -55,7 +57,7 @@ The product MUST provide `prodshape evidence record`, which converts the result 
 
 **Guidance.** The OpenSpec and Spec Kit integrations and the binding skill MUST direct the consumer to declare, in a test's own metadata, the artifacts that test checks when its file holds tests of different behaviours, and to cite a Structured Behaviour only from a test that checks every outcome it states. A declaration is test metadata the test's author writes, not a code comment.
 
-Conversion is read-only for the repository except for the two files it writes, MUST be deterministic, and MUST say that it records what ran and not that behaviour is implemented.
+Conversion writes only the evidence document and the run summary, at paths the caller names, and is otherwise read-only for the repository. Those writes are repository mutations under `BR-MUTATION`: the paths MUST be contained in the repository, the conversion MUST be able to report what it would write without writing it, and it MUST NOT overwrite an existing file unless the caller asks for it explicitly. Conversion MUST be deterministic, and MUST say that it records what ran and not that behaviour is implemented.
 
 ## Rationale
 
