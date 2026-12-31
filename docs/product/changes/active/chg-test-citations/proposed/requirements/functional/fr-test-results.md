@@ -24,7 +24,7 @@ verification:
   - id: S7
     scenario: A skipped or not-run test produces no result in the evidence and is listed in the run summary with its reason
   - id: S8
-    scenario: A test that passed only after a retry produces an inconclusive result
+    scenario: A test that passed only after a retry produces an inconclusive result, and a result file that cannot show retries produces passed results with a run summary that says so
   - id: S9
     scenario: A citation that no found test carries is reported by the conversion as Test not found, distinct from a skipped test, and the evidence coverage states are unchanged
   - id: S10
@@ -45,7 +45,7 @@ The product MUST provide `prodshape evidence record`, which converts the result 
 
 **Test identity.** The identity of a result MUST survive a change of display name. For Visual Studio results it MUST be the fully qualified class and the method, read from the test method element, never from the test name. For Playwright it MUST be the file, the full title path and the project; results of different projects MUST stay apart. For JUnit XML it MUST be the test case's class name and name. Some producers write a display name there instead of the method; when the file cannot tell one from the other, the run summary MUST say that the identity of that file's results may not survive a rename, rather than present it as stable. A parameterised test MUST produce one result for its method that fails when any case fails; its cases MUST NOT be results of their own, and the run summary MUST keep the outcome of each case.
 
-**Outcomes.** Only a test that passed on its first run MAY produce `passed`. A failure or error MUST produce `failed`. A test that passed only after a retry MUST produce `inconclusive`. A skipped or not-run test MUST produce no result.
+**Outcomes.** A test that passed only after a retry MUST produce `inconclusive`, and otherwise a passed test produces `passed`. A failure or error MUST produce `failed`. A skipped or not-run test MUST produce no result. When a result file cannot tell a pass after a retry from a clean pass, its passed tests produce `passed`, and the run summary MUST say that retries could not be detected in that file, so a reader knows that a pass there may hide a flaky test.
 
 **Run summary.** Beside the evidence, the product MUST write a run summary in a separate file with its own versioned schema: the identity of every test found, every test skipped or not run with the reason the framework gives, the environment the framework reports, the results cited at file level, the outcome of each case of a parameterised test, and the tests found that carry no citation, marked as leads for binding and not as a defect. A citation in a sidecar that no found test carries MUST be reported by the conversion, and by any report that reads the run summary, in a state of its own named Test not found, distinct from a skipped test, because a test that is gone and a test that did not run call for different action. The coverage states of the evidence coverage view are defined by the specification and MUST NOT change. Views that read the run summary MUST say so when it is absent, and MUST NOT then claim to tell a skipped test from a missing one.
 

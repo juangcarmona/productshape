@@ -20,7 +20,7 @@ The evidence coverage view reads verification evidence, and nothing in ProductSh
 
 ## Intended Product Outcome
 
-ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and only a clean first pass counts as passed. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported as Test not found, apart from one that did not run.
+ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and a pass after a retry is inconclusive. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported as Test not found, apart from one that did not run.
 
 ## Rationale
 
@@ -35,6 +35,8 @@ Decided in review: a citation whose test no run finds is in the state Test not f
 Decided in review: a framework without test metadata needs no other carrier. Its tests cite their whole file, as today, and a team that needs precision puts one test per file. A separate map would be one more source to keep in step, and an identifier in a test name is a mention, not a citation.
 
 Decided in review: the run summary also marks the tests found that carry no citation, as leads for binding, because linking tests to the model is where the pilot was weakest.
+
+Decided in review: where a result file cannot show retries, its passes stay `passed` and the run summary says that retries could not be detected there. Marking every pass inconclusive would paint a healthy suite as failing, and refusing the file would leave its users without evidence.
 
 Converters are part of the product, not of each team, because every team was building the same ones, with the same mistakes: reading display names as identities, counting retried tests as passes and copying file citations to every test.
 
