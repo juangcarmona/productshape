@@ -37,6 +37,8 @@ Decided in review: the report includes the tests to review for each artifact of 
 
 The declared reach includes the product diff, not only the operations of live changes, because a pull request that applies a change archives it, and what effectively changed can differ from what the change intended.
 
+Decided in review: an example is a Structured Behaviour or a verification scenario with an `id`, as `CHG-CHANGE-BEHAVIOUR-IMPACT` allows for variants. Counting Structured Behaviours alone would report a use case covered by anchored scenarios as a gap.
+
 Pull request artifacts, now offered by at least one hosting service as files attached to a commit, are a natural place for the HTML page. The product writes files and depends on no service; publishing is documented, not built in.
 
 The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, the drift list on the issue attribute of `CHG-DRIFT-ISSUE`, and the Structured Behaviours put in question on the draft changes that `CHG-CHANGE-BEHAVIOUR-IMPACT` asks for when a case is found undecided. Without them, the report says what it cannot see.

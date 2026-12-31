@@ -35,7 +35,7 @@ A pull request is opened or updated. Continuous integration, the Product Enginee
 1. The actor runs `prodshape review` with a base and a head revision, the code and test paths, and the evidence and run summaries of each when it has them.
 2. The product finds the declared reach: the artifacts the product diff between base and head changes, and the artifacts that a live Product Change added or edited by the pull request intends to add, modify or remove, each marked, with the use cases they relate to.
 3. The product finds the cited reach: the artifacts cited by the code and test files the pull request changes.
-4. For both reaches, reported apart, the product lists the use cases that no Structured Behaviour illustrates, the Structured Behaviours that no test cites, and the Structured Behaviours that a live Product Change modifies, with those whose change has open questions marked apart.
+4. For both reaches, reported apart, the product lists the use cases without any example, the examples that no test cites, and the examples that a live Product Change modifies, with those whose change has open questions marked apart. An example is a Structured Behaviour or a verification scenario with an id.
 5. For each artifact of the declared reach, the product lists the tests that cite it, as leads to review.
 6. Given evidence for both revisions, the product lists the Structured Behaviours whose evidence changed, including those whose test had a result at the base and is skipped or missing at the head.
 7. The product writes the report as Markdown, as JSON and as a self-contained HTML page, each saying what it cannot see.
@@ -47,7 +47,7 @@ A pull request is opened or updated. Continuous integration, the Product Enginee
 - The pull request applies a Product Change: the declared reach shows what the product diff changed, which may differ from what the archived change intended.
 - No evidence is given: the report lists the gaps and says that it compares no evidence.
 - No run summary is given: the report says it cannot tell a skipped test from a missing one.
-- No test paths are given: the report does not list Structured Behaviours without a test and says that it could not tell tests from other code.
+- No test paths are given: the report does not list examples without a test and says that it could not tell tests from other code.
 
 ## Failure Conditions
 

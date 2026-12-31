@@ -15,7 +15,7 @@ verification:
   - id: S2
     scenario: An artifact in both reaches is listed in each, and no count adds the two reaches together
   - id: S3
-    scenario: Three gaps are listed apart for each reach - use cases without a Structured Behaviour, Structured Behaviours no test cites, and Structured Behaviours a live Product Change modifies, with those whose change has an open question marked apart
+    scenario: Three gaps are listed apart for each reach - use cases without any example, examples no test cites, and examples a live Product Change modifies, with those whose change has an open question marked apart; an example is a Structured Behaviour or a verification scenario with an id
   - id: S4
     scenario: Given evidence and run summaries for base and head, a Structured Behaviour whose test had a result at the base and is skipped at the head is listed, with the reason the run summary gives
   - id: S5
@@ -33,7 +33,7 @@ verification:
   - id: S11
     scenario: Evidence whose recorded revision is not the base or head it was given for is reported as such, and the environment of each run is shown
   - id: S12
-    scenario: Without named test paths the report lists no Structured Behaviours as uncited by tests and says why, and it writes a file only when the caller names one
+    scenario: Without named test paths the report lists no examples as uncited by tests and says why, and it writes a file only when the caller names one
 ---
 
 ## Requirement
@@ -42,7 +42,7 @@ The product MUST provide `prodshape review --base <revision> --head <revision>`,
 
 **Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach has two parts, each marked: the artifacts the product diff between the base and the head model changes, which is what the pull request effectively changes, including a change it applies; and the artifacts that a live Product Change the pull request adds or edits would add, modify or remove, which is what it intends without having applied it yet. Both include the use cases the artifacts relate to. The product diff is computed from the two models and never read off a change's operations, because the two can legitimately differ. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
 
-**Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. Which citing files are tests comes from the test paths the caller names, as for `prodshape impact <ID> --consumers`; without them the report MUST NOT list Structured Behaviours that no test cites, and MUST say that it could not tell tests from other code. It MUST also list the recorded drift without an issue on the artifacts of either reach.
+**Gaps.** An example is an active or draft Structured Behaviour, or a verification scenario with an `id` in an active or draft requirement. For each reach, the report MUST list apart: the use cases that have no example, neither a Structured Behaviour that illustrates them nor a scenario with an `id` in a requirement derived from them; the examples that no test cites, a scenario counting as cited only through a citation with its anchor; and the examples that a live Product Change modifies, marking apart those whose change has an open question, because their meaning is still undecided. Which citing files are tests comes from the test paths the caller names, as for `prodshape impact <ID> --consumers`; without them the report MUST NOT list examples that no test cites, and MUST say that it could not tell tests from other code. It MUST also list the recorded drift without an issue on the artifacts of either reach.
 
 **Tests to review.** For each artifact of the declared reach, the report MUST list the tests that cite it or an artifact its change puts in question, with the same grouping and reasons as `prodshape impact <ID> --consumers`. The list MUST present itself as leads: a listed test may need no change, and a test without citations is not listed.
 
@@ -60,7 +60,7 @@ A reviewer of a pull request asks what it does to the product, and the answer is
 
 Two reaches are kept apart because they are different kinds of fact. The declared reach is certain, because it comes from the model diff or from a change's stated operations; the cited reach is a lead, because a citation is a claim somebody recorded and uncited code is invisible to it. Most pull requests carry no Product Change, so without the cited reach the report would usually be empty; without the declared reach, a definition-only change would show nothing. Adding them together would make a lead look as certain as a declaration.
 
-The three gaps are the ones a pilot found in practice: use cases a pull request touched with no example at all, examples with no test, and examples whose meaning was still undecided while their tests passed. They are listed apart because each calls for different work: writing an example, writing a test, deciding a question.
+The three gaps are the ones a pilot found in practice: use cases a pull request touched with no example at all, examples with no test, and examples whose meaning was still undecided while their tests passed. A scenario with an `id` counts as an example because a test can cite it precisely by its anchor; a scenario without one cannot be cited precisely, so it does not count. They are listed apart because each calls for different work: writing an example, writing a test, deciding a question.
 
 Comparing with the base exists because a skipped test produces no evidence, so skipping a failing test would otherwise turn a failure into silence.
 
