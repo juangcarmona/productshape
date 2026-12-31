@@ -33,6 +33,8 @@ verification:
     scenario: Converting the same result file twice gives byte-identical evidence and run summary, and no test file, sidecar or artifact changes
   - id: S12
     scenario: The run summary marks the tests found that carry no citation as leads for binding
+  - id: S13
+    scenario: A JUnit XML test identity uses the test case's class name and name, and the run summary says so when that name may be a display name
 ---
 
 ## Requirement
@@ -41,7 +43,7 @@ The product MUST provide `prodshape evidence record`, which converts the result 
 
 **Which artifacts a result cites.** The digest of a citation MUST come from the citation sidecar beside the test file, because the author pins it when they decide what the test checks; the product MUST NOT read the digest from the model when it converts results, or a citation could never go stale. A test MAY declare which artifacts of its file's sidecar it checks, by identifier only, in its framework's own test metadata, such as a trait or a tag. A result MUST then cite exactly the sidecar entries its test declares. A test that declares nothing MUST cite every entry of its file's sidecar, and the run summary MUST mark that result as cited at file level; the evidence document has no place for that mark. A declaration of an artifact the sidecar does not cite MUST be reported and MUST NOT produce a citation. A framework without test metadata needs no other carrier: its tests cite their whole file, and one test per file gives the same precision.
 
-**Test identity.** The identity of a result MUST survive a change of display name. For Visual Studio results it MUST be the fully qualified class and the method, read from the test method element, never from the test name. For Playwright it MUST be the file, the full title path and the project; results of different projects MUST stay apart. A parameterised test MUST produce one result for its method that fails when any case fails; its cases MUST NOT be results of their own, and the run summary MUST keep the outcome of each case.
+**Test identity.** The identity of a result MUST survive a change of display name. For Visual Studio results it MUST be the fully qualified class and the method, read from the test method element, never from the test name. For Playwright it MUST be the file, the full title path and the project; results of different projects MUST stay apart. For JUnit XML it MUST be the test case's class name and name. Some producers write a display name there instead of the method; when the file cannot tell one from the other, the run summary MUST say that the identity of that file's results may not survive a rename, rather than present it as stable. A parameterised test MUST produce one result for its method that fails when any case fails; its cases MUST NOT be results of their own, and the run summary MUST keep the outcome of each case.
 
 **Outcomes.** Only a test that passed on its first run MAY produce `passed`. A failure or error MUST produce `failed`. A test that passed only after a retry MUST produce `inconclusive`. A skipped or not-run test MUST produce no result.
 
