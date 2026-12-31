@@ -32,7 +32,7 @@ A pull request is opened or updated. Continuous integration, the Product Enginee
 
 ## Main Flow
 
-1. The actor generates the report for a base and a head revision.
+1. The actor runs `prodshape review` with a base and a head revision, and the evidence and run summaries of each when it has them.
 2. The product finds the declared reach: the artifacts that a Product Change in the pull request adds, modifies or removes, and the use cases they derive from.
 3. The product finds the cited reach: the artifacts cited by the code and test files the pull request changes.
 4. For both reaches, reported apart, the product lists the use cases that no Structured Behaviour illustrates, the Structured Behaviours that no test cites, and the Structured Behaviours that a live Product Change with open questions modifies.

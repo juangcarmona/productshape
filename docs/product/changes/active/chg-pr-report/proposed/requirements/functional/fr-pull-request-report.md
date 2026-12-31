@@ -31,7 +31,7 @@ verification:
 
 ## Requirement
 
-The product MUST provide a read-only report for a pull request, given its base and head revisions. It MUST NOT change any file of the repository.
+The product MUST provide `prodshape review --base <revision> --head <revision>`, a read-only report for a pull request or any pair of revisions. It reads the product model at both revisions from version control and accepts verification evidence and run summaries for each revision as options. It MUST NOT change any file of the repository.
 
 **Reach.** The report MUST list two reaches in separate sections and MUST NOT add them together. The declared reach is the artifacts that a Product Change in the pull request adds, modifies or removes, with the use cases they derive from. The cited reach is the artifacts cited by the code and test files the pull request changes, found through the citation index. The report MUST say that code without citations is not in the cited reach.
 
