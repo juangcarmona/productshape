@@ -9,6 +9,7 @@ operations:
     - SB-DRIFT-WITHOUT-ISSUE
   modify:
     - FR-OPENSPEC
+    - FR-SPECKIT
   remove: []
 ---
 
@@ -24,7 +25,7 @@ A drift marker can name the issue that tracks it, as a URL, an `owner/repo#numbe
 
 A ticketing system is where a team decides who does what, so the marker points there instead of tracking work itself. The attribute is optional because a marker written before it existed must keep its meaning, and because a check that failed on drift without an issue would teach consumers to record less drift. A request in an agent session is not an issue: if nobody opened a ticket, the drift has no owner, and saying so is the point. Decided in review: a value that matches none of the recognised forms is listed apart rather than accepted, so that a note such as a name or a conversation cannot pass for a ticket; it still never blocks.
 
-The marker grammar is ProductShape's own, defined in `FR-OPENSPEC`, so this change needs no change to the PDaC specification. The Spec Kit guidance refers to the same marker and listing, so `FR-SPECKIT` needs no change of meaning.
+The marker grammar is ProductShape's own, defined in `FR-OPENSPEC`, so this change needs no change to the PDaC specification. The Spec Kit guidance refers to the same marker and listing, so `FR-SPECKIT` gains only the obligation to ask for the issue in its guidance; the marker and the listing stay defined once, in `FR-OPENSPEC`.
 
 ## Affected Product Areas
 
