@@ -15,7 +15,7 @@ operations:
 
 ## Problem
 
-The recovery skill asks the assistant to label each claim in a candidate's body as observed or inferred. Nothing removes those labels before the model is accepted, so they stay in the canonical artifacts. A citation pins an artifact by a digest of the whole file, so every later edit of a label, such as correcting a source or retiring a spec it names, makes every citation of the artifact stale although its meaning did not change. In a pilot, inline notes naming one spec about to be retired were found in dozens of model files. The notes also mix three things: where a claim came from, defects of the existing system, and decisions.
+The recovery skill asks the assistant to label each claim in a candidate's body as observed or inferred, and recovered models also carry claims labelled as decided in answer to a recovery question. Nothing removes those labels before the model is accepted, so they stay in the canonical artifacts. A citation pins an artifact by a digest of the whole file, so every later edit of a label, such as correcting a source or retiring a spec it names, makes every citation of the artifact stale although its meaning did not change. In a pilot, inline notes naming one spec about to be retired were found in dozens of model files. The notes also mix three things: where a claim came from, defects of the existing system, and decisions.
 
 ## Intended Product Outcome
 
