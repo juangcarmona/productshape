@@ -26,7 +26,7 @@ verification:
   - id: S8
     scenario: A test that passed only after a retry produces an inconclusive result
   - id: S9
-    scenario: A citation that no found test carries is reported by the conversion in a state of its own, distinct from a skipped test, and the evidence coverage states are unchanged
+    scenario: A citation that no found test carries is reported by the conversion as Test not found, distinct from a skipped test, and the evidence coverage states are unchanged
   - id: S10
     scenario: The evidence document validates against the PDaC verification evidence contract, and the run summary is a separate file with its own versioned schema
   - id: S11
@@ -43,7 +43,7 @@ The product MUST provide `prodshape evidence record`, which converts the result 
 
 **Outcomes.** Only a test that passed on its first run MAY produce `passed`. A failure or error MUST produce `failed`. A test that passed only after a retry MUST produce `inconclusive`. A skipped or not-run test MUST produce no result.
 
-**Run summary.** Beside the evidence, the product MUST write a run summary in a separate file with its own versioned schema: the identity of every test found, every test skipped or not run with the reason the framework gives, and the environment the framework reports. A citation in a sidecar that no found test carries MUST be reported by the conversion, and by any report that reads the run summary, in a state of its own, distinct from a skipped test, because a test that is gone and a test that did not run call for different action. The coverage states of the evidence coverage view are defined by the specification and MUST NOT change. Views that read the run summary MUST say so when it is absent, and MUST NOT then claim to tell a skipped test from a missing one.
+**Run summary.** Beside the evidence, the product MUST write a run summary in a separate file with its own versioned schema: the identity of every test found, every test skipped or not run with the reason the framework gives, and the environment the framework reports. A citation in a sidecar that no found test carries MUST be reported by the conversion, and by any report that reads the run summary, in a state of its own named Test not found, distinct from a skipped test, because a test that is gone and a test that did not run call for different action. The coverage states of the evidence coverage view are defined by the specification and MUST NOT change. Views that read the run summary MUST say so when it is absent, and MUST NOT then claim to tell a skipped test from a missing one.
 
 **Guidance.** The OpenSpec and Spec Kit integrations and the binding skill MUST direct the consumer to declare, in a test's own metadata, the artifacts that test checks when its file holds tests of different behaviours, and to cite a Structured Behaviour only from a test that checks every outcome it states. A declaration is test metadata the test's author writes, not a code comment.
 

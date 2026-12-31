@@ -20,7 +20,7 @@ The evidence coverage view reads verification evidence, and nothing in ProductSh
 
 ## Intended Product Outcome
 
-ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and only a clean first pass counts as passed. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported apart from one that did not run.
+ProductShape converts JUnit XML, Visual Studio results and Playwright reports into verification evidence with `prodshape evidence record`, that conforms to the PDaC contract unchanged. A test can declare, in its own framework metadata, which artifacts of its file's sidecar it checks, and its result cites only those; the digests still come from the sidecar. Test identity survives renames, parameterised tests fail on any case, and only a clean first pass counts as passed. A run summary beside the evidence lists the tests found, skipped or not run, and the environment, so a cited test that is gone is reported as Test not found, apart from one that did not run.
 
 ## Rationale
 
@@ -30,6 +30,8 @@ The run summary is a ProductShape file and not part of the evidence because the 
 
 Decided in review: the command is `prodshape evidence record`, beside `evidence coverage`, because the product already calls what it reads recorded test results; `import` would suggest that evidence enters the model.
 
+Decided in review: a citation whose test no run finds is in the state Test not found, plain words in the style of No evidence and Stale.
+
 Converters are part of the product, not of each team, because every team was building the same ones, with the same mistakes: reading display names as identities, counting retried tests as passes and copying file citations to every test.
 
 ## Affected Product Areas
@@ -38,7 +40,6 @@ Delivery integration: turning test results into verification evidence, the guida
 
 ## Open Questions
 
-- What is the name of the state for a citation whose test is gone?
 - Is a declaration in test metadata enough for teams whose framework has no tags or traits, or do they need another carrier?
 - Should the run summary also record which tests were found but carry no citation, as leads for binding?
 

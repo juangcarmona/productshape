@@ -37,7 +37,7 @@ The product MUST provide a read-only report for a pull request, given its base a
 
 **Gaps.** For each reach, the report MUST list apart: the use cases that no active or draft Structured Behaviour illustrates; the Structured Behaviours that no test cites; and the Structured Behaviours that a live Product Change with an open question modifies. It MUST also list the recorded drift without an issue on the artifacts of either reach.
 
-**Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
+**Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head as Test not found, apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
 
 **Formats.** The report MUST be produced as Markdown, short enough for a pull request comment; as deterministic JSON; and as one self-contained HTML page that follows the same static rules as a Product Explorer: no server, no network request, no storage, no input that becomes product knowledge. The same inputs MUST give byte-identical output.
 
