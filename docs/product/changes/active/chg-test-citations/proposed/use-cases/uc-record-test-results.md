@@ -34,13 +34,13 @@ A test suite has run, usually in continuous integration, and the Product Enginee
 
 1. Where a test file holds tests of different behaviours, each test declares which of its file's cited artifacts it checks, by identifier, in its framework's own test metadata.
 2. The engineer runs `prodshape evidence record` on the result file, naming the framework and where the citation sidecars are.
-3. For each test, the product takes the test's identity from the result file, its outcome, and the citations of its file that the test declares; a test that declares none receives every citation of its file, marked as a file-level citation.
-4. The product writes a verification evidence document that conforms to the PDaC contract, and beside it a run summary with the tests found, the tests skipped or not run with their reason, and the environment of the run.
+3. For each test, the product takes the test's identity from the result file, its outcome, and the citations of its file that the test declares; a test that declares none receives every citation of its file.
+4. The product writes a verification evidence document that conforms to the PDaC contract, and beside it a run summary with the tests found, the tests skipped or not run with their reason, the environment of the run, the results cited at file level and the cases of each parameterised test.
 5. The engineer passes the evidence and the run summary to the evidence coverage view or to the pull request report.
 
 ## Alternative Flows
 
-- No test declares its artifacts: every result is a file-level citation, as before this use case existed, and the evidence says so.
+- No test declares its artifacts: every result cites its whole file, as before this use case existed, and the run summary says so.
 - A cited artifact is no longer in any test's declaration and no test of the file ran: the run summary reports the citation and no result supports it.
 - No run summary is passed to a view: the view says it cannot tell a skipped test from a missing one.
 
