@@ -32,6 +32,8 @@ Decided in review: the command is `prodshape evidence record`, beside `evidence 
 
 Decided in review: a citation whose test no run finds is in the state Test not found, plain words in the style of No evidence and Stale.
 
+Decided in review: a framework without test metadata needs no other carrier. Its tests cite their whole file, as today, and a team that needs precision puts one test per file. A separate map would be one more source to keep in step, and an identifier in a test name is a mention, not a citation.
+
 Converters are part of the product, not of each team, because every team was building the same ones, with the same mistakes: reading display names as identities, counting retried tests as passes and copying file citations to every test.
 
 ## Affected Product Areas
@@ -40,7 +42,6 @@ Delivery integration: turning test results into verification evidence, the guida
 
 ## Open Questions
 
-- Is a declaration in test metadata enough for teams whose framework has no tags or traits, or do they need another carrier?
 - Should the run summary also record which tests were found but carry no citation, as leads for binding?
 
 ## Product Acceptance
