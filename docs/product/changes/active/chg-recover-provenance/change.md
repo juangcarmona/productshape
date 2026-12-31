@@ -19,7 +19,7 @@ The recovery skill asks the assistant to label each claim in a candidate's body 
 
 ## Intended Product Outcome
 
-Per-claim labels are a review aid that lives only while the initial change is under review. At handover the assistant lists every label still in a candidate body and proposes a class for each: evidence, which stays in the recovery session record and is summarised in `provenance`; a defect, which becomes an issue; or a decision, which becomes plain reasoning in the body. The engineer confirms each class before approving. The accepted model carries the reasoning and no per-claim labels.
+Per-claim labels are a review aid that lives only while the initial change is under review. At handover the assistant lists every label still in a candidate body and proposes a class for each: evidence, which is written claim by claim to an evidence record in the initial change's directory and summarised in `provenance`; a defect, which becomes an issue; or a decision, which becomes plain reasoning in the body. The engineer confirms each class before approving. The accepted model carries the reasoning and no per-claim labels.
 
 ## Rationale
 
@@ -28,6 +28,8 @@ The labels help the engineer judge a recovered candidate, and nobody cites a can
 Decided in review: finding the labels is the assistant's job, using the fixed vocabulary `observed`, `inferred` and `decided`, and any note it cannot tell apart from a label is listed as a doubt. Labels are written in prose, so a deterministic search would need a fixed syntax that recovered models do not have.
 
 Decided in review: a model already accepted with labels keeps them until a re-pin exists that can prove only labels changed. Its cleanup is then an ordinary Product Change whose citations are re-pinned in the same pull request, instead of going stale.
+
+Decided in review: the detail of evidence labels goes to an evidence record inside the initial change's directory, which apply archives with the change. The recovery session record lives in generated output that version control does not keep, so the detail would otherwise be lost.
 
 Three classes instead of one move because a defect and a decision are not evidence: moving them into `provenance.source` would lose the defect and flatten the support of many sentences into one string. `UC-RECOVER` already keeps in the body the reasoning the contract does not carry; this change keeps that and only takes the labels out.
 
@@ -45,4 +47,4 @@ A reader of the accepted definition can tell that per-claim labels may appear on
 
 ## Out of Scope
 
-Re-pinning citations, a digest that ignores provenance, any change to the PDaC specification, the structure of the recovery session record, and cleaning up models that were accepted with labels.
+Re-pinning citations, a digest that ignores provenance, any change to the PDaC specification, the structure of the recovery session record and the format of the change's evidence record, and cleaning up models that were accepted with labels.
