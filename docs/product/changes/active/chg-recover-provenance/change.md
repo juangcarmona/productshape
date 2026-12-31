@@ -27,6 +27,8 @@ The labels help the engineer judge a recovered candidate, and nobody cites a can
 
 Decided in review: finding the labels is the assistant's job, using the fixed vocabulary `observed`, `inferred` and `decided`, and any note it cannot tell apart from a label is listed as a doubt. Labels are written in prose, so a deterministic search would need a fixed syntax that recovered models do not have.
 
+Decided in review: a model already accepted with labels keeps them until a re-pin exists that can prove only labels changed. Its cleanup is then an ordinary Product Change whose citations are re-pinned in the same pull request, instead of going stale.
+
 Three classes instead of one move because a defect and a decision are not evidence: moving them into `provenance.source` would lose the defect and flatten the support of many sentences into one string. `UC-RECOVER` already keeps in the body the reasoning the contract does not carry; this change keeps that and only takes the labels out.
 
 ## Affected Product Areas
@@ -35,7 +37,7 @@ Brownfield recovery: the handover of the initial change and what a recovered mod
 
 ## Open Questions
 
-- A model already accepted with labels in it needs an ordinary Product Change to clean them up, and every citation of the cleaned artifacts goes stale. Should that cleanup wait for a re-pin that can prove only labels changed?
+None.
 
 ## Product Acceptance
 
