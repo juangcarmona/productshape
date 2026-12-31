@@ -39,7 +39,7 @@ The declared reach includes the product diff, not only the operations of live ch
 
 Pull request artifacts, now offered by at least one hosting service as files attached to a commit, are a natural place for the HTML page. The product writes files and depends on no service; publishing is documented, not built in.
 
-The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, and the drift list on the issue attribute of `CHG-DRIFT-ISSUE`. Without them, the report says what it cannot see.
+The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, the drift list on the issue attribute of `CHG-DRIFT-ISSUE`, and the Structured Behaviours put in question on the draft changes that `CHG-CHANGE-BEHAVIOUR-IMPACT` asks for when a case is found undecided. Without them, the report says what it cannot see.
 
 ## Affected Product Areas
 
@@ -51,7 +51,7 @@ None.
 
 ## Product Acceptance
 
-A reader of the accepted definition can tell what the two reaches are and that they are never added together, which three gaps are listed, what the comparison with the base shows and what it needs, which formats are produced and under which static rules, that the product depends on no hosting service, and that the report gives no verdict.
+A reader of the accepted definition can tell what the two reaches are, that the declared reach includes the product diff between base and head and that the reaches are never added together, which three gaps are listed and that the test gap needs named test paths, which tests to review are listed, what the comparison with the base shows, what it needs and how it checks the revisions of the evidence, which formats are produced, where they are written and under which static rules, that the product depends on no hosting service, and that the report gives no verdict.
 
 ## Out of Scope
 
