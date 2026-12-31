@@ -12,7 +12,7 @@ verification:
   - id: S2
     scenario: For each new or changed observable outcome, the change carries a proposed Structured Behaviour, or an open question that says why the outcome has no example yet
   - id: S3
-    scenario: A behaviour that differs by variant is proposed as one Structured Behaviour per variant, so a test can cite exactly the variants it checks
+    scenario: A behaviour that differs by variant is proposed as one Structured Behaviour, or one verification scenario with an id, per variant, so a test can cite exactly the variants it checks
   - id: S4
     scenario: The AI assistant reports the tests that cite each affected Structured Behaviour as leads to review, outside the change
   - id: S5
@@ -29,7 +29,7 @@ verification:
 
 When the AI assistant elaborates a Product Change, or refines a live one through an interview, it MUST account for the Structured Behaviours of what the change touches. In a refinement, this applies to every answer that adds or alters an observable outcome or the set of artifacts the change touches. For each artifact the change adds, modifies or removes, the assistant MUST list the Structured Behaviours that illustrate it, using the product graph, and MUST say for each one whether it stays as it is, is modified by the change, is removed by the change, or no longer holds and needs a decision. A Structured Behaviour the change modifies or removes MUST be under the matching operation, with its complete proposed artifact for a modification.
 
-For each observable outcome the change adds or alters, the change MUST carry a proposed Structured Behaviour that makes it concrete, or an open question that names the outcome and says why it has no example yet. Where a behaviour differs by variant, such as a rule that applies daily, weekly, monthly or yearly, the assistant MUST propose one Structured Behaviour per variant rather than one that covers them all.
+For each observable outcome the change adds or alters, the change MUST carry a proposed Structured Behaviour that makes it concrete, or an open question that names the outcome and says why it has no example yet. Where a behaviour differs by variant, such as a rule that applies daily, weekly, monthly or yearly, the assistant MUST propose one Structured Behaviour per variant, or one verification scenario with an `id` per variant in the requirement, rather than one example that covers them all. Either lets a test cite exactly the variants it checks, by the Structured Behaviour or by the scenario's anchor; no other declaration of checked variants exists.
 
 The assistant MUST report, outside the change, the tests that cite each affected Structured Behaviour, as leads to review and not as the extent of the work.
 
