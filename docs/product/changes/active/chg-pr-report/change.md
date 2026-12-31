@@ -10,7 +10,8 @@ operations:
     - FR-PULL-REQUEST-REPORT
     - SB-REACHES-APART
     - SB-SKIPPED-SINCE-BASE
-  modify: []
+  modify:
+    - CON-NO-WEB-UI
   remove: []
 ---
 
@@ -26,17 +27,18 @@ One read-only report per pull request, for its base and head. It lists the decla
 
 The report collects in one place facts that already exist, at the moment a reviewer needs them. The two reaches stay apart because one is a declaration and the other a lead. Each gap calls for different work, so each has its own list. The comparison with the base exists because a skipped test is otherwise silent. The report has no verdict for the reasons the evidence coverage view has none.
 
+Decided in review: `CON-NO-WEB-UI` is widened to permit generated reports under the same static rules as the Product Explorer. This also covers the evidence coverage page, which already existed without the constraint naming it. Making the report a view of the Product Explorer was rejected because it would mix one pull request's facts into a projection of the model.
+
 Pull request artifacts, now offered by at least one hosting service as files attached to a commit, are a natural place for the HTML page. The product writes files and depends on no service; publishing is documented, not built in.
 
 The skipped, not-run and missing-test lists depend on the run summary that `CHG-TEST-CITATIONS` proposes, and the drift list on the issue attribute of `CHG-DRIFT-ISSUE`. Without them, the report says what it cannot see.
 
 ## Affected Product Areas
 
-Delivery integration: a new derived report over the product model, its citations and recorded evidence, read beside a pull request. The model, validation, citation verification, apply and acceptance are untouched.
+Delivery integration: a new derived report over the product model, its citations and recorded evidence, read beside a pull request; and the constraint on web-facing forms, which now permits generated reports. The model, validation, citation verification, apply and acceptance are untouched.
 
 ## Open Questions
 
-- `CON-NO-WEB-UI` allows the Product Explorer as the only web-facing form. Should the constraint name this report, as it would need to name the evidence coverage page too, or should the report be a view of the Product Explorer?
 - What is the command called, and does it take revisions, or the evidence and run summaries only?
 - Should Structured Behaviours a live Product Change modifies count as put in question only when the change has open questions, or always?
 - Should the report list the tests a reviewer should read, from `impact --consumers`, or only point to that command?

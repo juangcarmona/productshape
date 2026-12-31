@@ -39,7 +39,7 @@ The product MUST provide a read-only report for a pull request, given its base a
 
 **Evidence against the base.** Given verification evidence for both revisions, the report MUST list the Structured Behaviours and inline entries whose evidence changed. Given run summaries for both, it MUST list every entry whose test had a result at the base and is skipped or not run at the head, with the reason, and MUST list a citation whose test is gone at the head as Test not found, apart from a skipped test. Without run summaries it MUST say that it cannot tell the two apart.
 
-**Formats.** The report MUST be produced as Markdown, short enough for a pull request comment; as deterministic JSON; and as one self-contained HTML page that follows the same static rules as a Product Explorer: no server, no network request, no storage, no input that becomes product knowledge. The same inputs MUST give byte-identical output.
+**Formats.** The report MUST be produced as Markdown, short enough for a pull request comment; as deterministic JSON; and as one self-contained HTML page under the rules `CON-NO-WEB-UI` sets for generated reports: no server, no network request, no storage, no input that becomes product knowledge. The same inputs MUST give byte-identical output.
 
 **No verdict.** The report MUST NOT give the pull request a state, score, percentage or verdict, MUST NOT be described as proof or completeness, and MUST NOT be a precondition for merge. Every list is a set of leads to review.
 
@@ -57,7 +57,7 @@ Comparing with the base exists because a skipped test produces no evidence, so s
 
 The report carries no verdict for the same reason the evidence coverage view carries none: a passing result is not proof, and one number would let two trivial passes hide one important failure. Keeping it out of the merge decision keeps teams from tuning tests to the number.
 
-The HTML follows the Product Explorer's static rules because `CON-NO-WEB-UI` allows no other web surface; whether the constraint names this report or the report becomes a view of the Explorer is a decision of the change that adds it. The product stays independent of hosting services, as its other outputs are, so the same page serves any service that can show a file.
+The HTML follows the static rules `CON-NO-WEB-UI` sets for every generated report: it is a file, not an application. The product stays independent of hosting services, as its other outputs are, so the same page serves any service that can show a file.
 
 ## Acceptance Scenarios
 
